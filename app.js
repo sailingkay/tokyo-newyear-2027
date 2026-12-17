@@ -63,6 +63,7 @@
   var ROUTE_META = {
     overview: { nav: "總覽", title: DEFAULT_TITLE },
     akiba: { nav: "秋葉原", title: "秋葉原深度攻略｜東京跨年 5 日 4 夜" },
+    story: { nav: "旅程繪本", title: "旅途繪本：十架的愛，在其中｜東京跨年 5 日 4 夜" },
     tickets: { nav: "門票與退稅", title: "門票與退稅｜東京跨年 5 日 4 夜" },
     stay: { nav: "交通住宿", title: "交通與住宿｜東京跨年 5 日 4 夜" },
     budget: { nav: "預算", title: "預算｜東京跨年 5 日 4 夜" },
@@ -78,8 +79,8 @@
     ROUTE_META[route] = { nav: "Day " + n + " · " + plain, title: plain + "｜Day " + n + "｜東京跨年 5 日 4 夜" };
   });
 
-  var routeLinks = $$(".side-nav a[data-route], .drawer a[data-route]");
-  var bottomLinks = $$(".bottom-nav__item");
+  var routeLinks = $$(".topnav a[data-route]");
+  var topnavScroll = $("#topNavScroll");
   var topbarCurrent = $("[data-current-title]");
   var announcer = $("#routeAnnouncer");
   var currentRoute = null;
@@ -93,13 +94,6 @@
     if (legacy[r]) r = legacy[r];
     if (r === "" || r === "/") r = "overview";
     return byRoute[r] ? r : null;
-  }
-
-  function tabForRoute(route) {
-    if (route === "overview") return "overview";
-    if (route.indexOf("day/") === 0) return "days";
-    if (route === "akiba" || route === "checklist") return route;
-    return "";
   }
 
   function activate(route, opts) {
@@ -121,11 +115,17 @@
       if (a.getAttribute("data-route") === route) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
-    var tab = tabForRoute(route);
-    bottomLinks.forEach(function (a) {
-      if (a.getAttribute("data-tab") === tab) a.setAttribute("aria-current", "page");
-      else a.removeAttribute("aria-current");
-    });
+    // Keep the active top-menu item visible inside the horizontally scrollable bar.
+    if (topnavScroll) {
+      var activeLink = topnavScroll.querySelector('[aria-current="page"]');
+      if (activeLink) {
+        var targetLeft = activeLink.offsetLeft - (topnavScroll.clientWidth - activeLink.offsetWidth) / 2;
+        var maxLeft = Math.max(0, topnavScroll.scrollWidth - topnavScroll.clientWidth);
+        try {
+          topnavScroll.scrollTo({ left: Math.max(0, Math.min(maxLeft, targetLeft)), behavior: (opts.initial || reduceMotion.matches) ? "auto" : "smooth" });
+        } catch (e) { topnavScroll.scrollLeft = Math.max(0, targetLeft); }
+      }
+    }
     var meta = ROUTE_META[route] || ROUTE_META.overview;
     document.title = meta.title;
     if (topbarCurrent) topbarCurrent.textContent = meta.nav;
@@ -452,6 +452,127 @@
   budgetBtns.forEach(function (btn) {
     btn.addEventListener("click", function () { setBudget(btn.getAttribute("data-budget-btn")); });
   });
+
+  /* ------------------------------------------------------------------ */
+  /* Skip link: keep hash routing intact while moving focus to <main>    */
+  /* ------------------------------------------------------------------ */
+  var skipLink = $(".skip-link");
+  var mainEl = $("#main");
+  if (skipLink && mainEl) {
+    skipLink.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      try { mainEl.focus({ preventScroll: true }); } catch (e) { mainEl.focus(); }
+      try { mainEl.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "start" }); } catch (e) {}
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Storybook gallery filter                                            */
+  /* ------------------------------------------------------------------ */
+  var galleryBtns = $$("[data-gallery-filter]");
+  var artGroups = $$(".art-group[data-group]");
+  var galleryCount = $("#galleryCount");
+  if (galleryBtns.length && artGroups.length) {
+    var galleryTotal = artGroups.reduce(function (n, g) { return n + g.querySelectorAll(".art-card").length; }, 0);
+    var applyGalleryFilter = function (filter) {
+      var shownGroups = 0;
+      var shownCards = 0;
+      var label = "全部";
+      galleryBtns.forEach(function (btn) {
+        var on = btn.getAttribute("data-gallery-filter") === filter;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        if (on) {
+          var l = btn.querySelector(".gallery-filter__label");
+          label = l ? l.textContent.trim() : "全部";
+        }
+      });
+      artGroups.forEach(function (g) {
+        var match = filter === "all" || g.getAttribute("data-group") === filter;
+        g.hidden = !match;
+        if (match) {
+          shownGroups += 1;
+          shownCards += g.querySelectorAll(".art-card").length;
+        }
+      });
+      if (galleryCount) {
+        galleryCount.textContent = filter === "all" ? "顯示全部 " + galleryTotal + " 幅 AI 插畫" : "「" + label + "」· " + shownCards + " 幅插畫";
+      }
+    };
+    galleryBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () { applyGalleryFilter(btn.getAttribute("data-gallery-filter")); });
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Art lightbox (native dialog; dedupes repeated artwork across views)  */
+  /* ------------------------------------------------------------------ */
+  var artTriggers = $$("[data-art-trigger]");
+  var artItems = [];
+  var artIndexByFull = {};
+  artTriggers.forEach(function (t) {
+    var full = t.getAttribute("data-full");
+    if (!full || Object.prototype.hasOwnProperty.call(artIndexByFull, full)) return;
+    artIndexByFull[full] = artItems.length;
+    artItems.push({
+      full: full,
+      title: t.getAttribute("data-title") || "",
+      caption: t.getAttribute("data-caption") || "",
+      group: t.getAttribute("data-group") || "",
+      alt: t.getAttribute("data-alt") || ""
+    });
+  });
+  var lightbox = $("#artLightbox");
+  var lbImg = $("#lightboxImg"), lbTitle = $("#lightboxTitle"), lbCaption = $("#lightboxCaption"), lbGroup = $("#lightboxGroup"), lbCount = $("#lightboxCount");
+  var lbClose = $("#lightboxClose"), lbPrev = $("#lightboxPrev"), lbNext = $("#lightboxNext");
+  var artIndex = 0;
+  function renderArt() {
+    var item = artItems[artIndex];
+    if (!item || !lbImg) return;
+    lbImg.src = item.full;
+    lbImg.alt = item.alt;
+    if (lbTitle) lbTitle.textContent = item.title;
+    if (lbCaption) lbCaption.textContent = item.caption;
+    if (lbGroup) lbGroup.textContent = item.group;
+    if (lbCount) lbCount.textContent = (artIndex + 1) + " / " + artItems.length;
+  }
+  function stepArt(delta) {
+    if (!artItems.length) return;
+    artIndex = (artIndex + delta + artItems.length) % artItems.length;
+    renderArt();
+  }
+  function openArt(index) {
+    if (!lightbox || typeof index !== "number") return;
+    artIndex = index;
+    renderArt();
+    if (typeof lightbox.showModal === "function") {
+      if (!lightbox.open) lightbox.showModal();
+    } else {
+      lightbox.setAttribute("open", "");
+    }
+  }
+  function closeArt() {
+    if (!lightbox) return;
+    if (typeof lightbox.close === "function") { if (lightbox.open) lightbox.close(); }
+    else lightbox.removeAttribute("open");
+  }
+  artTriggers.forEach(function (t) {
+    t.addEventListener("click", function () {
+      var i = artIndexByFull[t.getAttribute("data-full")];
+      if (typeof i === "number") openArt(i);
+    });
+  });
+  if (lightbox && lbImg) {
+    if (lbClose) lbClose.addEventListener("click", closeArt);
+    if (lbPrev) lbPrev.addEventListener("click", function () { stepArt(-1); });
+    if (lbNext) lbNext.addEventListener("click", function () { stepArt(1); });
+    lightbox.addEventListener("click", function (ev) { if (ev.target === lightbox) closeArt(); });
+    lightbox.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowLeft") { ev.preventDefault(); stepArt(-1); }
+      else if (ev.key === "ArrowRight") { ev.preventDefault(); stepArt(1); }
+    });
+    lightbox.addEventListener("close", function () { lbImg.removeAttribute("src"); });
+  }
 
   /* ------------------------------------------------------------------ */
   /* Service worker: offline cache for travel use                        */

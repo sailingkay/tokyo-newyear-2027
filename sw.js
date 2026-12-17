@@ -1,6 +1,6 @@
 /* 東京跨年 2026/27 — offline cache for the SPA.
    Bump CACHE_VERSION whenever app shell assets change. */
-const CACHE_VERSION = "tokyo-ny-2027-v1";
+const CACHE_VERSION = "tokyo-ny-2027-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -9,7 +9,14 @@ const CORE_ASSETS = [
   "./manifest.webmanifest",
   "./assets/favicon.svg",
   "./assets/icon-192.png",
-  "./assets/icon-512.png"
+  "./assets/icon-512.png",
+  "./assets/images/poster-tokyo-2026-sm.webp",
+  "./assets/images/family-walk.webp",
+  "./assets/images/d1-tokyo-station.webp",
+  "./assets/images/d2-sensoji.webp",
+  "./assets/images/d3-meiji.webp",
+  "./assets/images/d4-teamlab.webp",
+  "./assets/images/d5-ueno.webp"
 ];
 
 self.addEventListener("install", (event) => {
