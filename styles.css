@@ -1692,3 +1692,47 @@ body:has(.drawer[open]), body:has(.lightbox[open]) { overflow: hidden; }
   .planb-promo { display: none !important; }
   .pb-day, .eat-card, .pb-stay-card, .pb-ticket { break-inside: avoid; }
 }
+
+/* ==========================================================================
+   v7 — Japanese place names for wayfinding
+   ========================================================================== */
+:root { --font-ja: "Yu Gothic UI", "Yu Gothic", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif; }
+[lang="ja"], .day-ja, .day-ja__label, .day-ja__item, .meta-chip--ja, .day-card__ja, .shop-card__ja, .hotel-card__ja, .pick-ja, .eat-ja, .tl-ja, .spot-card__ja, .ticket-card__ja, .pb-day__ja {
+  font-family: var(--font-ja);
+  font-feature-settings: "palt" 0;
+}
+
+.day-card__ja { font-size: 10.8px; line-height: 1.6; font-weight: 600; letter-spacing: .025em; color: #3d7073; margin: -5px 0 9px; }
+
+.day-ja { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 5px 10px; margin-top: 12px; padding: 8px 10px; border: 1px dashed #cfded9; border-radius: 12px; background: linear-gradient(100deg, rgba(238, 246, 243, .92), rgba(250, 245, 235, .72)); }
+.day-ja--page { margin-top: 12px; }
+.day-ja__label { flex: none; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 3px 5px; padding-top: 2px; font-size: 10px; font-weight: 700; letter-spacing: .05em; color: var(--teal); line-height: 1.7; }
+.day-ja__label span { font-family: var(--font-sans); font-size: 8.8px; font-weight: 500; color: var(--muted); letter-spacing: .02em; }
+.day-ja__list { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; min-width: 0; flex: 1 1 280px; }
+.day-ja__item { display: inline-block; max-width: 100%; padding: 1px 7px; border: 1px solid #d5e2dd; border-radius: 6px; background: #fffdf8; color: #163c40; font-size: 11px; line-height: 1.68; font-weight: 600; letter-spacing: .01em; overflow-wrap: anywhere; }
+
+.meta-chip--ja { background: #edf5f2; border-color: #c6dcd5; color: #174a4d; font-weight: 600; max-width: 100%; }
+.meta-chip--ja .meta-chip__k { padding: 0 4px; border-radius: 3px; background: var(--teal); color: #fffaf0; font-family: var(--font-sans); font-size: 8.8px; line-height: 1.7; letter-spacing: .03em; }
+.meta-chip--ja > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.tl-ja { margin: 2px 0 6px; padding: 4px 8px; border-radius: 7px; background: #edf5f2; color: #174a4d; font-size: 11.3px; line-height: 1.7; font-weight: 600; overflow-wrap: anywhere; }
+
+.shop-card__ja { margin: 0 0 3px; font-size: 12.4px; line-height: 1.6; font-weight: 600; color: var(--teal); letter-spacing: .01em; overflow-wrap: anywhere; }
+.hotel-card__ja { margin: 3px 0 0; font-size: 12.4px; line-height: 1.6; font-weight: 600; color: var(--teal); letter-spacing: .01em; }
+.pick-ja { margin: 0 0 3px; font-size: 12.2px; line-height: 1.62; font-weight: 600; color: var(--teal); letter-spacing: .01em; }
+.eat-ja { margin: 0 0 4px; font-size: 12px; line-height: 1.62; font-weight: 600; color: var(--teal); letter-spacing: .01em; }
+.spot-card__ja { margin: 0 0 7px; font-size: 11.8px; line-height: 1.68; font-weight: 600; color: var(--teal); overflow-wrap: anywhere; }
+.ticket-card__ja { margin: 5px 0 7px; padding: 4px 7px; border-radius: 7px; background: #edf5f2; color: #174a4d; font-size: 10.8px; line-height: 1.68; font-weight: 600; overflow-wrap: anywhere; }
+.pb-day__ja { margin: 1px 0 7px; font-size: 11.4px; line-height: 1.68; font-weight: 600; color: var(--teal); overflow-wrap: anywhere; }
+
+@media (max-width: 720px) {
+  .day-ja { gap: 5px 7px; padding: 7px 9px; border-radius: 10px; }
+  .day-ja__label { flex: 1 1 100%; padding-top: 0; }
+  .day-ja__item { font-size: 10.3px; padding: 1px 6px; line-height: 1.68; }
+  .day-card__ja { font-size: 10.3px; margin-top: -4px; }
+  .meta-chip--ja { font-size: 10px; line-height: 1.65; }
+  .meta-chip--ja .meta-chip__k { font-size: 8.2px; }
+  .tl-ja { font-size: 10.6px; line-height: 1.68; padding: 4px 7px; }
+  .shop-card__ja, .hotel-card__ja, .pick-ja, .eat-ja { font-size: 11.6px; }
+  .spot-card__ja { font-size: 11.1px; }
+  .pb-day__ja { font-size: 10.7px; }
+}
