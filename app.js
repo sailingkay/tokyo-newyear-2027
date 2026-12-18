@@ -67,6 +67,7 @@
     shibuya: { nav: "澀谷", title: "澀谷半日：八公像、PARCO、宮下公園與日落｜東京跨年 5 日 4 夜" },
     story: { nav: "旅程繪本", title: "旅途繪本：十架的愛，在其中｜東京跨年 5 日 4 夜" },
     tickets: { nav: "門票與退稅", title: "門票與退稅｜東京跨年 5 日 4 夜" },
+    maps: { nav: "交通地圖", title: "交通地圖：五日路線・轉乘・出口｜東京跨年 5 日 4 夜" },
     stay: { nav: "交通住宿", title: "交通與住宿｜東京跨年 5 日 4 夜" },
     hotels: { nav: "住宿推介", title: "住宿推介：一家四口住上野定澀谷？｜東京跨年 5 日 4 夜" },
     budget: { nav: "預算", title: "預算｜東京跨年 5 日 4 夜" },
@@ -602,6 +603,42 @@ var URGENT_KEYS = ["book-sumida", "book-skytree", "book-hotel", "book-flights", 
       if (lbCredit) { lbCredit.hidden = true; lbCredit.removeAttribute("href"); }
     });
   }
+
+  /* ------------------------------------------------------------------ */
+  /* Transit atlas: Day 1–5 route tabs + jump from each day page          */
+  /* ------------------------------------------------------------------ */
+  var mapTabs = $$("[data-map-day]");
+  var mapPanels = $$("[data-map-panel]");
+  function selectMapDay(day) {
+    day = String(day);
+    mapTabs.forEach(function (btn) {
+      var on = btn.getAttribute("data-map-day") === day;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.setAttribute("tabindex", on ? "0" : "-1");
+    });
+    mapPanels.forEach(function (panel) {
+      if (panel.getAttribute("data-map-panel") === day) panel.removeAttribute("hidden");
+      else panel.setAttribute("hidden", "");
+    });
+  }
+  mapTabs.forEach(function (btn, idx) {
+    btn.addEventListener("click", function () { selectMapDay(btn.getAttribute("data-map-day")); });
+    btn.addEventListener("keydown", function (ev) {
+      var next = null;
+      if (ev.key === "ArrowRight") next = mapTabs[(idx + 1) % mapTabs.length];
+      else if (ev.key === "ArrowLeft") next = mapTabs[(idx - 1 + mapTabs.length) % mapTabs.length];
+      else if (ev.key === "Home") next = mapTabs[0];
+      else if (ev.key === "End") next = mapTabs[mapTabs.length - 1];
+      if (!next) return;
+      ev.preventDefault();
+      next.focus();
+      selectMapDay(next.getAttribute("data-map-day"));
+    });
+  });
+  $$("[data-map-jump]").forEach(function (link) {
+    link.addEventListener("click", function () { selectMapDay(link.getAttribute("data-map-jump")); });
+  });
 
   /* ------------------------------------------------------------------ */
   /* Service worker: offline cache for travel use                        */

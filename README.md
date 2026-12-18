@@ -15,13 +15,15 @@
 
 **v1.5 日本地名／問路標籤（2026-12-18 晚）：** 每日行程加日本地名，方便到埗搵路。每日頁頂加 **「日文地名：問路・畀司機睇」quick strip**（5 日共 26 個）；Day 1–5 全部 **47 個時間表項目**加獨立青綠色 **「日文」chip**（例如 `羽田空港第3ターミナル`、`上野駅 → 浅草駅（東京メトロ銀座線）`、`すみだ水族館（東京ソラマチ 5F・6F）`、`押上〈スカイツリー前〉駅`）；總覽 5 張日卡加日文主題。秋葉原 10 間店卡加官方日文店名；澀谷 4 站 timeline＋4 張站點卡加日文地名；住宿頁 9 張 pick＋交通住宿頁 4 張酒店卡加官方日文酒店名（`MIMARU東京 上野EAST`、`渋谷エクセルホテル東急`、`トーセイホテル ココネ上野` 等）；門票卡加 `すみだ水族館／東京スカイツリー`；Plan B 五日加日文地名、7 間食店加官方日文店名、4 間住宿加日文名。所有日文以 `lang="ja"` 標示，使用日文字體堆疊（Yu Gothic／Hiragino／Noto Sans JP）。版本 v1.5、SW cache `v7`。
 
-> 下載檔（`downloads/` 的 PDF／Markdown）為 2026-12-17 v1.0 原版排版，未包含 2026-12-18 影片共識修訂、澀谷半日、住宿推介、v1.3 墨田水族館替代、v1.4 Plan B 及 v1.5 日本地名；網站版為最新行程。
+**v1.6 詳細交通地圖（2026-12-19 凌晨）：** 新增 `#/maps` 交通地圖圖集：**Map 01 五日交通總圖**（手繪 SVG 模式化路線圖，非按比例：上野基地、JR山手線環狀弧、東京モノレール、東京メトロ銀座線、都営浅草線、丸之內步行線、D4 半蔵門線回程註解、全部站名日文）；**Map 02 每日詳細路線圖**（五日頁籤、5 張 SVG 路線板、14 程車逐程列方向／轉車時機／途經站／時間／車費；Day1 2 程、Day2 5 程、Day3 4 程、Day4 4 程、Day5 2 程）；**10 組徒歩ルート**（出口→目的地，節點用日文＋中文說明）；**轉乘站・出口速查** 8 行；**五日車費估算**表（主要鐵路約 ¥3,459／成人）＋去程限定單軌＋JR 山手線優惠票提示。每個 Day 頁頂加「睇 Day X 詳細交通地圖」連結，可直接跳去對應日路線板。版本 v1.6、SW cache `v8`。
+
+> 下載檔（`downloads/` 的 PDF／Markdown）為 2026-12-17 v1.0 原版排版，未包含 2026-12-18 影片共識修訂、澀谷半日、住宿推介、v1.3 墨田水族館替代、v1.4 Plan B 、v1.5 日本地名及 v1.6 交通地圖；網站版為最新行程。
 
 > 資料查證日：**2026-12-17**。機票、酒店、門票均未代訂；本文沒有收取任何酒店、餐廳或航空公司佣金。票價、營業時間、預約安排會變，出發前請再查官方最新公佈。
 
 ## 這個 SPA 有咩玩
 
-17 個 view、一條 hash route、唔使 build，GitHub Pages 直接靜態發佈。全站用 **sticky 頂部雙行選單**：任何時候、任何捲動位置都可以一撳轉頁；手機版頂部選單可以左右滑，active 頁自動捲入視野。
+18 個 view、一條 hash route、唔使 build，GitHub Pages 直接靜態發佈。全站用 **sticky 頂部雙行選單**：任何時候、任何捲動位置都可以一撳轉頁；手機版頂部選單可以左右滑，active 頁自動捲入視野。
 
 視覺分兩層：**主行程頁用真實旅遊照片**（26 張 Wikimedia Commons 實景照：東京站、雷門、秋葉原、明治神宮、澀谷、八公像、PARCO、宮下公園、SHIBUYA SKY 觀景台、丸之內燈飾、墨田水族館企鵝／水母、晴空塔、上野、單軌、Suica、日圓等，附攝影者／授權／原始連結）；**封面繪本原圖＋29 幅本地 AI 水彩風旅遊插畫**（DreamShaper 8／ComfyUI-ZLUDA）保留在總覽「旅途繪本」預告同 `#/story` 繪本 gallery。所有圖片可點擊放大、鍵盤左右翻頁。
 
@@ -32,6 +34,8 @@
 | `#/day/1` … `#/day/5` | 每日時間表、今日主場、實用提示、B 計劃＋「今日速寫」實景相；可獨立分享（例如 `…/#/day/2`） |
 | `#/akiba` | 10 站秋葉原路線（Cut Don Quijote、加入回血時段）、可篩選店舖卡、遊戲機年齡限制、主題 café 比較、零用錢「三信封」互動計算機、安全禮儀 |
 | `#/shibuya` | **澀谷半日**：3 個除夕提醒、14:00–18:05 四站 timeline、4 個站點卡＋實景照片、3 種玩法（主線／日落加購／落雨早收）、除夕時間一覽、SHIBUYA SKY 票價與未計預算聲明 |
+
+| `#/maps` | **交通地圖（v1.6）**：五日交通總圖 SVG、Day 1–5 頁籤、5 張鐵路路線板、逐程乘車詳情、徒歩ルート（出口／目的地）、轉乘站・出口速查、車費估算表；所有站名日文，支援手機左右滑動 |
 | `#/story` | **旅程繪本**：封面原圖中心舞台、29 幅 AI 插畫分類 gallery、group filter、lightbox 放大／翻頁（AI 插畫只保留喺呢頁同總覽預告） |
 | `#/tickets` | 兩張預約票（墨田水族館＋晴空塔）、年末年始開放時間速查、2026-11-01 退稅新制 5 步＋DO／DON'T；teamLab 已移出預設並註明 |
 | `#/stay` | 羽田↔上野交通、IC 卡、市內車費、回程「倒推離開上野」計算機、MIMARU 等住宿報價快照 |
@@ -54,7 +58,7 @@
 - **LocalStorage 狀態**：checklist 剔號即時同步總覽頁「今日就要做」5 件事（同一 `data-check` key 在兩處出現）；只存使用者自己部裝置，唔上傳。
 - **互動計算機**：秋葉原三信封（JPY→HKD）、回程航班倒推、預算情境切換、店舖分類 filter、路線站跳去店舖卡。
 - **容器查詢 responsive tables**：`@container` 將表格在窄容器變 stacked cards，`td::before` 用 `data-label` 顯示欄名；唔會水平爆版。 
-- **PWA／離線**：`manifest.webmanifest`＋`sw.js`（只在 HTTPS production 註冊，cache `tokyo-ny-2027-v7`）。App shell network-first（更新即到）、離線 fallback 快取；precache 封面小圖、family-walk、5 張總覽日卡、澀谷十字路口、SHIBUYA SKY 及墨田水族館企鵝實景相；其餘 art、實景照片同 PDF／Markdown 首次睇過／下載後 runtime cache。可「加到主畫面」；PDF／Markdown 首次下載後亦可離線。 
+- **PWA／離線**：`manifest.webmanifest`＋`sw.js`（只在 HTTPS production 註冊，cache `tokyo-ny-2027-v8`）。App shell network-first（更新即到）、離線 fallback 快取；precache 封面小圖、family-walk、5 張總覽日卡、澀谷十字路口、SHIBUYA SKY 及墨田水族館企鵝實景相；其餘 art、實景照片同 PDF／Markdown 首次睇過／下載後 runtime cache。可「加到主畫面」；PDF／Markdown 首次下載後亦可離線。 
 - **列印樣式**：`@media print` 隱藏 top nav／互動工具／大部分 art，只印當前 view；完整 18 頁 PDF 亦可直接下載。
 - **A11y**：語義 landmarks、skip link、可見 focus ring、contrast、`prefers-reduced-motion`、touch targets、`tel:` 緊急連結、外部連結 `rel="noopener noreferrer"`。
 
@@ -93,7 +97,7 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 ## 更新流程
 
 1. 改內容／樣式。
-2. 如果改咗 `index.html`／`styles.css`／`app.js`／icons／precache 清單，**bump `sw.js` 的 `CACHE_VERSION`**（現時 `tokyo-ny-2027-v7`，下次 `v8`）；app shell 本身係 network-first，但 bump 可清走舊 cache。
+2. 如果改咗 `index.html`／`styles.css`／`app.js`／icons／precache 清單，**bump `sw.js` 的 `CACHE_VERSION`**（現時 `tokyo-ny-2027-v8`，下次 `v9`）；app shell 本身係 network-first，但 bump 可清走舊 cache。
 3. 更新 PDF／Markdown 時，同時換 `downloads/` 兩個檔。
 4. commit → push `main` → GitHub Pages（legacy build from `main` / root）自動重新 build；約一分鐘。
 5. 用 `#/day/2`、`#/akiba` 等 deep link 同 mobile 闊度（390px）再驗收。
@@ -113,8 +117,10 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 - `#/day/1`–`#/day/5`（v1.5）：每日 quick JP strip 4–7 個；全部 47 個 timeline 項目各有一個 `meta-chip--ja`（Day 2 第一個：`上野駅 → 浅草駅（東京メトロ銀座線）`；Day 4：`すみだ水族館（東京ソラマチ 5F・6F）`、`東京スカイツリー（東京ソラマチ 4F 入口）`）。總覽 5 張 `.day-card__ja`；秋葉原 10 張 `.shop-card__ja`；澀谷 4 個 `.tl-ja`＋4 張 `.spot-card__ja`；酒店 `.hotel-card__ja` 4＋`.pick-ja` 9；門票 `.ticket-card__ja` 2；Plan B `.pb-day__ja` 5＋`.eat-ja` 7＋`.pb-stay-card .pick-ja` 4。
 - `#/plan-b`：17 個 nav link、5 張 `.pb-day`、7 張 `.eat-card`、4 張 `.pb-stay-card`、3 張 `.pb-ticket`；KEEP／CUT 清單、Day 2 秋葉原、Day 3 澀谷、Day 4 留白／可選 Akiba；食店卡列座位限制（一蘭 21 counter、燒肉ライク 26 席無四人枱）。
 - `#/story`：按「Day 2」→ 只顯示 Day 2 5 幅；按封面繪本或任何一幅 → `<dialog>` lightbox 開啟，`←`／`→` 翻頁，Esc 關閉；AI 繪本 lightbox counter 總數 30。
-- 390px 闊：頂部雙行選單 sticky、第二行可左右滑、active item 自動置中；所有 17 個 route 都冇頁面橫向 overflow。
+- 390px 闊：頂部雙行選單 sticky、第二行可左右滑、active item 自動置中；所有 18 個 route 都冇頁面橫向 overflow。
 - `prefers-reduced-motion: reduce`：hero／view transition 動畫停用。
+
+- `#/maps`：總圖 SVG 有 `JR山手線`、`東京モノレール`、`東京メトロ銀座線`、`都営浅草線`、`上野`、`秋葉原`、`浅草`、`押上〈スカイツリー前〉`、`渋谷`、`原宿`、`羽田空港第3ターミナル`；Day 2 頁籤點擊後只顯示 `map-panel-2`（5 程車）；Day 3 4 程、Day 4 4 程（半蔵門線＋銀座線回程）、Day 5 2 程；10 組 `.walk-group`；轉乘表 8 行、車費表 6 行；Day 2 頁頂「睇 Day 2 詳細交通地圖」會跳去並選中 Day 2 面板；手機 390px 內 `.map-scroll` 可左右滑、頁面本身冇橫向 overflow。
 
 ## 資料來源與注意
 
@@ -124,7 +130,8 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 - **澀谷／住宿補充：** 官方 12/18 查核 SHIBUYA SKY、MIYASHITA PARK 及 MIMARU／Excel／Tosei 房型；只有 MIMARU Ueno East／North 有 12/17 總價及房量快照，其餘酒店未查你日子價格／空房，詳見 `#/hotels` 及各卡標示。SHIBUYA SKY 日落時段限量、天候不佳可關天台；宮下公園天台 12/29–1/3 休園，12/31 只 1–3F 商場。
 - **墨田水族館／teamLab（v1.3）：** 墨田水族館 1/1 09:00–21:00、¥2,700／¥1,400 按官網 12/18；1/1 繁忙期可能需指定日時，Web 完售＝現場券賣機都冇；中學生／高校生帶學生證。teamLab 已移出預設（4 人約 ¥11,900），如另購自行查官網動態價／改期／退款規則；AI 繪本保留最初 teamLab 版本。
 - **Plan B 食店（v1.4）：**
-- **日本地名（v1.5）：** 酒店日文名按官方日文網站查核（`MIMARU東京 上野EAST`、`MIMARU東京 上野NORTH`、`MIMARU東京 上野御徒町`、`MIMARU東京 上野稲荷町`、`MIMARU東京 浅草STATION`、`トーセイホテル ココネ上野`、`KOKO HOTEL Residence 浅草かっぱ橋`、`相鉄フレッサイン 上野御徒町`、`渋谷エクセルホテル東急`）；店舖／食店日文名按官網；一般景點、車站、街道用常見日文名稱。日文標籤旨在方便問路／搜尋，實際導航以 Google Maps／站內指示為準；地址及入口可能因分店／場地調整，出發前再查。 Maidreamin、Sushiro、九州じゃんがら、焼肉ライク、一蘭、Marion Crepes 按 12/18 官方店舖頁／現行官網；年末年始營業時間、收費、訂位同兒童安排未逐間確認；標「估算」者非官方報價。座位限制已寫入卡：一蘭只有 21 個 counter 無桌席；焼肉ライク宇田川町店 26 席（22 個一人席＋2 張二人枱），冇四人枱且不設訂位；Maidreamin 入國料沿用先前官方查核，12/31 澀谷店有店內倒數活動。Plan B 只保留秋葉原＋澀谷，被砍景點唔會自動補回。
+- **日本地名（v1.5）：**
+- **交通地圖（v1.6）：** 路線圖為模式化示意、非按比例，只列行程主要站；時間／車費沿用先前查核（JR／單軌／Metro／都營），標「約／估」者為估算。站內轉乘、步行時間、出口（如 JR上野駅 入谷口、秋葉原 電気街口、澀谷 ハチ公口）以現場指示為準；出發前用 Google Maps／Navitime 查實時班次。 酒店日文名按官方日文網站查核（`MIMARU東京 上野EAST`、`MIMARU東京 上野NORTH`、`MIMARU東京 上野御徒町`、`MIMARU東京 上野稲荷町`、`MIMARU東京 浅草STATION`、`トーセイホテル ココネ上野`、`KOKO HOTEL Residence 浅草かっぱ橋`、`相鉄フレッサイン 上野御徒町`、`渋谷エクセルホテル東急`）；店舖／食店日文名按官網；一般景點、車站、街道用常見日文名稱。日文標籤旨在方便問路／搜尋，實際導航以 Google Maps／站內指示為準；地址及入口可能因分店／場地調整，出發前再查。 Maidreamin、Sushiro、九州じゃんがら、焼肉ライク、一蘭、Marion Crepes 按 12/18 官方店舖頁／現行官網；年末年始營業時間、收費、訂位同兒童安排未逐間確認；標「估算」者非官方報價。座位限制已寫入卡：一蘭只有 21 個 counter 無桌席；焼肉ライク宇田川町店 26 席（22 個一人席＋2 張二人枱），冇四人枱且不設訂位；Maidreamin 入國料沿用先前官方查核，12/31 澀谷店有店內倒數活動。Plan B 只保留秋葉原＋澀谷，被砍景點唔會自動補回。
 - 2026-11-01 起日本退稅改「リファンド方式」：店內先付含稅價、離境海關確認後才退；免稅品要隨身手提、寄艙前辦；同一單漏帶一件可致全單不退。
 - **照片與插畫聲明**：主行程頁面的景點／交通／日圓照片來自 Wikimedia Commons，依原授權標示攝影者、授權與原始連結（見 `#/sources`「實景照片來源與授權」）；只經縮放、壓縮及版面裁切。封面繪本原圖由用戶提供；29 幅水彩風插畫由本地 AI 生成，只保留於「旅程繪本」及總覽預告，屬氣氛示意，並非實際店舖、酒店房間、展覽、角色、航班或現場照片；所有角色、建築與餐點以官方及現場為準。
 - 視覺與內容由 DeepSeek Harness 為一家四口整理；非官方旅遊指南。
