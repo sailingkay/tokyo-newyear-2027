@@ -9,7 +9,9 @@
 
 **v1.2 澀谷半日＋住宿推介（2026-12-18 晚）：** 新增 `#/shibuya` 四站半日行程（14:00 八公像外圍＋十字路口 → PARCO 6F 任天堂／寶可夢 → 16:20 宮下公園 1–3F 或 SHIBUYA SKY → 17:15 早晚餐 → 18:05 離澀谷去丸之內）。按官方 12/17–18 公告加入關鍵限制：SHIBUYA SKY 12/31 10:00–21:00（最後入場 20:00）、1/1 休業、1/2–3 11:20–22:30（最後入場 21:20）；門票成人 14:59 前 ¥2,700／15:00 後 ¥3,400，小學生當日窗口 ¥1,200；宮下公園天台及 RF 星巴克 12/29–1/3 休園／休業，12/31 只 1–3F 商場 11:00–18:00；八公像圍板、PARCO 12/31 仍未能確認。新增 `#/hotels` 住宿短名單 9 間（MIMARU Ueno East／North 首選、同區 Okachimachi／Inaricho／Asakusa Station 後備、Tosei Cocone Ueno 預算一房、KOKO 廚房洗衣機、Sotetsu 兩房、Shibuya Excel 4 人房），清楚區分 12/17 報價快照 vs 12/18 只查房型；並新增 4 張澀谷實景照片。
 
-> 下載檔（`downloads/` 的 PDF／Markdown）為 2026-12-17 v1.0 原版排版，未包含 2026-12-18 影片共識修訂、澀谷半日及住宿推介；網站版為最新行程。
+**v1.3 預算修訂（2026-12-18 晚）：** teamLab Planets（4 人約 ¥11,900）超出預算，移出預設；Day 4 改為**同一個站（押上）嘅墨田水族館＋東京晴空塔**。墨田水族館 1/1 09:00–21:00（最後入場 20:00；受付至閉館前 1 小時），成人 ¥2,700、中・小學生 ¥1,400，2 大 2 中／小學生約 ¥8,200（≈HK$397；14 歲如高中生 ¥2,000，總額約 ¥8,800），建議官網 Web 預售；午餐、購物、晚餐全部喺 Solamachi，取消 Eggs 'n Things 豐洲午餐。兩張預約票合計約 ¥17,200 起（≈HK$832），比原 teamLab＋晴空塔約省 **¥3,700（≈HK$179）**；三級預算門票各減 HK$200，總額改為 **HK$49,500／77,700／108,700**。teamLab 實景照片換成墨田水族館企鵝／水母；AI 繪本及封面保留最初 teamLab 版本並明確標示「原稿／可選加購」，Day 5 前嘅 teamLab 裝備與清單同步改為水族館。
+
+> 下載檔（`downloads/` 的 PDF／Markdown）為 2026-12-17 v1.0 原版排版，未包含 2026-12-18 影片共識修訂、澀谷半日、住宿推介及 v1.3 墨田水族館替代；網站版為最新行程。
 
 > 資料查證日：**2026-12-17**。機票、酒店、門票均未代訂；本文沒有收取任何酒店、餐廳或航空公司佣金。票價、營業時間、預約安排會變，出發前請再查官方最新公佈。
 
@@ -17,7 +19,7 @@
 
 14 個 view、一條 hash route、唔使 build，GitHub Pages 直接靜態發佈。全站用 **sticky 頂部雙行選單**：任何時候、任何捲動位置都可以一撳轉頁；手機版頂部選單可以左右滑，active 頁自動捲入視野。
 
-視覺分兩層：**主行程頁用真實旅遊照片**（26 張 Wikimedia Commons 實景照：東京站、雷門、秋葉原、明治神宮、澀谷、八公像、PARCO、宮下公園、SHIBUYA SKY 觀景台、丸之內燈飾、teamLab、晴空塔、上野、單軌、Suica、日圓等，附攝影者／授權／原始連結）；**封面繪本原圖＋29 幅本地 AI 水彩風旅遊插畫**（DreamShaper 8／ComfyUI-ZLUDA）保留在總覽「旅途繪本」預告同 `#/story` 繪本 gallery。所有圖片可點擊放大、鍵盤左右翻頁。
+視覺分兩層：**主行程頁用真實旅遊照片**（26 張 Wikimedia Commons 實景照：東京站、雷門、秋葉原、明治神宮、澀谷、八公像、PARCO、宮下公園、SHIBUYA SKY 觀景台、丸之內燈飾、墨田水族館企鵝／水母、晴空塔、上野、單軌、Suica、日圓等，附攝影者／授權／原始連結）；**封面繪本原圖＋29 幅本地 AI 水彩風旅遊插畫**（DreamShaper 8／ComfyUI-ZLUDA）保留在總覽「旅途繪本」預告同 `#/story` 繪本 gallery。所有圖片可點擊放大、鍵盤左右翻頁。
 
 | 路由 | 內容 |
 |---|---|
@@ -26,7 +28,7 @@
 | `#/akiba` | 10 站秋葉原路線（Cut Don Quijote、加入回血時段）、可篩選店舖卡、遊戲機年齡限制、主題 café 比較、零用錢「三信封」互動計算機、安全禮儀 |
 | `#/shibuya` | **澀谷半日**：3 個除夕提醒、14:00–18:05 四站 timeline、4 個站點卡＋實景照片、3 種玩法（主線／日落加購／落雨早收）、除夕時間一覽、SHIBUYA SKY 票價與未計預算聲明 |
 | `#/story` | **旅程繪本**：封面原圖中心舞台、29 幅 AI 插畫分類 gallery、group filter、lightbox 放大／翻頁（AI 插畫只保留喺呢頁同總覽預告） |
-| `#/tickets` | 兩張定時票、年末年始開放時間速查、2026-11-01 退稅新制 5 步＋DO／DON'T |
+| `#/tickets` | 兩張預約票（墨田水族館＋晴空塔）、年末年始開放時間速查、2026-11-01 退稅新制 5 步＋DO／DON'T；teamLab 已移出預設並註明 |
 | `#/stay` | 羽田↔上野交通、IC 卡、市內車費、回程「倒推離開上野」計算機、MIMARU 等住宿報價快照 |
 | `#/hotels` | **住宿推介（v1.2）**：3 個結論、9 間短名單（價錢／房型／床位／設施／注意）、上野 vs 淺草 vs 澀谷地區比較表、6 條訂房核對事項；清楚標示 12/17 報價快照同 12/18 只查房型 |
 | `#/budget` | 精簡／舒適／寬裕三級預算，可切換睇每項開支；假設與超支風險 |
@@ -47,7 +49,7 @@
 - **LocalStorage 狀態**：checklist 剔號即時同步總覽頁「今日就要做」5 件事（同一 `data-check` key 在兩處出現）；只存使用者自己部裝置，唔上傳。
 - **互動計算機**：秋葉原三信封（JPY→HKD）、回程航班倒推、預算情境切換、店舖分類 filter、路線站跳去店舖卡。
 - **容器查詢 responsive tables**：`@container` 將表格在窄容器變 stacked cards，`td::before` 用 `data-label` 顯示欄名；唔會水平爆版。 
-- **PWA／離線**：`manifest.webmanifest`＋`sw.js`（只在 HTTPS production 註冊，cache `tokyo-ny-2027-v4`）。App shell network-first（更新即到）、離線 fallback 快取；precache 封面小圖、family-walk、5 張總覽日卡、澀谷十字路口及 SHIBUYA SKY 實景相；其餘 art、實景照片同 PDF／Markdown 首次睇過／下載後 runtime cache。可「加到主畫面」；PDF／Markdown 首次下載後亦可離線。 
+- **PWA／離線**：`manifest.webmanifest`＋`sw.js`（只在 HTTPS production 註冊，cache `tokyo-ny-2027-v5`）。App shell network-first（更新即到）、離線 fallback 快取；precache 封面小圖、family-walk、5 張總覽日卡、澀谷十字路口、SHIBUYA SKY 及墨田水族館企鵝實景相；其餘 art、實景照片同 PDF／Markdown 首次睇過／下載後 runtime cache。可「加到主畫面」；PDF／Markdown 首次下載後亦可離線。 
 - **列印樣式**：`@media print` 隱藏 top nav／互動工具／大部分 art，只印當前 view；完整 18 頁 PDF 亦可直接下載。
 - **A11y**：語義 landmarks、skip link、可見 focus ring、contrast、`prefers-reduced-motion`、touch targets、`tel:` 緊急連結、外部連結 `rel="noopener noreferrer"`。
 
@@ -86,7 +88,7 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 ## 更新流程
 
 1. 改內容／樣式。
-2. 如果改咗 `index.html`／`styles.css`／`app.js`／icons／precache 清單，**bump `sw.js` 的 `CACHE_VERSION`**（現時 `tokyo-ny-2027-v4`，下次 `v5`）；app shell 本身係 network-first，但 bump 可清走舊 cache。
+2. 如果改咗 `index.html`／`styles.css`／`app.js`／icons／precache 清單，**bump `sw.js` 的 `CACHE_VERSION`**（現時 `tokyo-ny-2027-v5`，下次 `v6`）；app shell 本身係 network-first，但 bump 可清走舊 cache。
 3. 更新 PDF／Markdown 時，同時換 `downloads/` 兩個檔。
 4. commit → push `main` → GitHub Pages（legacy build from `main` / root）自動重新 build；約一分鐘。
 5. 用 `#/day/2`、`#/akiba` 等 deep link 同 mobile 闊度（390px）再驗收。
@@ -100,6 +102,7 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 - `#/budget`：切換精簡／舒適／寬裕 → 各自總額 `HK$49,700`／`77,900`／`108,900`。
 - `#/day/2`：10 個停靠點、Animate 後有 14:35–15:20「返上野酒店放低戰利品」；點 header 實景相 → 相片 lightbox（counter `5 / 22`、CC0 出處）；`←`／`→` 翻頁，Esc 關閉。
 - `#/day/3`：時間表增至 11 項，14:00–16:20 八公像＋PARCO 6F、16:20–17:10 宮下 1–3F 或 SHIBUYA SKY、17:15–18:05 早晚餐、18:05 出發睇燈。
+- `#/day/4`：v1.3 改為 8 項：09:30 墨田水族館（¥8,200）、11:45 Solamachi 午餐、13:00 購物、14:00 晴空塔＋Hokusai×Sanrio、17:20 晚餐、19:30 返上野；照片為企鵝／水母／晴空塔。
 - `#/shibuya`：3 張提醒卡、4 站 timeline、4 張站點卡、3 種玩法、除夕時間表、票價卡；實景相 lightbox counter 總數 26。
 - `#/hotels`：3 張結論卡、9 張住宿 pick；MIMARU East／North 價錢標明 12/17 快照，其餘標明未查價；比較表同訂房 tips。
 - `#/story`：按「Day 2」→ 只顯示 Day 2 5 幅；按封面繪本或任何一幅 → `<dialog>` lightbox 開啟，`←`／`→` 翻頁，Esc 關閉；AI 繪本 lightbox counter 總數 30。
@@ -112,6 +115,7 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 - 導覽路線車費／時間部分為估算；的士實價未能確認，未列作預算確定數字。
 - 未確定：Shibuya PARCO 12/31 時間（官網維修）、GiGO／Mandarake／扭蛋店／Maidreamin／Gratte 年末特別安排、AFURI 12/31 時間、晴空塔浮動票價、teamLab 1/1 餘票、Welcome Suica Mobile 外國卡適用性。
 - **澀谷／住宿補充：** 官方 12/18 查核 SHIBUYA SKY、MIYASHITA PARK 及 MIMARU／Excel／Tosei 房型；只有 MIMARU Ueno East／North 有 12/17 總價及房量快照，其餘酒店未查你日子價格／空房，詳見 `#/hotels` 及各卡標示。SHIBUYA SKY 日落時段限量、天候不佳可關天台；宮下公園天台 12/29–1/3 休園，12/31 只 1–3F 商場。
+- **墨田水族館／teamLab（v1.3）：** 墨田水族館 1/1 09:00–21:00、¥2,700／¥1,400 按官網 12/18；1/1 繁忙期可能需指定日時，Web 完售＝現場券賣機都冇；中學生／高校生帶學生證。teamLab 已移出預設（4 人約 ¥11,900），如另購自行查官網動態價／改期／退款規則；AI 繪本保留最初 teamLab 版本。
 - 2026-11-01 起日本退稅改「リファンド方式」：店內先付含稅價、離境海關確認後才退；免稅品要隨身手提、寄艙前辦；同一單漏帶一件可致全單不退。
 - **照片與插畫聲明**：主行程頁面的景點／交通／日圓照片來自 Wikimedia Commons，依原授權標示攝影者、授權與原始連結（見 `#/sources`「實景照片來源與授權」）；只經縮放、壓縮及版面裁切。封面繪本原圖由用戶提供；29 幅水彩風插畫由本地 AI 生成，只保留於「旅程繪本」及總覽預告，屬氣氛示意，並非實際店舖、酒店房間、展覽、角色、航班或現場照片；所有角色、建築與餐點以官方及現場為準。
 - 視覺與內容由 DeepSeek Harness 為一家四口整理；非官方旅遊指南。

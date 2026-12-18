@@ -256,7 +256,7 @@
   /* Checklist: localStorage + sync across overview and checklist        */
   /* ------------------------------------------------------------------ */
   var STORE_KEY = "tokyo-ny-2027-checklist-v1";
-  var URGENT_KEYS = ["book-teamlab", "book-skytree", "book-hotel", "book-flights", "insurance-vjw"];
+var URGENT_KEYS = ["book-sumida", "book-skytree", "book-hotel", "book-flights", "insurance-vjw"];
   var checkInputs = $$(".check-input[data-check]");
   var checkState = {};
 
