@@ -1422,3 +1422,140 @@ body:has(.drawer[open]), body:has(.lightbox[open]) { overflow: hidden; }
   #photo-credits { display: none !important; }
   .lightbox__credit { display: none !important; }
 }
+
+/* ==========================================================================
+   v4 — Shibuya half-day + accommodation shortlist
+   ========================================================================== */
+.view--shibuya, .view--hotels { --accent: var(--sun); }
+.shibuya-alerts { margin-top: 2px; }
+.alert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; align-items: stretch; }
+.alert-card { --tone: var(--sun); position: relative; min-width: 0; padding: 17px 18px 15px; border: 1px solid var(--line); border-top: 3px solid var(--tone); border-radius: 5px 18px 16px 16px; background: linear-gradient(165deg, #fffdf8, #fbf3e5); overflow: hidden; }
+.alert-card--red { --tone: var(--sun); }
+.alert-card--teal { --tone: var(--teal); }
+.alert-card--gold { --tone: var(--gold-deep); }
+.alert-card__no { display: block; font-family: var(--font-display); font-weight: 900; font-size: 11px; letter-spacing: .08em; color: var(--tone); margin-bottom: 3px; }
+.alert-card h2 { font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.4; margin: 0 0 6px; color: var(--ink); letter-spacing: .015em; }
+.alert-card p { font-size: 12.3px; line-height: 1.8; color: var(--ink-2); margin: 0; }
+.alert-card p strong { color: var(--ink); }
+
+.shibuya-timeline { max-width: 960px; }
+.shibuya-timeline .tl-item { grid-template-columns: 94px 18px minmax(0, 1fr); }
+.shibuya-timeline .tl-time { white-space: nowrap; }
+.shibuya-stop__note { margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--line-2); color: var(--muted); font-size: 12px; }
+.shibuya-stop__note strong { color: var(--ink-2); }
+
+.spot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
+.spot-card { --tone: var(--sun); display: flex; flex-direction: column; min-width: 0; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--tone); border-radius: 5px 20px 18px 18px; overflow: hidden; }
+.spot-card--red { --tone: var(--sun); }
+.spot-card--gold { --tone: var(--gold-deep); }
+.spot-card--teal { --tone: var(--teal); }
+.spot-card--ink { --tone: #6e8790; }
+.spot-card__media { padding: 9px 9px 0; }
+.spot-card__zoom { aspect-ratio: 16 / 9.6; border-radius: 4px 15px 12px 12px; }
+.spot-card__body { padding: 12px 17px 15px; }
+.spot-card__tag { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #f6eddf; color: var(--tone); font-size: 9.5px; font-weight: 700; letter-spacing: .05em; line-height: 1.8; margin-bottom: 5px; }
+.spot-card h3 { font-family: var(--font-display); font-weight: 700; font-size: 19px; line-height: 1.4; margin: 0 0 7px; color: var(--ink); }
+.spot-card .bullet-list li { font-size: 12.3px; line-height: 1.8; margin-bottom: 6px; }
+.spot-card .bullet-list li::before { background: var(--tone); }
+
+.plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; align-items: stretch; }
+.plan-card { --tone: var(--sun); display: flex; flex-direction: column; min-width: 0; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--tone); border-radius: 5px 19px 17px 17px; padding: 16px 17px 14px; }
+.plan-card--red { --tone: var(--sun); }
+.plan-card--teal { --tone: var(--teal); }
+.plan-card--gold { --tone: var(--gold-deep); }
+.plan-card__top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.plan-card__key { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--tone); color: #fffaf0; font-family: var(--font-display); font-weight: 900; font-size: 12px; flex: none; }
+.plan-card__badge { font-size: 9.5px; font-weight: 700; letter-spacing: .06em; color: var(--tone); border: 1px solid rgba(11, 39, 50, .1); background: #fbf4e8; border-radius: 999px; padding: 1px 8px; line-height: 1.8; }
+.plan-card h3 { font-family: var(--font-display); font-weight: 700; font-size: 16.5px; line-height: 1.45; margin: 0 0 8px; color: var(--ink); }
+.plan-steps { list-style: none; margin: 0 0 10px; padding: 0; counter-reset: plan; display: flex; flex-direction: column; gap: 5px; }
+.plan-steps li { counter-increment: plan; position: relative; padding-inline-start: 20px; font-size: 12.1px; line-height: 1.7; color: var(--ink-2); margin: 0; }
+.plan-steps li::before { content: counter(plan); position: absolute; left: 0; top: .22em; width: 14px; height: 14px; border-radius: 50%; background: #f3eadb; color: var(--tone); font-family: var(--font-sans); font-weight: 700; font-size: 8.5px; display: flex; align-items: center; justify-content: center; }
+.plan-card__note { margin: auto 0 0; padding-top: 8px; border-top: 1px dashed var(--line-2); font-size: 11.3px; line-height: 1.72; color: var(--muted); }
+
+.fare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+.fare-card { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 14px 15px 13px; border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(165deg, #fffdf8, #f9f1e3); }
+.fare-card > span { font-size: 10px; font-weight: 700; letter-spacing: .07em; color: var(--gold-deep); }
+.fare-card strong { font-family: var(--font-display); font-weight: 700; font-size: 16.5px; line-height: 1.5; color: var(--ink); }
+.fare-card small { font-size: 11px; line-height: 1.65; color: var(--muted); }
+
+/* ---- Stay picks ---- */
+.hotel-verdict-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; align-items: stretch; }
+.verdict-card { --tone: var(--sun); min-width: 0; padding: 17px 18px 15px; border: 1px solid var(--line); border-top: 3px solid var(--tone); border-radius: 5px 19px 17px 17px; background: linear-gradient(165deg, #fffdf8, #faf2e4); }
+.verdict-card--red { --tone: var(--sun); }
+.verdict-card--teal { --tone: var(--teal); }
+.verdict-card--gold { --tone: var(--gold-deep); }
+.verdict-card__no { display: block; font-family: var(--font-display); font-weight: 900; font-size: 11px; letter-spacing: .08em; color: var(--tone); margin-bottom: 4px; }
+.verdict-card h3 { font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.42; margin: 0 0 6px; color: var(--ink); }
+.verdict-card p { font-size: 12.2px; line-height: 1.8; color: var(--ink-2); margin: 0; }
+.verdict-card p strong { color: var(--ink); }
+
+.pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; align-items: start; }
+.pick-card { --tone: var(--sun); min-width: 0; padding: 16px 18px 14px; border: 1px solid var(--line); border-top: 3px solid var(--tone); border-radius: 5px 20px 18px 18px; background: var(--card); display: flex; flex-direction: column; scroll-margin-top: calc(var(--header-h) + 18px); }
+.pick-card--red { --tone: var(--sun); }
+.pick-card--gold { --tone: var(--gold-deep); }
+.pick-card--teal { --tone: var(--teal); }
+.pick-card--ink { --tone: #6e8790; }
+.pick-card__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px 10px; margin-bottom: 7px; }
+.pick-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #f7eddf; color: var(--tone); font-size: 9.5px; font-weight: 700; letter-spacing: .04em; line-height: 1.7; }
+.pick-price { font-family: var(--font-display); font-weight: 900; font-size: 19px; line-height: 1.35; color: var(--tone); letter-spacing: .01em; white-space: nowrap; }
+.pick-price.is-tbd { font-family: var(--font-sans); font-weight: 600; font-size: 11.5px; color: var(--muted); white-space: normal; text-align: right; }
+.pick-card h3 { font-family: var(--font-display); font-weight: 700; font-size: 21px; line-height: 1.38; margin: 0 0 3px; color: var(--ink); letter-spacing: .012em; }
+.pick-place { font-size: 11.5px; line-height: 1.65; color: var(--muted); margin: 0 0 9px; }
+.pick-facts { margin: 0 0 9px; border-top: 1px solid var(--line-2); }
+.pick-facts > div { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 8px; padding: 6px 0; border-bottom: 1px dashed var(--line-2); }
+.pick-facts dt { font-size: 10px; font-weight: 700; letter-spacing: .03em; color: var(--tone); line-height: 1.75; }
+.pick-facts dd { margin: 0; font-size: 12.2px; line-height: 1.78; color: var(--ink-2); }
+.pick-verdict { font-size: 12.3px; line-height: 1.8; color: var(--ink-2); margin: 0 0 7px; }
+.pick-verdict strong { color: var(--ink); }
+.pick-warn { font-size: 11.2px; line-height: 1.72; color: #8b5b19; background: #fbf1dc; border-radius: 10px; padding: 8px 10px; margin: 0 0 10px; }
+.pick-warn strong { color: #7e4b0c; }
+.pick-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 5px 12px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line-2); }
+.pick-price-note { font-size: 10.3px; line-height: 1.6; color: var(--muted); flex: 1 1 220px; text-align: right; }
+.pick-foot .text-link { font-size: 11.5px; }
+
+.area-duel { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-top: 15px; }
+.area-duel__item { margin: 0; min-width: 0; }
+.area-duel__zoom { aspect-ratio: 16 / 8.2; border-radius: 5px 18px 16px 16px; box-shadow: 0 12px 26px -22px rgba(11, 39, 50, .45), 0 0 0 1px var(--line); }
+.area-duel__item figcaption { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 7px 2px 0; }
+.area-duel__item figcaption strong { font-family: var(--font-display); font-weight: 700; font-size: 13px; color: var(--ink); }
+.area-duel__item figcaption span { font-size: 11.3px; color: var(--ink-2); line-height: 1.65; }
+.hotel-tips { margin: 0 0 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 7px 24px; }
+.hotel-tips li { font-size: 12.5px; line-height: 1.82; margin: 0; }
+.hotel-tips li::before { background: var(--gold-deep); }
+.hotel-tips strong { color: var(--ink); }
+
+@media (max-width: 1080px) {
+  .plan-grid, .alert-grid, .hotel-verdict-grid, .fare-grid { grid-template-columns: 1fr; }
+  .plan-card { padding: 14px 16px; }
+}
+@media (max-width: 900px) {
+  .spot-grid, .pick-grid { grid-template-columns: 1fr; }
+  .hotel-tips { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .view--hotels .view-title { font-size: clamp(25px, 6.9vw, 34px); line-height: 1.24; }
+  .alert-card, .verdict-card, .plan-card, .pick-card { padding: 14px 14px 13px; border-radius: 5px 16px 14px 14px; }
+  .alert-card h2 { font-size: 17px; }
+  .alert-card p, .verdict-card p { font-size: 12px; }
+  .spot-card__media { padding: 7px 7px 0; }
+  .spot-card__body { padding: 11px 14px 13px; }
+  .spot-card h3 { font-size: 18px; }
+  .shibuya-timeline .tl-item { grid-template-columns: 82px 14px minmax(0, 1fr); column-gap: 2px; }
+  .shibuya-timeline .tl-time { font-size: 9.8px; padding-top: 12px; letter-spacing: 0; }
+  .shibuya-stop__note { font-size: 11.2px; }
+  .shibuya-timeline .tl-title { font-size: 14.5px; }
+  .shibuya-timeline .tl-note { font-size: 11.8px; }
+  .pick-card h3 { font-size: 19px; }
+  .pick-price { font-size: 18px; white-space: normal; }
+  .pick-price.is-tbd { text-align: left; }
+  .pick-facts > div { grid-template-columns: 78px minmax(0, 1fr); }
+  .pick-price-note { text-align: left; }
+  .fare-card strong { font-size: 15.5px; }
+  .area-duel { grid-template-columns: 1fr; }
+  .area-duel__zoom { aspect-ratio: 16 / 8.8; }
+  .hotel-tips li { font-size: 12.1px; }
+}
+@media print {
+  .shibuya-alerts, .plan-grid, .fare-grid, .area-duel, .hotel-verdict-grid, .pick-grid { display: block !important; }
+  .alert-card, .plan-card, .spot-card, .pick-card, .verdict-card, .fare-card { break-inside: avoid; margin-bottom: 4mm; }
+}

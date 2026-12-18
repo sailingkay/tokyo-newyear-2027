@@ -7,7 +7,9 @@
 
 **v1.1 影片共識修訂（2026-12-18）：** 按常見東京旅遊片／blog 的共識做減法與風險管理——Day 1 取消丸之內加場，只食飯、行阿美橫町、上野一次過買藥妝零食；Day 2 秋葉原由 11 站減至 10 站（Cut Don Quijote），加入 14:35–15:20 返上野酒店放低戰利品／叉電再戰；Day 3 設 13:30「PARCO 營業檢查點」，一見早收即提早去東京站食除夕飯＋睇燈；Day 4 午餐先訂位、晴空塔留到 16:40 日落後 17:20 才落樓；Day 5 08:00 先 check-out 寄行李，唔賭 late checkout。所有營業時間／票價仍以 2026-12-17 官方查證為準。
 
-> 下載檔（`downloads/` 的 PDF／Markdown）為 2026-12-17 v1.0 原版排版，未包含 2026-12-18 影片共識修訂；網站版為最新行程。
+**v1.2 澀谷半日＋住宿推介（2026-12-18 晚）：** 新增 `#/shibuya` 四站半日行程（14:00 八公像外圍＋十字路口 → PARCO 6F 任天堂／寶可夢 → 16:20 宮下公園 1–3F 或 SHIBUYA SKY → 17:15 早晚餐 → 18:05 離澀谷去丸之內）。按官方 12/17–18 公告加入關鍵限制：SHIBUYA SKY 12/31 10:00–21:00（最後入場 20:00）、1/1 休業、1/2–3 11:20–22:30（最後入場 21:20）；門票成人 14:59 前 ¥2,700／15:00 後 ¥3,400，小學生當日窗口 ¥1,200；宮下公園天台及 RF 星巴克 12/29–1/3 休園／休業，12/31 只 1–3F 商場 11:00–18:00；八公像圍板、PARCO 12/31 仍未能確認。新增 `#/hotels` 住宿短名單 9 間（MIMARU Ueno East／North 首選、同區 Okachimachi／Inaricho／Asakusa Station 後備、Tosei Cocone Ueno 預算一房、KOKO 廚房洗衣機、Sotetsu 兩房、Shibuya Excel 4 人房），清楚區分 12/17 報價快照 vs 12/18 只查房型；並新增 4 張澀谷實景照片。
+
+> 下載檔（`downloads/` 的 PDF／Markdown）為 2026-12-17 v1.0 原版排版，未包含 2026-12-18 影片共識修訂、澀谷半日及住宿推介；網站版為最新行程。
 
 > 資料查證日：**2026-12-17**。機票、酒店、門票均未代訂；本文沒有收取任何酒店、餐廳或航空公司佣金。票價、營業時間、預約安排會變，出發前請再查官方最新公佈。
 
@@ -15,16 +17,18 @@
 
 14 個 view、一條 hash route、唔使 build，GitHub Pages 直接靜態發佈。全站用 **sticky 頂部雙行選單**：任何時候、任何捲動位置都可以一撳轉頁；手機版頂部選單可以左右滑，active 頁自動捲入視野。
 
-視覺分兩層：**主行程頁用真實旅遊照片**（22 張 Wikimedia Commons 實景照：東京站、雷門、秋葉原、明治神宮、澀谷、丸之內燈飾、teamLab、晴空塔、上野、單軌、Suica、日圓等，附攝影者／授權／原始連結）；**封面繪本原圖＋29 幅本地 AI 水彩風旅遊插畫**（DreamShaper 8／ComfyUI-ZLUDA）保留在總覽「旅途繪本」預告同 `#/story` 繪本 gallery。所有圖片可點擊放大、鍵盤左右翻頁。
+視覺分兩層：**主行程頁用真實旅遊照片**（26 張 Wikimedia Commons 實景照：東京站、雷門、秋葉原、明治神宮、澀谷、八公像、PARCO、宮下公園、SHIBUYA SKY 觀景台、丸之內燈飾、teamLab、晴空塔、上野、單軌、Suica、日圓等，附攝影者／授權／原始連結）；**封面繪本原圖＋29 幅本地 AI 水彩風旅遊插畫**（DreamShaper 8／ComfyUI-ZLUDA）保留在總覽「旅途繪本」預告同 `#/story` 繪本 gallery。所有圖片可點擊放大、鍵盤左右翻頁。
 
 | 路由 | 內容 |
 |---|---|
-| `#/overview` | Hero、旅程倒數、五日總覽、五個「影片共識」取捨、今日就要做 5 件事（可剔）、上野基地車程、旅途繪本預告 |
+| `#/overview` | Hero、旅程倒數、五日總覽、六個「影片共識」取捨、今日就要做 5 件事（可剔）、上野基地車程、旅途繪本預告 |
 | `#/day/1` … `#/day/5` | 每日時間表、今日主場、實用提示、B 計劃＋「今日速寫」實景相；可獨立分享（例如 `…/#/day/2`） |
 | `#/akiba` | 10 站秋葉原路線（Cut Don Quijote、加入回血時段）、可篩選店舖卡、遊戲機年齡限制、主題 café 比較、零用錢「三信封」互動計算機、安全禮儀 |
+| `#/shibuya` | **澀谷半日**：3 個除夕提醒、14:00–18:05 四站 timeline、4 個站點卡＋實景照片、3 種玩法（主線／日落加購／落雨早收）、除夕時間一覽、SHIBUYA SKY 票價與未計預算聲明 |
 | `#/story` | **旅程繪本**：封面原圖中心舞台、29 幅 AI 插畫分類 gallery、group filter、lightbox 放大／翻頁（AI 插畫只保留喺呢頁同總覽預告） |
 | `#/tickets` | 兩張定時票、年末年始開放時間速查、2026-11-01 退稅新制 5 步＋DO／DON'T |
 | `#/stay` | 羽田↔上野交通、IC 卡、市內車費、回程「倒推離開上野」計算機、MIMARU 等住宿報價快照 |
+| `#/hotels` | **住宿推介（v1.2）**：3 個結論、9 間短名單（價錢／房型／床位／設施／注意）、上野 vs 淺草 vs 澀谷地區比較表、6 條訂房核對事項；清楚標示 12/17 報價快照同 12/18 只查房型 |
 | `#/budget` | 精簡／舒適／寬裕三級預算，可切換睇每項開支；假設與超支風險 |
 | `#/checklist` | 倒數預訂時間線＋24 項互動 checklist（localStorage、可清空、可列印） |
 | `#/emergency` | 一鍵撥號的緊急聯絡、護照遺失、身體不適、走散、Plan B、簡化版保底行程 |
@@ -37,13 +41,13 @@
 - **View caching（`content-visibility: hidden`）**：inactive views 保留已渲染狀態、離開 layout 同 paint，切返去幾乎即時；舊瀏覽器 fallback `display: none`。同時用 `inert`＋`aria-hidden` 將非 active view 移出鍵盤／輔助技術。
 - **View Transitions API**：支援的瀏覽器用 `document.startViewTransition()` 做 page cross-fade；唔支援就用 CSS `@keyframes` fallback；`prefers-reduced-motion` 時全部停用。 
 - **Focus 管理**：切 view 後 focus 去新 view 的標題（`tabindex="-1"`）；更新 `document.title`、`aria-current="page"`、live region 公告；skip link（JS 攔截，唔會破壞 hash router）。
-- **Native `<dialog>` lightbox（兩個獨立收藏）**：`showModal()` focus trap、Esc／backdrop／close 按鈕關閉、focus 回到原本觸發按鈕；← → 或畫面上／下一幅按鈕翻頁。`data-art-trigger` 去重後 30 幅（1 封面＋29 AI 插畫）；`data-photo-trigger` 去重後 22 張實景照片；照片 lightbox 逐張顯示「攝影者 · 授權 · Wikimedia Commons」並連到原始檔案。
+- **Native `<dialog>` lightbox（兩個獨立收藏）**：`showModal()` focus trap、Esc／backdrop／close 按鈕關閉、focus 回到原本觸發按鈕；← → 或畫面上／下一幅按鈕翻頁。`data-art-trigger` 去重後 30 幅（1 封面＋29 AI 插畫）；`data-photo-trigger` 去重後 26 張實景照片；照片 lightbox 逐張顯示「攝影者 · 授權 · Wikimedia Commons」並連到原始檔案。
 - **Gallery filter & lazy loading**：`#/story` 用 group filter 篩選 9 個分類（全部／Day 1–5／交通住宿／美食／預算清單）；插畫 `loading="lazy"`、`decoding="async"`，只有首屏 art 用 eager；固定 `width`/`height` 減少 CLS。
 - **Progressive enhancement**：HTML 先 render 好；JS 只加行為。無 JS 時仍可讀；有 JS 才有 router／互動。
 - **LocalStorage 狀態**：checklist 剔號即時同步總覽頁「今日就要做」5 件事（同一 `data-check` key 在兩處出現）；只存使用者自己部裝置，唔上傳。
 - **互動計算機**：秋葉原三信封（JPY→HKD）、回程航班倒推、預算情境切換、店舖分類 filter、路線站跳去店舖卡。
 - **容器查詢 responsive tables**：`@container` 將表格在窄容器變 stacked cards，`td::before` 用 `data-label` 顯示欄名；唔會水平爆版。 
-- **PWA／離線**：`manifest.webmanifest`＋`sw.js`（只在 HTTPS production 註冊，cache `tokyo-ny-2027-v3`）。App shell network-first（更新即到）、離線 fallback 快取；precache 封面小圖、family-walk 同 5 張總覽日卡實景相；其餘 art、實景照片同 PDF／Markdown 首次睇過／下載後 runtime cache。可「加到主畫面」；PDF／Markdown 首次下載後亦可離線。 
+- **PWA／離線**：`manifest.webmanifest`＋`sw.js`（只在 HTTPS production 註冊，cache `tokyo-ny-2027-v4`）。App shell network-first（更新即到）、離線 fallback 快取；precache 封面小圖、family-walk、5 張總覽日卡、澀谷十字路口及 SHIBUYA SKY 實景相；其餘 art、實景照片同 PDF／Markdown 首次睇過／下載後 runtime cache。可「加到主畫面」；PDF／Markdown 首次下載後亦可離線。 
 - **列印樣式**：`@media print` 隱藏 top nav／互動工具／大部分 art，只印當前 view；完整 18 頁 PDF 亦可直接下載。
 - **A11y**：語義 landmarks、skip link、可見 focus ring、contrast、`prefers-reduced-motion`、touch targets、`tel:` 緊急連結、外部連結 `rel="noopener noreferrer"`。
 
@@ -62,7 +66,7 @@
 │   ├── icon-192.png / icon-512.png
 │   ├── og-card.png          # 1200×630 social preview
 │   ├── images/              # 31 個 WebP：封面原圖＋小圖、29 幅 AI 插畫（1024–1152px 長邊）
-│   └── photos/              # 22 個 WebP 實景照片（最長邊 1400px，~4.9MB；Wikimedia Commons 授權）
+│   └── photos/              # 26 個 WebP 實景照片（最長邊 1400px，~5.7MB；Wikimedia Commons 授權）
 └── downloads/
     ├── tokyo-newyear-2027-guide.pdf   # 完整 18 頁彩色 PDF 手冊
     └── tokyo-newyear-2027-guide.md    # 完整文字版
@@ -82,7 +86,7 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 ## 更新流程
 
 1. 改內容／樣式。
-2. 如果改咗 `index.html`／`styles.css`／`app.js`／icons／precache 清單，**bump `sw.js` 的 `CACHE_VERSION`**（現時 `tokyo-ny-2027-v3`，下次 `v4`）；app shell 本身係 network-first，但 bump 可清走舊 cache。
+2. 如果改咗 `index.html`／`styles.css`／`app.js`／icons／precache 清單，**bump `sw.js` 的 `CACHE_VERSION`**（現時 `tokyo-ny-2027-v4`，下次 `v5`）；app shell 本身係 network-first，但 bump 可清走舊 cache。
 3. 更新 PDF／Markdown 時，同時換 `downloads/` 兩個檔。
 4. commit → push `main` → GitHub Pages（legacy build from `main` / root）自動重新 build；約一分鐘。
 5. 用 `#/day/2`、`#/akiba` 等 deep link 同 mobile 闊度（390px）再驗收。
@@ -95,8 +99,11 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 - `#/stay`：輸入 `17:00` → 到 T3 `14:00`、離開上野 `12:45`；按 `16:00` preset → `13:00`／`11:45`。
 - `#/budget`：切換精簡／舒適／寬裕 → 各自總額 `HK$49,700`／`77,900`／`108,900`。
 - `#/day/2`：10 個停靠點、Animate 後有 14:35–15:20「返上野酒店放低戰利品」；點 header 實景相 → 相片 lightbox（counter `5 / 22`、CC0 出處）；`←`／`→` 翻頁，Esc 關閉。
+- `#/day/3`：時間表增至 11 項，14:00–16:20 八公像＋PARCO 6F、16:20–17:10 宮下 1–3F 或 SHIBUYA SKY、17:15–18:05 早晚餐、18:05 出發睇燈。
+- `#/shibuya`：3 張提醒卡、4 站 timeline、4 張站點卡、3 種玩法、除夕時間表、票價卡；實景相 lightbox counter 總數 26。
+- `#/hotels`：3 張結論卡、9 張住宿 pick；MIMARU East／North 價錢標明 12/17 快照，其餘標明未查價；比較表同訂房 tips。
 - `#/story`：按「Day 2」→ 只顯示 Day 2 5 幅；按封面繪本或任何一幅 → `<dialog>` lightbox 開啟，`←`／`→` 翻頁，Esc 關閉；AI 繪本 lightbox counter 總數 30。
-- 390px 闊：頂部雙行選單 sticky、第二行可左右滑，active item 自動置中；所有 14 個 route 都冇頁面橫向 overflow。
+- 390px 闊：頂部雙行選單 sticky、第二行可左右滑，active item 自動置中；所有 16 個 route 都冇頁面橫向 overflow。
 - `prefers-reduced-motion: reduce`：hero／view transition 動畫停用。
 
 ## 資料來源與注意
@@ -104,6 +111,7 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 - 官方來源全列在網站「資料來源」頁（teamLab、東京晴空塔、淺草寺、明治神宮、澀谷區、Tokyo Metro、JR 東日本、東京單軌、MIMARU、日本観光庁、JNTO、香港入境處等）。
 - 導覽路線車費／時間部分為估算；的士實價未能確認，未列作預算確定數字。
 - 未確定：Shibuya PARCO 12/31 時間（官網維修）、GiGO／Mandarake／扭蛋店／Maidreamin／Gratte 年末特別安排、AFURI 12/31 時間、晴空塔浮動票價、teamLab 1/1 餘票、Welcome Suica Mobile 外國卡適用性。
+- **澀谷／住宿補充：** 官方 12/18 查核 SHIBUYA SKY、MIYASHITA PARK 及 MIMARU／Excel／Tosei 房型；只有 MIMARU Ueno East／North 有 12/17 總價及房量快照，其餘酒店未查你日子價格／空房，詳見 `#/hotels` 及各卡標示。SHIBUYA SKY 日落時段限量、天候不佳可關天台；宮下公園天台 12/29–1/3 休園，12/31 只 1–3F 商場。
 - 2026-11-01 起日本退稅改「リファンド方式」：店內先付含稅價、離境海關確認後才退；免稅品要隨身手提、寄艙前辦；同一單漏帶一件可致全單不退。
 - **照片與插畫聲明**：主行程頁面的景點／交通／日圓照片來自 Wikimedia Commons，依原授權標示攝影者、授權與原始連結（見 `#/sources`「實景照片來源與授權」）；只經縮放、壓縮及版面裁切。封面繪本原圖由用戶提供；29 幅水彩風插畫由本地 AI 生成，只保留於「旅程繪本」及總覽預告，屬氣氛示意，並非實際店舖、酒店房間、展覽、角色、航班或現場照片；所有角色、建築與餐點以官方及現場為準。
 - 視覺與內容由 DeepSeek Harness 為一家四口整理；非官方旅遊指南。

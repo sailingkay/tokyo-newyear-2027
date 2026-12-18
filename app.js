@@ -63,9 +63,11 @@
   var ROUTE_META = {
     overview: { nav: "總覽", title: DEFAULT_TITLE },
     akiba: { nav: "秋葉原", title: "秋葉原深度攻略｜東京跨年 5 日 4 夜" },
+    shibuya: { nav: "澀谷", title: "澀谷半日：八公像、PARCO、宮下公園與日落｜東京跨年 5 日 4 夜" },
     story: { nav: "旅程繪本", title: "旅途繪本：十架的愛，在其中｜東京跨年 5 日 4 夜" },
     tickets: { nav: "門票與退稅", title: "門票與退稅｜東京跨年 5 日 4 夜" },
     stay: { nav: "交通住宿", title: "交通與住宿｜東京跨年 5 日 4 夜" },
+    hotels: { nav: "住宿推介", title: "住宿推介：一家四口住上野定澀谷？｜東京跨年 5 日 4 夜" },
     budget: { nav: "預算", title: "預算｜東京跨年 5 日 4 夜" },
     checklist: { nav: "出發清單", title: "預訂時間線與出發清單｜東京跨年 5 日 4 夜" },
     emergency: { nav: "緊急應變", title: "緊急聯絡、應變與 Plan B｜東京跨年 5 日 4 夜" },
