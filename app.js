@@ -62,6 +62,7 @@
 
   var ROUTE_META = {
     overview: { nav: "總覽", title: DEFAULT_TITLE },
+    "plan-b": { nav: "Plan B", title: "Plan B：只保留秋葉原＋澀谷｜住宿與食店推介｜東京跨年 5 日 4 夜" },
     akiba: { nav: "秋葉原", title: "秋葉原深度攻略｜東京跨年 5 日 4 夜" },
     shibuya: { nav: "澀谷", title: "澀谷半日：八公像、PARCO、宮下公園與日落｜東京跨年 5 日 4 夜" },
     story: { nav: "旅程繪本", title: "旅途繪本：十架的愛，在其中｜東京跨年 5 日 4 夜" },
