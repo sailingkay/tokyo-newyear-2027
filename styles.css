@@ -2096,3 +2096,54 @@ body:has(.drawer[open]), body:has(.lightbox[open]) { overflow: hidden; }
 .trip-cluster__dot strong { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
 .trip-cluster__dot small { font-size: 8.5px; font-weight: 700; opacity: .9; }
 .trip-cluster-icon:hover .trip-cluster__dot { filter: brightness(1.07); }
+
+/* ==========================================================================
+   v1.10 — Minshuku / guesthouse / private rentals section (#minshuku)
+   ========================================================================== */
+.minshuku-intro { margin: 0 0 11px; padding: 10px 14px 9px; border-left: 3px solid var(--gold-deep); border-radius: 0 13px 13px 0; background: #fbf5e9; }
+.minshuku-intro p { margin: 0; font-size: 12.2px; line-height: 1.82; color: var(--ink-2); }
+.minshuku-intro strong { color: var(--ink); }
+.minshuku-card { border-top-color: var(--tone); }
+.minshuku-type { flex: none; display: inline-block; padding: 2px 8px; border-radius: 999px; background: #f1ede4; color: #586a6c; font-family: var(--font-ja); font-size: 9.4px; font-weight: 700; letter-spacing: .025em; line-height: 1.7; white-space: nowrap; }
+.minshuku-price-row { grid-template-columns: 1fr 1fr; }
+.minshuku-price-row > div { background: #fbf7ef; border-color: #eadfc9; }
+.minshuku-price-row small { color: #7a5a2a; }
+.minshuku-price-row strong { color: #4f3a1a; }
+.minshuku-closed { display: flex; align-items: flex-start; gap: 9px; margin: 12px 0 10px; padding: 10px 13px 9px; border: 1px solid #e8c9a4; border-radius: 5px 15px 13px 13px; background: #fdf3e7; }
+.minshuku-closed > span { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; background: #b86320; color: #fffaf0; font-size: 12px; font-weight: 700; }
+.minshuku-closed p { margin: 0; font-size: 11.9px; line-height: 1.8; color: #6b4b27; }
+.minshuku-closed strong { color: #5a3a16; }
+.minshuku-notes { display: grid; grid-template-columns: 1.2fr 1fr; gap: 11px; align-items: start; margin-top: 11px; }
+.minshuku-notes .callout { margin: 0; padding: 13px 14px 11px; }
+.minshuku-notes h3 { margin: 0 0 7px; font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.4; color: var(--ink); }
+.minshuku-notes .bullet-list { margin: 0; display: grid; grid-template-columns: 1fr; gap: 5px; }
+.minshuku-notes .bullet-list li { margin: 0; font-size: 11.7px; line-height: 1.8; }
+.minshuku-notes .bullet-list strong { color: var(--ink); }
+@media (max-width: 900px) {
+  .minshuku-notes { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .minshuku-intro { padding: 9px 11px 8px; }
+  .minshuku-intro p { font-size: 11.8px; }
+  .minshuku-closed { padding: 9px 10px 8px; }
+  .minshuku-closed p { font-size: 11.3px; }
+  .minshuku-notes .callout { padding: 11px 11px 9px; }
+  .minshuku-notes h3 { font-size: 17px; }
+  .minshuku-notes .bullet-list li { font-size: 11.3px; }
+  .minshuku-card .pick-badge { font-size: 9.1px; }
+}
+@media print { .minshuku-card { break-inside: avoid; margin-bottom: 4mm; } }
+
+.minshuku-pick-card { min-width: 0; padding: 16px 18px 14px; border: 1px solid var(--line); border-top: 3px solid var(--gold-deep); border-radius: 5px 20px 18px 18px; background: linear-gradient(150deg, #fffaf0, #f7f2e7); display: flex; flex-direction: column; }
+.minshuku-pick-card .eyebrow { margin-bottom: 3px; color: var(--sun-deep); }
+.minshuku-pick-card h3 { margin: 0 0 9px; font-family: var(--font-display); font-size: 21px; font-weight: 700; line-height: 1.38; color: var(--ink); letter-spacing: .012em; }
+.minshuku-pick-list { list-style: none; margin: 0 0 9px; padding: 0; display: grid; gap: 6px; }
+.minshuku-pick-list li { display: flex; flex-direction: column; gap: 1px; margin: 0; padding: 0 0 6px; border-bottom: 1px dashed var(--line-2); }
+.minshuku-pick-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.minshuku-pick-list strong { font-size: 12px; font-weight: 700; line-height: 1.65; color: var(--ink); }
+.minshuku-pick-list span { font-size: 11.4px; line-height: 1.7; color: var(--ink-2); }
+.minshuku-pick-note { margin: auto 0 0; padding-top: 8px; border-top: 1px solid var(--line-2); font-size: 11px; line-height: 1.75; color: #7b5a28; }
+@media (max-width: 720px) {
+  .minshuku-pick-card { padding: 14px 14px 13px; border-radius: 5px 16px 14px 14px; }
+  .minshuku-pick-card h3 { font-size: 19px; }
+}
