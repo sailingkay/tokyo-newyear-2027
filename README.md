@@ -15,7 +15,7 @@
 
 **v1.5 日本地名／問路標籤（2026-12-18 晚）：** 每日行程加日本地名，方便到埗搵路。每日頁頂加 **「日文地名：問路・畀司機睇」quick strip**（5 日共 26 個）；Day 1–5 全部 **47 個時間表項目**加獨立青綠色 **「日文」chip**（例如 `羽田空港第3ターミナル`、`上野駅 → 浅草駅（東京メトロ銀座線）`、`すみだ水族館（東京ソラマチ 5F・6F）`、`押上〈スカイツリー前〉駅`）；總覽 5 張日卡加日文主題。秋葉原 10 間店卡加官方日文店名；澀谷 4 站 timeline＋4 張站點卡加日文地名；住宿頁 9 張 pick＋交通住宿頁 4 張酒店卡加官方日文酒店名（`MIMARU東京 上野EAST`、`渋谷エクセルホテル東急`、`トーセイホテル ココネ上野` 等）；門票卡加 `すみだ水族館／東京スカイツリー`；Plan B 五日加日文地名、7 間食店加官方日文店名、4 間住宿加日文名。所有日文以 `lang="ja"` 標示，使用日文字體堆疊（Yu Gothic／Hiragino／Noto Sans JP）。版本 v1.5、SW cache `v7`。
 
-**v1.7 平民價住宿 6 間（2026-12-19 中午）：** 住宿頁新增 `#budget` 平民價專區，加入 6 間預算之選，全部集中上野／御徒町、基地唔變：**Washington R&B Hotel Ueno Hirokoji**（兩間 Twin 22.5㎡、120cm×2；平價組最闊落；早餐成人 ¥800；JR御徒町南口約3分／上野廣小路A4約1分）、**Super Hotel Ueno-Okachimachi**（兩間房；Standard 12㎡ 1–2人／Super Room 12㎡＋閣樓床 1–3人／Triple 14㎡ 2–3人；免費早餐 buffet＋免費 Welcome Bar、全館禁煙、投幣洗衣；JR御徒町約2分；check-in 15:00／out 10:00）、**KOKO HOTEL 上野駅前**（Twin 19㎡ 120cm×2、Deluxe Twin 21㎡ 可加床至3人；全室禁煙、Nanoe；JR上野廣小路口約3分／Metro上野3番出口約1分；15:00／11:00）、**Hotel Resol Ueno**（Twin 20㎡ 110cm×2、Modarlet Semi-Double 15㎡；JR上野淺草口・入谷口約1分）、**Tosei Hotel Cocone Ueno**（Family Bunk Four 16.39㎡ 2張上下格床 2–4人）、**Sotetsu Fresa Inn 上野御徒町**（Twin 14.4㎡；JR御徒町北口約3分／上野廣小路A4約1分／上野不忍口約7分）。另有 MIMARU 12/17 快照 vs 平民組估算對比 banner、6 張 budget cards（每晚／4晚目標預算、4人點住、設施、評語、留意、官網）、KOKO Residence 公寓提示、訂房 5 個動作、價錢免責聲明；Plan B 住宿段與交通住宿頁加平民價 callout；住宿頁標題 lede／verdict 02／chips／今日行動更新至 12/19。**價錢全部係「目標預算估算」（4 晚約 HK$6,000–12,000），唔係官網或平台即時報價；房型／床位／面積／位置／設施按官方頁 2026-12-19 核對。** 版本 v1.7、SW cache `v9`；nav 維持 18 links、18 views、9 個 shortlist pick 不變。
+**v1.7 平民價住宿 6 間（2026-12-19 中午）：** 住宿頁新增 `#budget` 平民價專區，加入 6 間預算之選，全部集中上野／御徒町、基地唔變：**Washington R&B Hotel Ueno Hirokoji**（兩間 Twin 22.5㎡、120cm×2；平價組最闊落；早餐成人 ¥800；JR御徒町南口約3分／上野廣小路A4約1分）、**Super Hotel Ueno-Okachimachi**（兩間房；Standard 12㎡ 1–2人／Super Room 12㎡＋閣樓床 1–3人／Triple 14㎡ 2–3人；免費早餐 buffet＋免費 Welcome Bar、全館禁煙、投幣洗衣；JR御徒町約2分；check-in 15:00／out 10:00）、**KOKO HOTEL 上野駅前**（Twin 19㎡ 120cm×2、Deluxe Twin 21㎡ 可加床至3人；全室禁煙、Nanoe；JR上野廣小路口約3分／Metro上野3番出口約1分；15:00／11:00）、**Hotel Resol Ueno**（Twin 20㎡ 110cm×2、Modarlet Semi-Double 15㎡；JR上野淺草口・入谷口約1分）、**Tosei Hotel Cocone Ueno**（Family Bunk Four 16.39㎡ 2張上下格床 2–4人）、**Sotetsu Fresa Inn 上野御徒町**（Twin 14.4㎡；JR御徒町北口約3分／上野廣小路A4約1分／上野不忍口約7分）。另有 MIMARU 12/17 快照 vs 平民組估算對比 banner、6 張 budget cards（每晚／4晚目標預算、4人點住、設施、評語、留意、官網）、KOKO Residence 公寓提示、訂房 5 個動作、價錢免責聲明；Plan B 住宿段與交通住宿頁加平民價 callout；住宿頁標題 lede／verdict 02／chips／今日行動更新至 12/19。**價錢全部係「目標預算估算」（4 晚約 HK$6,000–12,000），唔係官網或平台即時報價；房型／床位／面積／位置／設施按官方頁 2026-12-19 核對。** 同日亦補齊總覽結論：`render_overview` 嘅「住上野」BASE 段加 `.overview-budget` 卡（6 間平民價清單、MIMARU 快照對比、估算免責、按鈕去 `#/hotels`／`#/stay`），fineprint 改為 MIMARU 舒適首選＋估算說明；overview「今日搞」酒店 bullet 加平民價提示。版本 v1.7、SW cache `v10`；nav 維持 18 links、18 views、9 個 shortlist pick 不變。
 
 **v1.6 詳細交通地圖（2026-12-19 凌晨）：** 新增 `#/maps` 交通地圖圖集：**Map 01 五日交通總圖**（手繪 SVG 模式化路線圖，非按比例：上野基地、JR山手線環狀弧、東京モノレール、東京メトロ銀座線、都営浅草線、丸之內步行線、D4 半蔵門線回程註解、全部站名日文）；**Map 02 每日詳細路線圖**（五日頁籤、5 張 SVG 路線板、14 程車逐程列方向／轉車時機／途經站／時間／車費；Day1 2 程、Day2 5 程、Day3 4 程、Day4 4 程、Day5 2 程）；**10 組徒歩ルート**（出口→目的地，節點用日文＋中文說明）；**轉乘站・出口速查** 8 行；**五日車費估算**表（主要鐵路約 ¥3,459／成人）＋去程限定單軌＋JR 山手線優惠票提示。每個 Day 頁頂加「睇 Day X 詳細交通地圖」連結，可直接跳去對應日路線板。版本 v1.6、SW cache `v8`。
 
@@ -60,7 +60,7 @@
 - **LocalStorage 狀態**：checklist 剔號即時同步總覽頁「今日就要做」5 件事（同一 `data-check` key 在兩處出現）；只存使用者自己部裝置，唔上傳。
 - **互動計算機**：秋葉原三信封（JPY→HKD）、回程航班倒推、預算情境切換、店舖分類 filter、路線站跳去店舖卡。
 - **容器查詢 responsive tables**：`@container` 將表格在窄容器變 stacked cards，`td::before` 用 `data-label` 顯示欄名；唔會水平爆版。 
-- **PWA／離線**：`manifest.webmanifest`＋`sw.js`（只在 HTTPS production 註冊，cache `tokyo-ny-2027-v9`）。App shell network-first（更新即到）、離線 fallback 快取；precache 封面小圖、family-walk、5 張總覽日卡、澀谷十字路口、SHIBUYA SKY 及墨田水族館企鵝實景相；其餘 art、實景照片同 PDF／Markdown 首次睇過／下載後 runtime cache。可「加到主畫面」；PDF／Markdown 首次下載後亦可離線。 
+- **PWA／離線**：`manifest.webmanifest`＋`sw.js`（只在 HTTPS production 註冊，cache `tokyo-ny-2027-v10`）。App shell network-first（更新即到）、離線 fallback 快取；precache 封面小圖、family-walk、5 張總覽日卡、澀谷十字路口、SHIBUYA SKY 及墨田水族館企鵝實景相；其餘 art、實景照片同 PDF／Markdown 首次睇過／下載後 runtime cache。可「加到主畫面」；PDF／Markdown 首次下載後亦可離線。 
 - **列印樣式**：`@media print` 隱藏 top nav／互動工具／大部分 art，只印當前 view；完整 18 頁 PDF 亦可直接下載。
 - **A11y**：語義 landmarks、skip link、可見 focus ring、contrast、`prefers-reduced-motion`、touch targets、`tel:` 緊急連結、外部連結 `rel="noopener noreferrer"`。
 
@@ -99,7 +99,7 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 ## 更新流程
 
 1. 改內容／樣式。
-2. 如果改咗 `index.html`／`styles.css`／`app.js`／icons／precache 清單，**bump `sw.js` 的 `CACHE_VERSION`**（現時 `tokyo-ny-2027-v9`，下次 `v10`）；app shell 本身係 network-first，但 bump 可清走舊 cache。
+2. 如果改咗 `index.html`／`styles.css`／`app.js`／icons／precache 清單，**bump `sw.js` 的 `CACHE_VERSION`**（現時 `tokyo-ny-2027-v10`，下次 `v11`）；app shell 本身係 network-first，但 bump 可清走舊 cache。
 3. 更新 PDF／Markdown 時，同時換 `downloads/` 兩個檔。
 4. commit → push `main` → GitHub Pages（legacy build from `main` / root）自動重新 build；約一分鐘。
 5. 用 `#/day/2`、`#/akiba` 等 deep link 同 mobile 闊度（390px）再驗收。
@@ -125,6 +125,8 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 - `#/maps`：總圖 SVG 有 `JR山手線`、`東京モノレール`、`東京メトロ銀座線`、`都営浅草線`、`上野`、`秋葉原`、`浅草`、`押上〈スカイツリー前〉`、`渋谷`、`原宿`、`羽田空港第3ターミナル`；Day 2 頁籤點擊後只顯示 `map-panel-2`（5 程車）；Day 3 4 程、Day 4 4 程（半蔵門線＋銀座線回程）、Day 5 2 程；10 組 `.walk-group`；轉乘表 8 行、車費表 6 行；Day 2 頁頂「睇 Day 2 詳細交通地圖」會跳去並選中 Day 2 面板；手機 390px 內 `.map-scroll` 可左右滑、頁面本身冇橫向 overflow。
 
 - `#/hotels`：`.budget-section` 存在，`.budget-card` 6 張；R&B 22.5㎡ Twin、Super Hotel 12㎡＋免費早餐／Welcome Bar、KOKO 19㎡ Twin、Resol 20㎡ Twin、Tosei 16.39㎡ Bunk Four、Sotetsu 14.4㎡ Twin；banner 顯示 MIMARU HK$22,358–23,785 vs 平民組估算約 HK$6,000–12,000；頁面保留「目標預算估算／非即時報價」免責；Plan B 及 stay 頁有平民價 callout；手機 390px 無橫向 overflow。
+
+- 總覽 `#overview`：`#overview-budget` 卡存在，包含 6 間平民價名單、`HK$6,000–12,000` 目標估算、非即時報價免責、`#/hotels` CTA；overview 酒店 checklist bullet 亦提及平民價 6 間；住宿頁／Plan B／Stay 相關 callout 全部存在。
 
 ## 資料來源與注意
 
