@@ -15,6 +15,8 @@
 
 **v1.5 日本地名／問路標籤（2026-12-18 晚）：** 每日行程加日本地名，方便到埗搵路。每日頁頂加 **「日文地名：問路・畀司機睇」quick strip**（5 日共 26 個）；Day 1–5 全部 **47 個時間表項目**加獨立青綠色 **「日文」chip**（例如 `羽田空港第3ターミナル`、`上野駅 → 浅草駅（東京メトロ銀座線）`、`すみだ水族館（東京ソラマチ 5F・6F）`、`押上〈スカイツリー前〉駅`）；總覽 5 張日卡加日文主題。秋葉原 10 間店卡加官方日文店名；澀谷 4 站 timeline＋4 張站點卡加日文地名；住宿頁 9 張 pick＋交通住宿頁 4 張酒店卡加官方日文酒店名（`MIMARU東京 上野EAST`、`渋谷エクセルホテル東急`、`トーセイホテル ココネ上野` 等）；門票卡加 `すみだ水族館／東京スカイツリー`；Plan B 五日加日文地名、7 間食店加官方日文店名、4 間住宿加日文名。所有日文以 `lang="ja"` 標示，使用日文字體堆疊（Yu Gothic／Hiragino／Noto Sans JP）。版本 v1.5、SW cache `v7`。
 
+**v1.11 Q 版五日交通總圖加入手機直向版（2026-12-19）：** 交通頁 `#network` 原本 1180×948 闊版 `svg.map-svg--master` 保留俾桌面；`maps_render.py` 新增 `master_map_mobile_svg()`（viewBox `0 0 420 1826`、class `map-svg--master-mobile`），以同一色系／圓角卡片／車站圓點／距離車程標籤重排成「手機直向版」：上野 BASE 卡 → EAST（銀座線 上野→浅草／末広町、都営浅草線 浅草→押上、JR 上野↔秋葉原）→ WEST（JR 上野→原宿→渋谷→有楽町、徒歩 有楽町→東京、JR 東京→上野）→ AIRPORT（JR 上野↔浜松町、東京モノレール 浜松町→羽田 T3）→ 綠框 JR山手線距離車程 6 行 → 紫框 D4 回程（押上→三越前→上野、合計 約10.1km・約20分）→ 備註。字級：站名 16.4px／標籤 12.9px／說明 11.5px（viewBox 420；390px 手機實際約 340px 寬、站名約 13.3px、標籤約 10.4px，無需左右滑動；source 內 data 使所有站名、線名、約 km／分鐘標籤與闊版一致）。HTML `render_maps()` 加 `.map-master-wrap--desktop` 與 `.map-master-wrap--mobile` 兩個 wrapper；CSS `@media (max-width:820px)` 隱藏 desktop、顯示 mobile（max-width 520px 居中，平板唔會拉到過大；print 顯示 desktop）；`map-keynote` 改「圖底綠框」並註明手機自動轉直向；`map-scroll__hint` desktop 文字更新。版本 v1.11、SW cache `v15`；本地 127/127、live 預期 76/76。
+
 **v1.10 住宿推介加入民宿／ゲストハウス／民泊 5 間（2026-12-19）：** 住宿頁新增 `#minshuku` 分區「民宿・ゲストハウス：5 間和風／家庭式／民泊選擇」，逐間按官方頁／官方平台 listing（2026-12-19）核對房型、床位、面積、位置、設施、入住／退房、取消政策：**旅館加茂川**（台東区浅草1-30-10；和室デラックス 18.0㎡ 2–4 人一房、私人浴缸＋洗淨便座、免費貸切風呂 16:00–23:00 30分預約、全館禁煙、兒童料金、15:00/10:00；12/31–1/3 特別料金；價錢未查）、**plat hostel keikyu asakusa karin**（墨田区東駒形2-11-2；ファミリールーム 15.11–18.25㎡、2 張雙層床＝4 床位、房內私人淋浴＋廁所、定員4；官網參考 ¥8,600–¥24,000；16:00–23:00 check-in／11:00 out、front desk 8–23、行李寄存有料）、**東京ひかりゲストハウス**（台東区蔵前2-1-29；4 間房共 17 人家庭經營；『風』4 床位房 4 人預約可包房、共用淋浴／廁所、12 歲起 dorm；16:00–23:00 check-in／11:00 out；官網未列固定價；旺季私人房／dorm 包房由訂房起 10% 等嚴格取消）、**SEVEN GARDEN 東京浅草**（台東区浅草1-34-2；スタンダード4人部屋 約19㎡、2 張雙人床、房內淋浴、廁所共用、冇電梯、定員1–4；屆出審査済み 30台台健生環き第60号；6 歲以上按成人；15:00–23:00／10:00；入住5日前免費取消、4日前至當日100%；價錢未查）、**上野レトロ花 2–4人和風寝室**（文京区湯島3-37-13 TS第7ビル；一棟貸切約25㎡、2 張雙人床、可加單人布団、私人浴缸、專用廚房、洗衣連乾衣機、有電梯；御徒町／上野廣小路3分、アメ横3分、上野10分；16:00–22:00／11:00；3歲以上按成人；價錢未查）。另有 `.minshuku-pick-card` 30 秒揀啱、**澤の屋旅館休館警告**（官網公告 2026-12-29 至 2027-01-05 年末年始休館，所以唔列入）、7 條訂民宿必問＋6 條民泊（Airbnb 類）注意、價錢免責（只 Karin 有官網參考價；其餘未查、非報價）。Plan B 住宿段加 `callout--gold` 民宿 callout（含位置提醒：淺草民宿去秋葉原約20–25分、澀谷約35–40分），Stay 頁 callout 加民宿；hotels lede／eyebrow／chips 更新。版本 v1.10、SW cache `v14`；nav 維持 18 links、18 views；shortlist 9＋budget 6＋minshuku 5＋quick-pick aside。
 
 **v1.9 Leaflet × OpenStreetMap 互動行程地圖（2026-12-19）：** `#/maps` 最頂新增 `#interactive-map` 互動地圖：真正街道底圖（OpenStreetMap 標準瓷磚）＋ Leaflet 1.9.4 ＋ Leaflet.markercluster 1.5.3（全部 vendor 本地：`assets/vendor/leaflet/`、`assets/vendor/leaflet-markercluster/`）。`assets/js/trip-map-data.js`（20KB，由 `site_src/maps_interactive.py` 產生）＋ `assets/js/trip-map.js`：**6 個日籤**（全部路線、Day 1–5）＋頂部圖例；**全部路線**顯示五色並行偏移嘅 17 程鐵路＋8 個樞紐標記（上/秋/浅/押/原/渋/東/空，zoom≈11）；**Day 1–5** 各自顯示當日鐵路（2/5/4/4/2 程）、步行虛線（2/2/3/1/1 段）同編號站點標記（7/9/13/7/9 個），`flyToBounds` 自動 zoom（Day2 15、Day3 12.5、Day4 14、Day1/5 11.5；全部路線有 pad 所以每日本身都嚴格大於全圖）；密集地點用自訂日色數字 cluster（例如 Day2 Asakusa/Akiba、Day4 Oshiage），撳 cluster 自動再放大拆開；點擊編號標記／樞紐有 Leaflet popup（日文地名＋中文＋時間＋提示）；撳日籤同步下面 Day 路線板；各 Day 頁「睇 Day X 互動＋詳細交通地圖」按鈕以 `tokyo:trip-day` event 令互動地圖直接跳到該日。OSM attribution、Leaflet、scale control、使用提示、瓷磚失敗離線提示（`#tripMapTileNote`）齊備；`scrollWheelZoom:false` 免阻頁面捲動。SW precache 加入 Leaflet、markercluster、trip-map-data.js、trip-map.js；cache bump `v13`。`index.html` head 加 leaflet/markercluster CSS＋defer scripts；`app.js` 加 `tokyo:route`／`tokyo:trip-day` events 及 `selectMapDay` hook。版本 v1.9。
@@ -27,7 +29,7 @@
 
 **v1.6 詳細交通地圖（2026-12-19 凌晨）：** 新增 `#/maps` 交通地圖圖集：**Map 01 五日交通總圖**（手繪 SVG 模式化路線圖，非按比例：上野基地、JR山手線環狀弧、東京モノレール、東京メトロ銀座線、都営浅草線、丸之內步行線、D4 半蔵門線回程註解、全部站名日文）；**Map 02 每日詳細路線圖**（五日頁籤、5 張 SVG 路線板、14 程車逐程列方向／轉車時機／途經站／時間／車費；Day1 2 程、Day2 5 程、Day3 4 程、Day4 4 程、Day5 2 程）；**10 組徒歩ルート**（出口→目的地，節點用日文＋中文說明）；**轉乘站・出口速查** 8 行；**五日車費估算**表（主要鐵路約 ¥3,459／成人）＋去程限定單軌＋JR 山手線優惠票提示。每個 Day 頁頂加「睇 Day X 詳細交通地圖」連結，可直接跳去對應日路線板。版本 v1.6、SW cache `v8`。
 
-> 下載檔（`downloads/` 的 PDF／Markdown）為 2026-12-17 v1.0 原版排版，未包含 2026-12-18 影片共識修訂、澀谷半日、住宿推介、v1.3 墨田水族館替代、v1.4 Plan B、v1.5 日本地名、v1.6 交通地圖、v1.7 平民價住宿、v1.8 距離／大約車程、v1.8.1 摘要框版面、v1.9 Leaflet 互動地圖及 v1.10 民宿／ゲストハウス；網站版為最新行程。
+> 下載檔（`downloads/` 的 PDF／Markdown）為 2026-12-17 v1.0 原版排版，未包含 2026-12-18 影片共識修訂、澀谷半日、住宿推介、v1.3 墨田水族館替代、v1.4 Plan B、v1.5 日本地名、v1.6 交通地圖、v1.7 平民價住宿、v1.8 距離／大約車程、v1.8.1 摘要框版面、v1.9 Leaflet 互動地圖、v1.10 民宿／ゲストハウス及 v1.11 手機直向 Q 版總圖；網站版為最新行程。
 
 > 資料查證日：**2026-12-17**。機票、酒店、門票均未代訂；本文沒有收取任何酒店、餐廳或航空公司佣金。票價、營業時間、預約安排會變，出發前請再查官方最新公佈。
 
@@ -68,7 +70,7 @@
 - **LocalStorage 狀態**：checklist 剔號即時同步總覽頁「今日就要做」5 件事（同一 `data-check` key 在兩處出現）；只存使用者自己部裝置，唔上傳。
 - **互動計算機**：秋葉原三信封（JPY→HKD）、回程航班倒推、預算情境切換、店舖分類 filter、路線站跳去店舖卡。
 - **容器查詢 responsive tables**：`@container` 將表格在窄容器變 stacked cards，`td::before` 用 `data-label` 顯示欄名；唔會水平爆版。 
-- **PWA／離線**：`manifest.webmanifest`＋`sw.js`（只在 HTTPS production 註冊，cache `tokyo-ny-2027-v14`）。App shell network-first（更新即到）、離線 fallback 快取；precache 封面小圖、family-walk、5 張總覽日卡、澀谷十字路口、SHIBUYA SKY 及墨田水族館企鵝實景相；其餘 art、實景照片同 PDF／Markdown 首次睇過／下載後 runtime cache。可「加到主畫面」；PDF／Markdown 首次下載後亦可離線。 
+- **PWA／離線**：`manifest.webmanifest`＋`sw.js`（只在 HTTPS production 註冊，cache `tokyo-ny-2027-v15`）。App shell network-first（更新即到）、離線 fallback 快取；precache 封面小圖、family-walk、5 張總覽日卡、澀谷十字路口、SHIBUYA SKY 及墨田水族館企鵝實景相；其餘 art、實景照片同 PDF／Markdown 首次睇過／下載後 runtime cache。可「加到主畫面」；PDF／Markdown 首次下載後亦可離線。 
 - **列印樣式**：`@media print` 隱藏 top nav／互動工具／大部分 art，只印當前 view；完整 18 頁 PDF 亦可直接下載。
 - **A11y**：語義 landmarks、skip link、可見 focus ring、contrast、`prefers-reduced-motion`、touch targets、`tel:` 緊急連結、外部連結 `rel="noopener noreferrer"`。
 
@@ -107,7 +109,7 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 ## 更新流程
 
 1. 改內容／樣式。
-2. 如果改咗 `index.html`／`styles.css`／`app.js`／icons／precache 清單，**bump `sw.js` 的 `CACHE_VERSION`**（現時 `tokyo-ny-2027-v14`，下次 `v15`）；app shell 本身係 network-first，但 bump 可清走舊 cache。
+2. 如果改咗 `index.html`／`styles.css`／`app.js`／icons／precache 清單，**bump `sw.js` 的 `CACHE_VERSION`**（現時 `tokyo-ny-2027-v15`，下次 `v16`）；app shell 本身係 network-first，但 bump 可清走舊 cache。
 3. 更新 PDF／Markdown 時，同時換 `downloads/` 兩個檔。
 4. commit → push `main` → GitHub Pages（legacy build from `main` / root）自動重新 build；約一分鐘。
 5. 用 `#/day/2`、`#/akiba` 等 deep link 同 mobile 闊度（390px）再驗收。
@@ -144,6 +146,8 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 
 - `#/hotels` v1.10：`#minshuku` 存在，`.minshuku-card` 5 張、`.minshuku-type` 5、`.minshuku-card .pick-foot a` 5、`.minshuku-pick-card` 1（5 條 quick pick）、`.minshuku-notes li` 13（7 訂民宿必問＋6 民泊注意）；房型／床位／面積／政策 facts（18.0㎡、¥8,600–¥24,000、2 張雙層床、4 人預約可作私人房、約19㎡、冇電梯、約25㎡、專用廚房、洗衣連乾衣機、屆出審査済み 等）；價錢透明度：只 Karin 官網參考價，其餘 `未查（需查詢）`／`官網未列固定價`；澤の屋休館 2026-12-29 至 2027-01-05；Plan B／Stay callout；手機 390px 無 overflow。
 
+- `#/maps` v1.11（桌面）：`.map-master-wrap--desktop` display block、`.map-master-wrap--mobile` display none；`svg.map-svg--master-mobile` 存在、role img、viewBox `0 0 420 1826`；keynote 含「手機版會自動轉為直向分區 Q 版圖」「圖底綠框」。手機 390px：desktop wrapper hidden、mobile wrapper block；SVG 寬約 340px（>=300、<=390）、高約 1488px（>1000）；`.map-master-wrap--mobile` 無內部橫向 overflow；頁面 `scrollWidth<=innerWidth`；站名 rendered ~13.3px、主要標籤 ~10.4px；文字含全部站名／線名／14 個距離車程標籤／Yamanote 綠框 6 行／D4 紫框及合計。
+
 ## 資料來源與注意
 
 - 官方來源全列在網站「資料來源」頁（teamLab、東京晴空塔、淺草寺、明治神宮、澀谷區、Tokyo Metro、JR 東日本、東京單軌、MIMARU、日本観光庁、JNTO、香港入境處等）。
@@ -159,6 +163,7 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 - **摘要框版面（v1.8.1）：** 依使用者要求把總圖兩個摘要框移至右下角空位；canvas 加高至 948px、不改動路線／站點座標，所以路線、站名、距離標籤全部保持原位且無遮擋。
 - **互動地圖（v1.9）：** Leaflet 1.9.4（BSD‑2‑Clause）及 Leaflet.markercluster 1.5.3（MIT）已 vendor 於 `site/assets/vendor/`；底圖瓷磚由 OpenStreetMap 標準 tile server 即時提供（© OpenStreetMap contributors, ODbL；需要上網，離線時路線／標記仍可顯示但底圖留白）。站點、酒店座標：MIMARU 官方酒店頁（East 35.71468,139.780141；North 35.716563,139.780352）、OSM Nominatim 查詢（2026-12-19）及已知站點中心點；路線為站間直線連線／步行示意，非實際軌道或導航路徑；位置為約數。
 - **民宿／ゲストハウス（v1.10）：** 旅館加茂川 room/access/faq/company、浅草かりん官方客室頁、東京ひかりゲストハウス お部屋・料金／設備／ご予約、SEVEN GARDEN 東京浅草 Rakuten Oyado listing 60697、上野レトロ花 Booking.com listing，全部 2026-12-19 讀取；澤の屋旅館官網 2026-12-19 公告年末年始休館。價錢只有 Karin 官網房型參考價；其餘未取得 12/29–1/2 即時報價／空房，非報價。
+- **手機直向 Q 版總圖（v1.11）：** 由 `site_src/maps_render.py` `master_map_mobile_svg()` 生成，只重排既有行程距離／車程資料（無新增外部資料）；坐標及路線非按比例，與闊版共用同一 `LINES` 色票及同一組行程數字。
 - 2026-11-01 起日本退稅改「リファンド方式」：店內先付含稅價、離境海關確認後才退；免稅品要隨身手提、寄艙前辦；同一單漏帶一件可致全單不退。
 - **照片與插畫聲明**：主行程頁面的景點／交通／日圓照片來自 Wikimedia Commons，依原授權標示攝影者、授權與原始連結（見 `#/sources`「實景照片來源與授權」）；只經縮放、壓縮及版面裁切。封面繪本原圖由用戶提供；29 幅水彩風插畫由本地 AI 生成，只保留於「旅程繪本」及總覽預告，屬氣氛示意，並非實際店舖、酒店房間、展覽、角色、航班或現場照片；所有角色、建築與餐點以官方及現場為準。
 - 視覺與內容由 DeepSeek Harness 為一家四口整理；非官方旅遊指南。
