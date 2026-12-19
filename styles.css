@@ -2000,3 +2000,99 @@ body:has(.drawer[open]), body:has(.lightbox[open]) { overflow: hidden; }
   .distance-note { font-size: 11px; padding: 8px 10px 7px; }
   .distance-section .rwd-table { font-size: 11.3px; }
 }
+
+/* ==========================================================================
+   v1.9 — Interactive itinerary map (Leaflet 1.9.4 + OpenStreetMap tiles)
+   ========================================================================== */
+.trip-map-card { margin: 0; padding: 12px 13px 10px; border: 1px solid var(--line); border-radius: 6px 24px 20px 20px; background: var(--card); box-shadow: 0 26px 52px -40px rgba(11, 39, 50, .6); }
+.trip-map-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-bottom: 9px; }
+.trip-map-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.trip-map-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border: 1px solid #d9d2c3; border-radius: 999px; background: #fffdf8; color: var(--ink-2); font-family: var(--font-sans); font-size: 12px; font-weight: 700; line-height: 1.5; letter-spacing: .01em; cursor: pointer; transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+.trip-map-btn:hover { border-color: #b9aa8f; background: #fff8ec; transform: translateY(-1px); }
+.trip-map-btn:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.trip-map-btn small { font-size: 9.3px; font-weight: 600; color: var(--muted); letter-spacing: .01em; }
+.trip-map-btn.is-active { background: #0c2732; color: #fff8ea; border-color: #0c2732; box-shadow: 0 12px 22px -16px rgba(8, 31, 39, .75); }
+.trip-map-btn.is-active small { color: rgba(241, 232, 214, .7); }
+.trip-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; box-shadow: 0 0 0 1.5px rgba(255, 253, 248, .75); }
+.trip-map-btn.is-active .trip-dot { box-shadow: 0 0 0 1.5px rgba(12, 39, 50, .35); }
+.trip-map-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; font-size: 10.2px; line-height: 1.6; color: var(--ink-2); }
+.trip-legend__day { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-weight: 600; }
+.trip-legend__day i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.trip-legend__line, .trip-legend__dash { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding-left: 6px; border-left: 1px solid var(--line); }
+.trip-legend__line i { display: inline-block; width: 17px; height: 3px; border-radius: 2px; background: #36575b; }
+.trip-legend__dash i { display: inline-block; width: 17px; height: 0; border-top: 2px dashed #5e7d81; }
+.trip-map-canvas-wrap { position: relative; border: 1px solid #d8d1c1; border-radius: 5px 18px 16px 16px; overflow: hidden; background: #eaede5; }
+.trip-map__canvas { width: 100%; height: 590px; background: #eaede5; z-index: 0; font-family: var(--font-sans); }
+.trip-map__canvas.is-fallback { height: auto; min-height: 220px; display: flex; align-items: center; justify-content: center; }
+.trip-map-fallback { max-width: 440px; padding: 22px; text-align: center; font-size: 12px; line-height: 1.8; color: var(--ink-2); }
+.trip-map-fallback strong { display: block; margin-bottom: 4px; font-family: var(--font-display); font-size: 19px; color: var(--ink); }
+.trip-map-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 9px 2px 0; }
+.trip-map-status { flex: 1 1 480px; margin: 0; font-size: 11.6px; line-height: 1.78; color: var(--ink-2); }
+.trip-map-tile-note { margin: 0; padding: 2px 8px; border: 1px solid #ead8b4; border-radius: 7px; background: #fbf1dc; color: #8b4d16; font-size: 10.4px; line-height: 1.65; }
+.trip-map-hint { margin: 6px 2px 0; font-size: 10.9px; line-height: 1.78; color: var(--muted); }
+.trip-map-hint strong { color: var(--ink); }
+.trip-map-credit { margin: 5px 2px 0; font-size: 9.8px; line-height: 1.75; color: var(--muted); }
+.trip-map-credit a { color: var(--teal); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Leaflet chrome blended with the travel-journal palette */
+#tripMap.leaflet-container { background: #eaede5; font-family: var(--font-sans); font-size: 11px; outline-offset: 3px; }
+#tripMap.leaflet-container:focus-visible { outline: 3px solid var(--sun); }
+#tripMap .leaflet-control-zoom { border: 1px solid #cfc5b2; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 18px -12px rgba(8, 31, 39, .5); }
+#tripMap .leaflet-control-zoom a { width: 31px; height: 31px; line-height: 29px; background: #fffdf8; color: var(--ink); font-family: var(--font-sans); font-size: 19px; font-weight: 600; border-bottom: 1px solid #e6dccb; }
+#tripMap .leaflet-control-zoom a:hover { background: #fff3df; color: var(--ink); }
+#tripMap .leaflet-control-zoom a.leaflet-disabled { background: #f5f1e9; color: #a8a398; }
+#tripMap .leaflet-bar a:first-child { border-radius: 7px 7px 0 0; }
+#tripMap .leaflet-bar a:last-child { border-radius: 0 0 7px 7px; border-bottom: none; }
+#tripMap .leaflet-control-scale-line { background: rgba(255, 253, 248, .9); border-color: #4a5d60; color: var(--ink); font-size: 9.6px; font-weight: 600; padding: 1px 5px; }
+#tripMap .leaflet-control-attribution { background: rgba(255, 253, 248, .92); color: #4e5e60; font-size: 9.4px; line-height: 1.5; padding: 1px 6px; border-top-left-radius: 8px; }
+#tripMap .leaflet-control-attribution a { color: var(--teal); text-decoration: underline; }
+#tripMap .leaflet-popup-content-wrapper { border-radius: 5px 16px 14px 14px; background: #fffdf8; color: var(--ink); box-shadow: 0 24px 52px -24px rgba(8, 31, 39, .62), 0 0 0 1px rgba(12, 39, 50, .08); }
+#tripMap .leaflet-popup-content { margin: 12px 14px 11px; line-height: 1.6; }
+#tripMap .leaflet-popup-tip { background: #fffdf8; box-shadow: none; }
+#tripMap .leaflet-popup-close-button { width: 27px; height: 27px; padding: 7px 8px 0 0; color: #5f7376; font-size: 21px; font-weight: 400; }
+#tripMap .leaflet-popup-close-button:hover { color: var(--ink); }
+.trip-pop { font-family: var(--font-sans); color: var(--ink); }
+.trip-pop__eyebrow { margin: 0 0 3px; padding-right: 16px; font-size: 9.2px; font-weight: 700; line-height: 1.55; letter-spacing: .055em; color: var(--mc, var(--teal)); text-transform: uppercase; }
+.trip-pop h3 { margin: 0 0 1px; font-family: var(--font-display); font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: .01em; color: var(--ink); }
+.trip-pop__zh { margin: 0 0 5px; font-size: 11.4px; font-weight: 600; line-height: 1.55; color: var(--teal); }
+.trip-pop__time { display: inline-block; margin: 0 0 6px; padding: 1px 7px; border-radius: 999px; background: #fbf2df; color: #76511d; font-size: 10px; font-weight: 700; line-height: 1.65; }
+.trip-pop__note { margin: 0; font-size: 11.6px; line-height: 1.78; color: var(--ink-2); }
+.trip-pop__hint { margin: 7px 0 0; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 10px; line-height: 1.65; color: var(--muted); }
+.trip-pop--hub .trip-pop__eyebrow { color: var(--sun-deep); }
+.trip-marker-icon, .trip-hub-icon { background: transparent !important; border: none !important; }
+.trip-marker__dot { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--mc); color: #fff; border: 2.5px solid #fffdf8; box-shadow: 0 4px 11px -3px rgba(8, 31, 39, .58); font-family: var(--font-sans); font-weight: 700; font-size: 11.5px; line-height: 1; }
+.trip-hub__dot { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #0c2732; color: #fff8ea; border: 2.5px solid #f3c57c; box-shadow: 0 4px 13px -3px rgba(8, 31, 39, .64); font-family: var(--font-ja); font-weight: 700; font-size: 13px; line-height: 1; }
+.leaflet-tooltip.trip-tooltip { background: #0c2732 !important; color: #fff8ea !important; border: none !important; border-radius: 9px !important; padding: 6px 9px !important; font-family: var(--font-sans); font-size: 10.8px !important; line-height: 1.65 !important; box-shadow: 0 14px 28px -14px rgba(8, 31, 39, .72) !important; max-width: 280px; white-space: normal; }
+.leaflet-tooltip.trip-tooltip strong { color: #f5cf8b; font-weight: 700; }
+.leaflet-tooltip.trip-tooltip::before { border-top-color: #0c2732 !important; }
+.leaflet-tooltip.trip-tooltip.leaflet-tooltip-bottom::before { border-bottom-color: #0c2732 !important; }
+.leaflet-tooltip.trip-tooltip.leaflet-tooltip-left::before { border-left-color: #0c2732 !important; }
+.leaflet-tooltip.trip-tooltip.leaflet-tooltip-right::before { border-right-color: #0c2732 !important; }
+@media (max-width: 900px) {
+  .trip-map__canvas { height: 500px; }
+  .trip-map-legend { font-size: 9.7px; gap: 3px 8px; }
+}
+@media (max-width: 720px) {
+  .trip-map-card { padding: 8px 8px 9px; border-radius: 5px 17px 14px 14px; }
+  .trip-map-bar { gap: 7px; margin-bottom: 8px; }
+  .trip-map-filters { flex-wrap: wrap; width: 100%; overflow: visible; padding: 1px 1px 2px; gap: 5px; }
+  .trip-map-btn { flex: none; padding: 5px 10px; font-size: 11.3px; }
+  .trip-map-btn small { font-size: 8.8px; }
+  .trip-map-legend { width: 100%; font-size: 9.2px; gap: 3px 7px; }
+  .trip-legend__line, .trip-legend__dash { padding-left: 5px; }
+  .trip-map__canvas { height: 440px; }
+  .trip-map-status { flex-basis: 100%; font-size: 10.9px; }
+  .trip-map-hint { font-size: 10.3px; }
+  .trip-map-credit { font-size: 9.1px; }
+  .trip-pop h3 { font-size: 17px; }
+}
+@media print {
+  .trip-map-section { display: none !important; }
+}
+
+/* Leaflet.markercluster custom day-coloured clusters for dense areas (Asakusa, Akiba, Oshiage, Ueno, Shibuya) */
+.trip-cluster-icon { background: transparent !important; border: none !important; }
+.trip-cluster__dot { display: flex; align-items: baseline; justify-content: center; gap: 1px; width: 44px; height: 44px; border-radius: 50%; background: var(--mc); color: #fff; border: 3px solid #fffdf8; box-shadow: 0 5px 14px -3px rgba(8, 31, 39, .62), 0 0 0 1px rgba(8, 31, 39, .18); font-family: var(--font-sans); line-height: 1; padding-top: 11px; box-sizing: border-box; }
+.trip-cluster__dot strong { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
+.trip-cluster__dot small { font-size: 8.5px; font-weight: 700; opacity: .9; }
+.trip-cluster-icon:hover .trip-cluster__dot { filter: brightness(1.07); }

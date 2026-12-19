@@ -1,11 +1,20 @@
 /* 東京跨年 2026/27 — offline cache for the SPA.
    Bump CACHE_VERSION whenever app shell assets change. */
-const CACHE_VERSION = "tokyo-ny-2027-v12";
+const CACHE_VERSION = "tokyo-ny-2027-v13";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./assets/js/trip-map-data.js",
+  "./assets/js/trip-map.js",
+  "./assets/vendor/leaflet/leaflet.js",
+  "./assets/vendor/leaflet/leaflet.css",
+  "./assets/vendor/leaflet/images/marker-icon.png",
+  "./assets/vendor/leaflet/images/marker-shadow.png",
+  "./assets/vendor/leaflet-markercluster/leaflet.markercluster.js",
+  "./assets/vendor/leaflet-markercluster/MarkerCluster.css",
+  "./assets/vendor/leaflet-markercluster/MarkerCluster.Default.css",
   "./manifest.webmanifest",
   "./assets/favicon.svg",
   "./assets/icon-192.png",

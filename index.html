@@ -5,14 +5,14 @@
   <script>document.documentElement.classList.add("js");if("startViewTransition" in document)document.documentElement.classList.add("vt");</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>東京跨年 5 日 4 夜｜一家四口家庭行程｜2026.12.29–2027.01.02</title>
-  <meta name="description" content="2026–27 東京跨年一家四口 5 日 4 夜 SPA 行程手冊（v1.8.1）：交通地圖加入每程距離（約 km）及大約車程，距離／車程摘要框移至右下角空白位、唔遮住路線；五日總圖、每日路線板、逐程距離／車程表；另有 6 間平民價住宿之選、日本地名、Plan B、食店推介、實景照片＋繪本插畫。">
+  <meta name="description" content="2026–27 東京跨年一家四口 5 日 4 夜 SPA 行程手冊（v1.9）：新增 Leaflet × OpenStreetMap 互動行程地圖，按 Day 1–5 自動 zoom 到當日路線，點擊標記睇日文地名、時間同提示；另有五日總圖、距離／車程表、每日路線板、6 間平民價住宿之選、日本地名、Plan B、食店推介、實景照片＋繪本插畫。">
   <meta name="theme-color" content="#0c2732">
   <meta name="color-scheme" content="light">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_HK">
   <meta property="og:site_name" content="東京跨年 2026/27">
   <meta property="og:title" content="東京跨年 5 日 4 夜｜一家四口家庭行程">
-  <meta property="og:description" content="兩個女嘅秋葉原圓夢之旅：交通地圖加入每程距離同大約車程（五日鐵路約104.5km）；住宿新增 6 間平民價之選（估算非報價）；另含日本地名、Plan B、食店與住宿推介。">
+  <meta property="og:description" content="兩個女嘅秋葉原圓夢之旅：新增 Leaflet × OSM 互動行程地圖，按 Day 1–5 自動 zoom 睇當日路線；另有距離／車程標籤、6 間平民價住宿之選（估算非報價）、日本地名、Plan B 與食店推介。">
   <meta property="og:url" content="https://sailingkay.github.io/tokyo-newyear-2027/">
   <meta property="og:image" content="https://sailingkay.github.io/tokyo-newyear-2027/assets/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -25,6 +25,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet-markercluster/MarkerCluster.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet-markercluster/MarkerCluster.Default.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -202,7 +205,7 @@
       <p class="day-head__lede">順利抵埗、放低行李、食餐好嘅；第一晚唔加場，行下阿美橫町、買齊藥妝零食就返酒店，留力畀聽日嘅圓夢日。</p>
       <div class="day-head__chips" aria-label="今日主場"><span class="chip">13:30 羽田 T3</span><span class="chip">15:10 單軌＋JR</span><span class="chip">17:30 上野晚餐</span><span class="chip">19:00 阿美橫町</span></div>
       <div class="day-ja" aria-label="今日日文地名：問路或畀司機睇"><span class="day-ja__label">日文地名<span>問路・畀司機睇</span></span><span class="day-ja__list"><span class="day-ja__item" lang="ja">羽田空港第3ターミナル</span><span class="day-ja__item" lang="ja">上野駅</span><span class="day-ja__item" lang="ja">アメ横（アメヤ横丁）</span><span class="day-ja__item" lang="ja">アトレ上野</span></span></div>
-      <a class="day-map-link" href="#/maps" data-map-jump="1"><span class="day-map-link__no">MAP</span><span>睇 Day 1 詳細交通地圖</span><span class="day-map-link__ja" lang="ja">路線図・乗換・出口</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="day-map-link" href="#/maps" data-map-jump="1"><span class="day-map-link__no">MAP</span><span>睇 Day 1 互動＋詳細交通地圖</span><span class="day-map-link__ja" lang="ja">路線図・乗換・出口</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
     </div>
     <figure class="day-head__art">
       <button type="button" class="art-zoom photo-zoom day-head__zoom" data-photo-trigger data-full="assets/photos/tokyo-station-night.webp" data-title="東京站丸之內夜景" data-caption="東京站丸之內紅磚大樓亮燈：旅程第一晚，未入酒店前先感受東京嘅冬夜。" data-group="Day 1" data-alt="東京站丸之內紅磚站舍夜間亮燈，前方有街燈、道路與現代高樓。" data-credit="awoi sinomiya · CC0 · Wikimedia Commons" data-source="https://commons.wikimedia.org/wiki/File:Tokyo_Station_Marunouchi_Building_illuminated_at_night_(2014-07-25_by_Awoi_Sinomiya_@Pixabay_1373465).jpg" aria-label="放大實景照片：東京站丸之內夜景"><img src="assets/photos/tokyo-station-night.webp" alt="東京站丸之內紅磚站舍夜間亮燈，前方有街燈、道路與現代高樓。" loading="lazy" decoding="async" style="object-position:center 55%"><span class="art-zoom__badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.4 4.4M11 8.5v5M8.5 11h5"/></svg></span></button>
@@ -242,7 +245,7 @@
       <p class="day-head__lede">早上看東京最古老的一面；10:15 起，全日屬於兩個女。由銀座線末廣町站入、JR 秋葉原電気街口出，由北向南行；中途返上野酒店放低戰利品、叉電，再返嚟玩到夜晚霓虹亮起。</p>
       <div class="day-head__chips" aria-label="今日主場"><span class="chip">07:25 淺草寺</span><span class="chip">10:15 Animate</span><span class="chip">14:35 酒店回血</span><span class="chip">17:50 Sushiro</span></div>
       <div class="day-ja" aria-label="今日日文地名：問路或畀司機睇"><span class="day-ja__label">日文地名<span>問路・畀司機睇</span></span><span class="day-ja__list"><span class="day-ja__item" lang="ja">浅草寺</span><span class="day-ja__item" lang="ja">雷門</span><span class="day-ja__item" lang="ja">仲見世通り</span><span class="day-ja__item" lang="ja">秋葉原駅</span><span class="day-ja__item" lang="ja">アニメイト秋葉原</span><span class="day-ja__item" lang="ja">秋葉原ラジオ会館</span></span></div>
-      <a class="day-map-link" href="#/maps" data-map-jump="2"><span class="day-map-link__no">MAP</span><span>睇 Day 2 詳細交通地圖</span><span class="day-map-link__ja" lang="ja">路線図・乗換・出口</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="day-map-link" href="#/maps" data-map-jump="2"><span class="day-map-link__no">MAP</span><span>睇 Day 2 互動＋詳細交通地圖</span><span class="day-map-link__ja" lang="ja">路線図・乗換・出口</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
     </div>
     <figure class="day-head__art">
       <button type="button" class="art-zoom photo-zoom day-head__zoom" data-photo-trigger data-full="assets/photos/akihabara-night.webp" data-title="秋葉原電氣街夜景" data-caption="秋葉原電氣街：SEGA 大樓、霓虹燈同動漫招牌，天黑後先係最熱鬧、最有動漫氣氛嘅時候。" data-group="Day 2" data-alt="夜晚嘅秋葉原電氣街，SEGA 遊戲機中心同周圍大廈亮起彩色霓虹燈牌，街上有行人同車輛。" data-credit="Phineyes · CC0 · Wikimedia Commons" data-source="https://commons.wikimedia.org/wiki/File:Sotokanda,_Akihabara_Electric_Town_at_night_20231114.png" aria-label="放大實景照片：秋葉原電氣街夜景"><img src="assets/photos/akihabara-night.webp" alt="夜晚嘅秋葉原電氣街，SEGA 遊戲機中心同周圍大廈亮起彩色霓虹燈牌，街上有行人同車輛。" loading="lazy" decoding="async" style="object-position:center 48%"><span class="art-zoom__badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.4 4.4M11 8.5v5M8.5 11h5"/></svg></span></button>
@@ -282,7 +285,7 @@
       <p class="day-head__lede">日間錯峰、晚上睇燈唔同人逼。明治神宮 09:00 出發；下午留給澀谷：八公像、十字路口、PARCO 6F 角色店、宮下公園（12/31 只開 1–3F 商場，天台休園）；想睇日落可加購 SHIBUYA SKY 定時票。除夕 18:05 離開澀谷，去東京站食飯／睇燈，唔留澀谷倒數。</p>
       <div class="day-head__chips" aria-label="今日主場"><span class="chip">09:00 明治神宮</span><span class="chip">14:00 八公像・PARCO</span><span class="chip">16:20 宮下／SHIBUYA SKY</span><span class="chip">18:40 丸之內燈飾</span></div>
       <div class="day-ja" aria-label="今日日文地名：問路或畀司機睇"><span class="day-ja__label">日文地名<span>問路・畀司機睇</span></span><span class="day-ja__list"><span class="day-ja__item" lang="ja">原宿駅</span><span class="day-ja__item" lang="ja">明治神宮</span><span class="day-ja__item" lang="ja">竹下通り</span><span class="day-ja__item" lang="ja">表参道</span><span class="day-ja__item" lang="ja">渋谷駅ハチ公口</span><span class="day-ja__item" lang="ja">渋谷PARCO</span><span class="day-ja__item" lang="ja">丸の内仲通り</span></span></div>
-      <a class="day-map-link" href="#/maps" data-map-jump="3"><span class="day-map-link__no">MAP</span><span>睇 Day 3 詳細交通地圖</span><span class="day-map-link__ja" lang="ja">路線図・乗換・出口</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="day-map-link" href="#/maps" data-map-jump="3"><span class="day-map-link__no">MAP</span><span>睇 Day 3 互動＋詳細交通地圖</span><span class="day-map-link__ja" lang="ja">路線図・乗換・出口</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
     </div>
     <figure class="day-head__art">
       <button type="button" class="art-zoom photo-zoom day-head__zoom" data-photo-trigger data-full="assets/photos/meiji-jingu-torii.webp" data-title="明治神宮大鳥居" data-caption="明治神宮：行過巨大木鳥居，兩旁係高聳森林，東京市中心都有咁靜嘅地方；除夕早上嚟錯峰最舒服。" data-group="Day 3" data-alt="明治神宮巨大木鳥居正面，兩旁係茂密森林，鳥居下有人行過。" data-credit="Zairon · CC BY-SA 4.0 · Wikimedia Commons" data-source="https://commons.wikimedia.org/wiki/File:Meiji-jingu_Torii_1.jpg" aria-label="放大實景照片：明治神宮大鳥居"><img src="assets/photos/meiji-jingu-torii.webp" alt="明治神宮巨大木鳥居正面，兩旁係茂密森林，鳥居下有人行過。" loading="lazy" decoding="async" style="object-position:center 52%"><span class="art-zoom__badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.4 4.4M11 8.5v5M8.5 11h5"/></svg></span></button>
@@ -322,7 +325,7 @@
       <p class="day-head__lede">元旦最穩陣嘅兩個室內主場，仲喺同一個站：墨田水族館（09:00–21:00）＋東京晴空塔（08:00–22:00）。1/1 百貨、原宿／澀谷多數休館；teamLab Planets 4 人 ¥11,900 超預算，已改去晴空塔城 5–6F 嘅墨田水族館（2 大 2 中／小學生約 ¥8,200），午餐、購物、晚餐全部喺 Solamachi 解決；16:40 日落後 17:20 才落樓。</p>
       <div class="day-head__chips" aria-label="今日主場"><span class="chip">09:30 墨田水族館</span><span class="chip">11:45 Solamachi 午餐</span><span class="chip">14:00 晴空塔</span><span class="chip">16:40 日落・夜景</span></div>
       <div class="day-ja" aria-label="今日日文地名：問路或畀司機睇"><span class="day-ja__label">日文地名<span>問路・畀司機睇</span></span><span class="day-ja__list"><span class="day-ja__item" lang="ja">押上〈スカイツリー前〉駅</span><span class="day-ja__item" lang="ja">東京ソラマチ</span><span class="day-ja__item" lang="ja">すみだ水族館</span><span class="day-ja__item" lang="ja">東京スカイツリー</span></span></div>
-      <a class="day-map-link" href="#/maps" data-map-jump="4"><span class="day-map-link__no">MAP</span><span>睇 Day 4 詳細交通地圖</span><span class="day-map-link__ja" lang="ja">路線図・乗換・出口</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="day-map-link" href="#/maps" data-map-jump="4"><span class="day-map-link__no">MAP</span><span>睇 Day 4 互動＋詳細交通地圖</span><span class="day-map-link__ja" lang="ja">路線図・乗換・出口</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
     </div>
     <figure class="day-head__art">
       <button type="button" class="art-zoom photo-zoom day-head__zoom" data-photo-trigger data-full="assets/photos/skytree-bluehour.webp" data-title="晴空塔藍調時刻" data-caption="晴空塔與朝日啤酒大樓：藍調時刻加上一輪明月，係墨田區最易認嘅天際線。" data-group="Day 4" data-alt="藍調時刻嘅東京晴空塔與朝日啤酒大樓，朝日金色火焰雕塑亮燈，河面倒映天色，天上有一輪明月。" data-credit="Basile Morin · CC BY-SA 4.0 · Wikimedia Commons" data-source="https://commons.wikimedia.org/wiki/File:Asahi_Breweries_headquarters_building_with_the_Asahi_Flame_and_Skytree_at_blue_hour_with_full_moon,_Sumida-ku,_Tokyo,_Japan.jpg" aria-label="放大實景照片：晴空塔藍調時刻"><img src="assets/photos/skytree-bluehour.webp" alt="藍調時刻嘅東京晴空塔與朝日啤酒大樓，朝日金色火焰雕塑亮燈，河面倒映天色，天上有一輪明月。" loading="lazy" decoding="async" style="object-position:center 58%"><span class="art-zoom__badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.4 4.4M11 8.5v5M8.5 11h5"/></svg></span></button>
@@ -362,7 +365,7 @@
       <p class="day-head__lede">唔追景點、唔賭時間；08:00 先 check-out 寄行李，最後一個早晨留給上野，然後舒服去機場。假設回程 18:00–19:00 起飛；以 18:30 起飛、14:10 離開上野、15:05 到 T3 為例。</p>
       <div class="day-head__chips" aria-label="今日主場"><span class="chip">08:00 check-out</span><span class="chip">08:35 上野晨光</span><span class="chip">14:10 出發往 HND</span><span class="chip">18:30 起飛</span></div>
       <div class="day-ja" aria-label="今日日文地名：問路或畀司機睇"><span class="day-ja__label">日文地名<span>問路・畀司機睇</span></span><span class="day-ja__list"><span class="day-ja__item" lang="ja">上野恩賜公園</span><span class="day-ja__item" lang="ja">不忍池</span><span class="day-ja__item" lang="ja">上野東照宮</span><span class="day-ja__item" lang="ja">上野駅</span><span class="day-ja__item" lang="ja">羽田空港第3ターミナル</span></span></div>
-      <a class="day-map-link" href="#/maps" data-map-jump="5"><span class="day-map-link__no">MAP</span><span>睇 Day 5 詳細交通地圖</span><span class="day-map-link__ja" lang="ja">路線図・乗換・出口</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="day-map-link" href="#/maps" data-map-jump="5"><span class="day-map-link__no">MAP</span><span>睇 Day 5 互動＋詳細交通地圖</span><span class="day-map-link__ja" lang="ja">路線図・乗換・出口</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
     </div>
     <figure class="day-head__art">
       <button type="button" class="art-zoom photo-zoom day-head__zoom" data-photo-trigger data-full="assets/photos/ueno-pond.webp" data-title="上野不忍池" data-caption="上野公園不忍池：池畔紅葉同老茶屋倒映水面，最後一個早晨慢慢行、慢慢講再見。" data-group="Day 5" data-alt="上野公園不忍池秋色，池水倒映紅葉、綠樹與老茶屋，遠處有高樓。" data-credit="Yoshikazu TAKADA from Tokyo, Japan · CC BY 2.0 · Wikimedia Commons" data-source="https://commons.wikimedia.org/wiki/File:Autumn_Leaves,_Pond_and_Old_Teahouse_(31058392181).jpg" aria-label="放大實景照片：上野不忍池"><img src="assets/photos/ueno-pond.webp" alt="上野公園不忍池秋色，池水倒映紅葉、綠樹與老茶屋，遠處有高樓。" loading="lazy" decoding="async" style="object-position:center 55%"><span class="art-zoom__badge" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.4 4.4M11 8.5v5M8.5 11h5"/></svg></span></button>
@@ -657,9 +660,28 @@
   <header class="page-head">
     <p class="eyebrow">TRANSIT ATLAS · 5 DAYS · TOKYO 2026 / 27</p>
     <h1 id="maps-title" class="view-title" tabindex="-1">交通地圖：<br>五日路線・轉乘・出口，<br class="br-mobile">一頁睇晒</h1>
-    <p class="lede">呢頁係成個行程嘅<strong>詳細交通圖集</strong>：先睇 <strong>五日交通總圖</strong>（圖上已標每程<strong>約距離 km＋大約車程</strong>），再逐日睇 <strong>5 張鐵路路線板</strong>（每程線色、方向、日文站名、<strong>距離、大約車程</strong>、車費、轉乘時機）、<strong>徒歩ルート</strong>（出口→目的地）、<strong>轉乘站速查</strong>同<strong>車費估算</strong>。另有逐程距離／車程表同每日總數：五日鐵路約 <strong>104.5km</strong>。地圖係模式化示意，<strong>非按比例</strong>；距離為線路 km 約數、車程為約數／行程預留，實際位置及班次以 Google Maps／站內指示為準。</p>
-    <div class="story-chips"><span class="chip">五日交通總圖</span><span class="chip">每程約距離＋大約車程</span><span class="chip">5 張每日路線板</span><span class="chip">徒歩ルート＋出口</span><span class="chip">成人 IC 車費約數</span></div>
+    <p class="lede"><strong>新增 Leaflet 互動行程地圖</strong>：用真正街道底圖（OpenStreetMap）畫出五日路線，撳 <strong>Day 1–5</strong> 自動 zoom 到當日範圍；<strong>全部路線</strong>睇五日大範圍、五色並行線。下面保留 <strong>五日交通總圖</strong>（每程<strong>約距離 km＋大約車程</strong>）、<strong>5 張鐵路路線板</strong>（路線、方向、日文站名、距離、車程、車費、轉乘）、<strong>徒歩ルート</strong>、<strong>轉乘站速查</strong>、<strong>逐程距離／車程表</strong>同<strong>車費估算</strong>；五日鐵路約 <strong>104.5km</strong>。靜態圖係模式化示意、<strong>非按比例</strong>；距離為線路 km 約數、車程為約數／行程預留，實際位置及班次以互動地圖／Google Maps／站內指示為準。</p>
+    <div class="story-chips"><span class="chip">Leaflet 互動地圖・按日 zoom</span><span class="chip">五日交通總圖</span><span class="chip">每程約距離＋大約車程</span><span class="chip">5 張每日路線板</span><span class="chip">徒歩ルート＋出口</span><span class="chip">成人 IC 車費約數</span></div>
   </header>
+
+  <section class="section trip-map-section" id="interactive-map" aria-labelledby="trip-map-heading">
+    <div class="section-head">
+      <div><p class="eyebrow">INTERACTIVE ITINERARY MAP · LEAFLET × OPENSTREETMAP</p><h2 id="trip-map-heading" class="section-title">互動行程地圖：<br>撳 Day 1–5 自動 zoom，睇當日路線</h2></div>
+      <p class="section-note">真正街道底圖｜按日自動 fitBounds｜可拖曳、±／雙指縮放</p>
+    </div>
+    <article class="trip-map-card" aria-label="互動行程地圖">
+      <div class="trip-map-bar">
+        <div class="trip-map-filters" role="group" aria-label="選擇互動地圖日數"><button type="button" class="trip-map-btn is-active" data-trip-day="all" aria-pressed="true">全部路線</button><button type="button" class="trip-map-btn" data-trip-day="1" aria-pressed="false"><i class="trip-dot" style="background:#0b8a78"></i><span>Day 1</span><small>12/29</small></button><button type="button" class="trip-map-btn" data-trip-day="2" aria-pressed="false"><i class="trip-dot" style="background:#d9483b"></i><span>Day 2</span><small>12/30</small></button><button type="button" class="trip-map-btn" data-trip-day="3" aria-pressed="false"><i class="trip-dot" style="background:#b7790a"></i><span>Day 3</span><small>12/31</small></button><button type="button" class="trip-map-btn" data-trip-day="4" aria-pressed="false"><i class="trip-dot" style="background:#7a4bc4"></i><span>Day 4</span><small>1/1</small></button><button type="button" class="trip-map-btn" data-trip-day="5" aria-pressed="false"><i class="trip-dot" style="background:#2f5fbf"></i><span>Day 5</span><small>1/2</small></button></div>
+        <div class="trip-map-legend" aria-label="互動地圖圖例"><span class="trip-legend__day"><i style="background:#0b8a78"></i>Day 1</span><span class="trip-legend__day"><i style="background:#d9483b"></i>Day 2</span><span class="trip-legend__day"><i style="background:#b7790a"></i>Day 3</span><span class="trip-legend__day"><i style="background:#7a4bc4"></i>Day 4</span><span class="trip-legend__day"><i style="background:#2f5fbf"></i>Day 5</span><span class="trip-legend__line"><i></i>鐵路／單軌</span><span class="trip-legend__dash"><i></i>徒歩示意</span></div>
+      </div>
+      <div class="trip-map-canvas-wrap">
+        <div id="tripMap" class="trip-map__canvas" role="application" aria-label="互動行程地圖：OpenStreetMap 底圖，可按 Day 1 至 5 篩選路線並自動縮放至當日範圍"></div>
+      </div>
+      <div class="trip-map-foot"><p class="trip-map-status" id="tripMapStatus" aria-live="polite">全部路線：五日鐵路約 104.5km；撳 Day 1–5 自動 zoom 到當日行程。</p><p class="trip-map-tile-note" id="tripMapTileNote" hidden>底圖瓷磚未能載入（可能離線）；路線及標記仍可操作。</p></div>
+      <p class="trip-map-hint">操作：撳 <strong>Day 1–5</strong> 即時飛去當日範圍，並同步下面的路線板；撳<strong>全部路線</strong>返回全圖；點擊<strong>編號標記／樞紐</strong>睇日文地名、時間同提示；相鄰標記會自動合併成<strong>數字圓圈</strong>，撳圓圈會放大拆開逐個睇。實線＝鐵路／單軌，虛線＝徒歩示意（只喺單日顯示）。為免阻住捲動，滑鼠滾輪不縮放；請用左上 <strong>±</strong>、雙指或雙擊縮放。</p>
+      <p class="trip-map-credit">底圖 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>（ODbL）｜地圖程式 <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet 1.9.4</a>（BSD‑2‑Clause）｜站點、酒店座標按官方酒店頁及 OSM Nominatim（2026‑12‑19 查詢）；路線為駅間連線／步行示意，並非實際軌道或導航路徑，位置約數。底圖瓷磚需要上網；離線時路線及標記仍可顯示，但底圖會留白。</p>
+    </article>
+  </section>
 
   <section class="section" id="network" aria-labelledby="network-heading">
     <div class="section-head">
@@ -1106,7 +1128,7 @@
       <ul class="bullet-list"><li><strong>Shibuya PARCO 12/31 營業時間</strong>（官網維修中）；<strong>Maidreamin／GiGO／Mandarake／扭蛋店</strong>的年末特別安排（官網只見常規）；</li><li><strong>SHIBUYA SKY</strong> 12/31 短縮 10:00–21:00（最後入場 20:00）、1/1 休業、1/2–3 11:20–22:30（最後入場 21:20）已按官方公告；<strong>日落時段門票限量、天候不佳可關閉屋上</strong>，唔保證買到票或見到日落；<strong>宮下公園</strong>天台 12/29–1/3 休園、12/31 只 1–3F 商場 11:00–18:00 亦已官方公告，個別店舖可能不同；</li><li><strong>墨田水族館：</strong>1/1 09:00–21:00 及 ¥2,700／¥1,400 按官網 12/18；<strong>1/1 繁忙期可能需指定日期／時間，Web 完售＝現場券賣機都冇</strong>；中學生／高校生帶學生證；館內展示、活動或暫停入場以當日為準。<strong>teamLab Planets 已移出預設</strong>（4 人約 ¥11,900）；如日後另購，動態票價、可改期次數及退款規則依官網。</li><li><strong>Plan B 食店：</strong>Maidreamin、Sushiro、九州じゃんがら、焼肉ライク、一蘭、Marion Crepes 資料按 12/18 官方店舖頁／現行官網；<strong>年末年始營業時間、收費、訂位同兒童安排未逐間確認</strong>；價錢標「估算」者非官方報價。Plan B 只保留秋葉原＋澀谷，砍走嘅景點唔會自動補回。</li><li><strong>AFURI 原宿 12/31 時間</strong>、HARBS 上野 12/31–1/1 時間；<strong>晴空塔浮動票價</strong>、HARBS／Solamachi 個別餐廳 1/1 營業時間；</li><li><strong>酒店價錢／空房：</strong>只有 MIMARU Ueno East／North 係 12/17 官網 4 成人 4 晚快照；其餘酒店 12/18 只核對官方房型、面積、床位、位置，唔代表你日子有房或報價；MIMARU 同區後備亦未查價／空房。訂房前必須落官網再查，並睇清楚取消條款。</li><li><strong>的士實價</strong>（本文不列作預算確定數字）；Welcome Suica Mobile 外國卡適用性；明治神宮初詣特集頁部分內容疑未更新；</li><li>淺草寺 12/30 早上人流較少、明治神宮 12/31 早上錯峰，均屬按官方資料的推算，非官方保證。</li></ul>
       <p><strong>關於照片與插畫：</strong>主行程頁面的景點、交通與日圓照片來自 Wikimedia Commons，依原授權標示攝影者與授權（見上「實景照片來源與授權」）；照片經縮放及排版裁切，未改動內容。住宿推介頁的上野／秋葉原／澀谷照片只作地區實景參考，並非酒店房間或指定酒店外觀；墨田水族館照片為館內實景，展示內容以當日為準；v1.3 已將 teamLab 實景照片換成墨田水族館照片。封面繪本原圖由用戶提供；「旅程繪本」的 29 幅水彩風插畫由本地 AI（ComfyUI＋DreamShaper 8，2026-12-17）生成，只屬氣氛示意，並非實際店舖、酒店房間、展覽、角色或航班照片；其中「teamLab 光之花園」保留為最初版本／可選加購，所有卡通角色、建築與餐點以官方及現場為準。</p>
       <p>出發前 1–2 日請再查官方網站／官方 X；如有落差，以官方為準。</p>
-    <div class="source-meta"><span>版本 v1.8.1 · 主資料查證 2026-12-17 · 影片共識修訂 2026-12-18 · 澀谷／住宿補充 2026-12-18 · teamLab 改墨田水族館 2026-12-18 · Plan B／食店 2026-12-18 · 日本地名 2026-12-18 · 交通地圖 2026-12-19 · 平民價住宿 2026-12-19 · 距離／大約車程 2026-12-19 · 摘要框移至右下空白 2026-12-19</span><span>製作：DeepSeek Harness · 一家四口家庭行程</span><a href="https://github.com/sailingkay/tokyo-newyear-2027" target="_blank" rel="noopener noreferrer">GitHub 原始碼 ↗</a></div>
+    <div class="source-meta"><span>版本 v1.9 · 主資料查證 2026-12-17 · 影片共識修訂 2026-12-18 · 澀谷／住宿補充 2026-12-18 · teamLab 改墨田水族館 2026-12-18 · Plan B／食店 2026-12-18 · 日本地名 2026-12-18 · 交通地圖 2026-12-19 · 平民價住宿 2026-12-19 · 距離／大約車程 2026-12-19 · 摘要框移至右下空白 2026-12-19 · Leaflet×OSM 互動地圖 2026-12-19</span><span>製作：DeepSeek Harness · 一家四口家庭行程</span><a href="https://github.com/sailingkay/tokyo-newyear-2027" target="_blank" rel="noopener noreferrer">GitHub 原始碼 ↗</a></div>
     </div>
   </section>
 </section>
@@ -1114,7 +1136,7 @@
       
 <footer class="site-foot">
   <div class="site-foot__brand"><span class="brand__sun" aria-hidden="true"></span><span>東京跨年 2026 / 27 · 一家四口家庭行程</span></div>
-  <p>建議行程，非官方旅遊指南；票價、營業時間、預約安排以官方最新公佈為準。主資料查證 2026-12-17 · 影片共識修訂 2026-12-18 · 澀谷及住宿補充 2026-12-18 · teamLab 改墨田水族館 2026-12-18 · Plan B 減法版、食店及住宿配搭 2026-12-18 · 日本地名問路標籤 2026-12-18 · 詳細交通地圖 2026-12-19 · 平民價住宿 6 間 2026-12-19 · 交通地圖加距離／大約車程 2026-12-19 · 摘要框移至右下空白 2026-12-19。</p>
+  <p>建議行程，非官方旅遊指南；票價、營業時間、預約安排以官方最新公佈為準。主資料查證 2026-12-17 · 影片共識修訂 2026-12-18 · 澀谷及住宿補充 2026-12-18 · teamLab 改墨田水族館 2026-12-18 · Plan B 減法版、食店及住宿配搭 2026-12-18 · 日本地名問路標籤 2026-12-18 · 詳細交通地圖 2026-12-19 · 平民價住宿 6 間 2026-12-19 · 交通地圖加距離／大約車程 2026-12-19 · 摘要框移至右下空白 2026-12-19 · Leaflet × OpenStreetMap 互動行程地圖 2026-12-19。</p>
   <div class="site-foot__links">
     <a href="#/plan-b">Plan B 減法版</a>
     <a href="#/shibuya">澀谷半日</a>
@@ -1145,6 +1167,10 @@
     <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" type="button" aria-label="下一幅插畫"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
   </div>
 </dialog>
+  <script src="assets/vendor/leaflet/leaflet.js" defer></script>
+  <script src="assets/vendor/leaflet-markercluster/leaflet.markercluster.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="assets/js/trip-map-data.js" defer></script>
+  <script src="assets/js/trip-map.js" defer></script>
 </body>
 </html>

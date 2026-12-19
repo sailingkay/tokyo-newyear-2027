@@ -15,6 +15,8 @@
 
 **v1.5 日本地名／問路標籤（2026-12-18 晚）：** 每日行程加日本地名，方便到埗搵路。每日頁頂加 **「日文地名：問路・畀司機睇」quick strip**（5 日共 26 個）；Day 1–5 全部 **47 個時間表項目**加獨立青綠色 **「日文」chip**（例如 `羽田空港第3ターミナル`、`上野駅 → 浅草駅（東京メトロ銀座線）`、`すみだ水族館（東京ソラマチ 5F・6F）`、`押上〈スカイツリー前〉駅`）；總覽 5 張日卡加日文主題。秋葉原 10 間店卡加官方日文店名；澀谷 4 站 timeline＋4 張站點卡加日文地名；住宿頁 9 張 pick＋交通住宿頁 4 張酒店卡加官方日文酒店名（`MIMARU東京 上野EAST`、`渋谷エクセルホテル東急`、`トーセイホテル ココネ上野` 等）；門票卡加 `すみだ水族館／東京スカイツリー`；Plan B 五日加日文地名、7 間食店加官方日文店名、4 間住宿加日文名。所有日文以 `lang="ja"` 標示，使用日文字體堆疊（Yu Gothic／Hiragino／Noto Sans JP）。版本 v1.5、SW cache `v7`。
 
+**v1.9 Leaflet × OpenStreetMap 互動行程地圖（2026-12-19）：** `#/maps` 最頂新增 `#interactive-map` 互動地圖：真正街道底圖（OpenStreetMap 標準瓷磚）＋ Leaflet 1.9.4 ＋ Leaflet.markercluster 1.5.3（全部 vendor 本地：`assets/vendor/leaflet/`、`assets/vendor/leaflet-markercluster/`）。`assets/js/trip-map-data.js`（20KB，由 `site_src/maps_interactive.py` 產生）＋ `assets/js/trip-map.js`：**6 個日籤**（全部路線、Day 1–5）＋頂部圖例；**全部路線**顯示五色並行偏移嘅 17 程鐵路＋8 個樞紐標記（上/秋/浅/押/原/渋/東/空，zoom≈11）；**Day 1–5** 各自顯示當日鐵路（2/5/4/4/2 程）、步行虛線（2/2/3/1/1 段）同編號站點標記（7/9/13/7/9 個），`flyToBounds` 自動 zoom（Day2 15、Day3 12.5、Day4 14、Day1/5 11.5；全部路線有 pad 所以每日本身都嚴格大於全圖）；密集地點用自訂日色數字 cluster（例如 Day2 Asakusa/Akiba、Day4 Oshiage），撳 cluster 自動再放大拆開；點擊編號標記／樞紐有 Leaflet popup（日文地名＋中文＋時間＋提示）；撳日籤同步下面 Day 路線板；各 Day 頁「睇 Day X 互動＋詳細交通地圖」按鈕以 `tokyo:trip-day` event 令互動地圖直接跳到該日。OSM attribution、Leaflet、scale control、使用提示、瓷磚失敗離線提示（`#tripMapTileNote`）齊備；`scrollWheelZoom:false` 免阻頁面捲動。SW precache 加入 Leaflet、markercluster、trip-map-data.js、trip-map.js；cache bump `v13`。`index.html` head 加 leaflet/markercluster CSS＋defer scripts；`app.js` 加 `tokyo:route`／`tokyo:trip-day` events 及 `selectMapDay` hook。版本 v1.9。
+
 **v1.8.1 版面修正：摘要框移去右下角空白位（2026-12-19）：** 五日總圖 SVG 由 `1180×800` 加高至 `1180×948`，將「JR山手線｜距離・大約車程」綠框（`x=882,y=636,w=274,h=148`）同「D4 回程」紫框（`x=914,y=798,w=242,h=122`）由原本覆蓋山手線／浜松町一帶嘅位置，搬到右下角完全空白區域、上下排列；路線、站點、站名、距離標籤同紅色單軌標籤全部無遮擋。PWA cache bump `v12`；其他內容不變。
 
 **v1.8 交通地圖加入距離＋大約車程（2026-12-19）：** `#/maps` 全面加距離（線路 km 約數）及大約車程：**五日總圖 SVG** 加 5 個 in-map 距離／時間 tag（銀座線上野→淺草 約2.2km・5分；上野→末広町 約1.1km・2分；都営淺草線 淺草→押上 約1.5km・3–4分；原宿→澀谷 約1.5km・3–4分；東京モノレール 浜松町→羽田T3 約14.1km・15–20分）、右下綠框「JR山手線｜距離・大約車程」6 行（上野↔秋葉原 約1.8km・4分／東京→上野 約3.7km・5分／上野→原宿 約19.1km・30分／原宿→渋谷 約1.5km・3–4分／渋谷→有楽町 約13.1km・17–20分／上野↔浜松町 約6.9km・10–12分）、紫框 D4 回程加半蔵門線 約7.2km・11–13分＋銀座線 約2.9km・4–5分（合計約10.1km・約20分）；圖例加 `.map-keynote` 說明約數／未計轉乘步行；4 張 map-reading card 及 fineprint 補距離。**新增 `#distance-time` 距離・大約車程專區**：4 張 callout（五日鐵路約 104.5km／最長上野→原宿 19.1km／機場單軌 14.1km／回程押上→上野 10.1km）、`DISTANCE_ROWS` 18 程逐程表（Day 1 2、Day 2 5、Day 3 5 含徒歩 1.2km、Day 4 4、Day 5 2）、`DISTANCE_SUMMARY_ROWS` 6 行日／總數表（Day 1 21.0km、Day 2 11.3km、Day 3 37.4km＋步行1.2km、Day 4 去3.7／回10.1＝13.8km、Day 5 21.0km、五日約104.5km）。**5 張每日路線板**右邊加距離、HTML leg meta 加距離、day facts 加「鐵路距離（約）」；亦修正銀座線漏列 **上野広小路**（淺草→末広町 5 站 3.3km；三越前→上野 4 站 2.9km）。距離按 tokyorealrailmap.com 各線站間線路距離加總（2026-12-19 讀取，四捨五入至 0.1km），明示非 Google Maps 導航里程；車程沿用先前約數／行程預留。版本 v1.8、SW cache `v11`。
@@ -23,7 +25,7 @@
 
 **v1.6 詳細交通地圖（2026-12-19 凌晨）：** 新增 `#/maps` 交通地圖圖集：**Map 01 五日交通總圖**（手繪 SVG 模式化路線圖，非按比例：上野基地、JR山手線環狀弧、東京モノレール、東京メトロ銀座線、都営浅草線、丸之內步行線、D4 半蔵門線回程註解、全部站名日文）；**Map 02 每日詳細路線圖**（五日頁籤、5 張 SVG 路線板、14 程車逐程列方向／轉車時機／途經站／時間／車費；Day1 2 程、Day2 5 程、Day3 4 程、Day4 4 程、Day5 2 程）；**10 組徒歩ルート**（出口→目的地，節點用日文＋中文說明）；**轉乘站・出口速查** 8 行；**五日車費估算**表（主要鐵路約 ¥3,459／成人）＋去程限定單軌＋JR 山手線優惠票提示。每個 Day 頁頂加「睇 Day X 詳細交通地圖」連結，可直接跳去對應日路線板。版本 v1.6、SW cache `v8`。
 
-> 下載檔（`downloads/` 的 PDF／Markdown）為 2026-12-17 v1.0 原版排版，未包含 2026-12-18 影片共識修訂、澀谷半日、住宿推介、v1.3 墨田水族館替代、v1.4 Plan B、v1.5 日本地名、v1.6 交通地圖、v1.7 平民價住宿、v1.8 距離／大約車程及 v1.8.1 摘要框版面；網站版為最新行程。
+> 下載檔（`downloads/` 的 PDF／Markdown）為 2026-12-17 v1.0 原版排版，未包含 2026-12-18 影片共識修訂、澀谷半日、住宿推介、v1.3 墨田水族館替代、v1.4 Plan B、v1.5 日本地名、v1.6 交通地圖、v1.7 平民價住宿、v1.8 距離／大約車程、v1.8.1 摘要框版面及 v1.9 Leaflet 互動地圖；網站版為最新行程。
 
 > 資料查證日：**2026-12-17**。機票、酒店、門票均未代訂；本文沒有收取任何酒店、餐廳或航空公司佣金。票價、營業時間、預約安排會變，出發前請再查官方最新公佈。
 
@@ -64,7 +66,7 @@
 - **LocalStorage 狀態**：checklist 剔號即時同步總覽頁「今日就要做」5 件事（同一 `data-check` key 在兩處出現）；只存使用者自己部裝置，唔上傳。
 - **互動計算機**：秋葉原三信封（JPY→HKD）、回程航班倒推、預算情境切換、店舖分類 filter、路線站跳去店舖卡。
 - **容器查詢 responsive tables**：`@container` 將表格在窄容器變 stacked cards，`td::before` 用 `data-label` 顯示欄名；唔會水平爆版。 
-- **PWA／離線**：`manifest.webmanifest`＋`sw.js`（只在 HTTPS production 註冊，cache `tokyo-ny-2027-v12`）。App shell network-first（更新即到）、離線 fallback 快取；precache 封面小圖、family-walk、5 張總覽日卡、澀谷十字路口、SHIBUYA SKY 及墨田水族館企鵝實景相；其餘 art、實景照片同 PDF／Markdown 首次睇過／下載後 runtime cache。可「加到主畫面」；PDF／Markdown 首次下載後亦可離線。 
+- **PWA／離線**：`manifest.webmanifest`＋`sw.js`（只在 HTTPS production 註冊，cache `tokyo-ny-2027-v13`）。App shell network-first（更新即到）、離線 fallback 快取；precache 封面小圖、family-walk、5 張總覽日卡、澀谷十字路口、SHIBUYA SKY 及墨田水族館企鵝實景相；其餘 art、實景照片同 PDF／Markdown 首次睇過／下載後 runtime cache。可「加到主畫面」；PDF／Markdown 首次下載後亦可離線。 
 - **列印樣式**：`@media print` 隱藏 top nav／互動工具／大部分 art，只印當前 view；完整 18 頁 PDF 亦可直接下載。
 - **A11y**：語義 landmarks、skip link、可見 focus ring、contrast、`prefers-reduced-motion`、touch targets、`tel:` 緊急連結、外部連結 `rel="noopener noreferrer"`。
 
@@ -103,7 +105,7 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 ## 更新流程
 
 1. 改內容／樣式。
-2. 如果改咗 `index.html`／`styles.css`／`app.js`／icons／precache 清單，**bump `sw.js` 的 `CACHE_VERSION`**（現時 `tokyo-ny-2027-v12`，下次 `v13`）；app shell 本身係 network-first，但 bump 可清走舊 cache。
+2. 如果改咗 `index.html`／`styles.css`／`app.js`／icons／precache 清單，**bump `sw.js` 的 `CACHE_VERSION`**（現時 `tokyo-ny-2027-v13`，下次 `v14`）；app shell 本身係 network-first，但 bump 可清走舊 cache。
 3. 更新 PDF／Markdown 時，同時換 `downloads/` 兩個檔。
 4. commit → push `main` → GitHub Pages（legacy build from `main` / root）自動重新 build；約一分鐘。
 5. 用 `#/day/2`、`#/akiba` 等 deep link 同 mobile 闊度（390px）再驗收。
@@ -136,6 +138,8 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 
 - `#/maps` v1.8.1：master SVG viewBox `0 0 1180 948`；綠框 rect `x=882 y=636`、紫框 rect `x=914 y=798`，兩個摘要框完整位於右下空白、彼此唔重疊亦唔覆蓋任何路線／站名；舊位置 `x=620 y=486`／`x=912 y=486` 已移除。
 
+- `#/maps` v1.9：`#interactive-map` 存在；Leaflet 1.9.4＋markerClusterGroup；`#tripMap` 有 `.leaflet-container`、OSM 瓷磚 loaded、zoom/scale/attribution controls；6 個 `[data-trip-day]`；初始全部路線 17 rail／8 hub；Day2 zoom 15、markers logical 9、clusters≥2、click cluster 再放大；標記 popup 有日文＋中文；Day3/4/1/5 zoom 分別 12.5/14/11.5/11.5；全部路線恢復 17/8；Day2 頁 data-map-jump 點擊後 `.view.is-active#view-maps`、map-panel-2 顯示、互動地圖 day=2 zoom≥15；同步静态 route board tab；手機 `#tripMap` 闊度≤390、6 個日籤全部可見、高度≥380、冇頁面 overflow。
+
 ## 資料來源與注意
 
 - 官方來源全列在網站「資料來源」頁（teamLab、東京晴空塔、淺草寺、明治神宮、澀谷區、Tokyo Metro、JR 東日本、東京單軌、MIMARU、日本観光庁、JNTO、香港入境處等）。
@@ -149,6 +153,7 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 - **平民價住宿（v1.7）：** 房型／床位／面積／位置／設施按各酒店官方頁 2026-12-19 核對（R&B 上野廣小路 rooms/breakfast/access、Super Hotel 上野・御徒町 home/gallery、KOKO HOTEL 上野駅前 home、Hotel Resol Ueno rooms/home、Tosei Cocone Ueno rooms、Sotetsu Fresa Inn 上野御徒町 home）；價錢全部是目標預算估算，非官網或平台即時報價；2026-12-19 未取得 12/29–1/2 即時房價、空房、取消政策，訂前以官網／訂房平台為準。
 - **距離／大約車程（v1.8）：** 距離按 tokyorealrailmap.com 各線站間「線路の距離」表加總（2026-12-19 讀取；山手線／銀座線／都營淺草線／半藏門線／東京モノレール），四捨五入至 0.1km；係路線長度約數，非 Google Maps 導航里程。車程沿用先前查核同行程預留（約數）；Monorail 乘車約13–18分（列車種別）＋候車預留。Ginza 站序按同表修正加入上野広小路。
 - **摘要框版面（v1.8.1）：** 依使用者要求把總圖兩個摘要框移至右下角空位；canvas 加高至 948px、不改動路線／站點座標，所以路線、站名、距離標籤全部保持原位且無遮擋。
+- **互動地圖（v1.9）：** Leaflet 1.9.4（BSD‑2‑Clause）及 Leaflet.markercluster 1.5.3（MIT）已 vendor 於 `site/assets/vendor/`；底圖瓷磚由 OpenStreetMap 標準 tile server 即時提供（© OpenStreetMap contributors, ODbL；需要上網，離線時路線／標記仍可顯示但底圖留白）。站點、酒店座標：MIMARU 官方酒店頁（East 35.71468,139.780141；North 35.716563,139.780352）、OSM Nominatim 查詢（2026-12-19）及已知站點中心點；路線為站間直線連線／步行示意，非實際軌道或導航路徑；位置為約數。
 - 2026-11-01 起日本退稅改「リファンド方式」：店內先付含稅價、離境海關確認後才退；免稅品要隨身手提、寄艙前辦；同一單漏帶一件可致全單不退。
 - **照片與插畫聲明**：主行程頁面的景點／交通／日圓照片來自 Wikimedia Commons，依原授權標示攝影者、授權與原始連結（見 `#/sources`「實景照片來源與授權」）；只經縮放、壓縮及版面裁切。封面繪本原圖由用戶提供；29 幅水彩風插畫由本地 AI 生成，只保留於「旅程繪本」及總覽預告，屬氣氛示意，並非實際店舖、酒店房間、展覽、角色、航班或現場照片；所有角色、建築與餐點以官方及現場為準。
 - 視覺與內容由 DeepSeek Harness 為一家四口整理；非官方旅遊指南。

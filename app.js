@@ -67,7 +67,7 @@
     shibuya: { nav: "澀谷", title: "澀谷半日：八公像、PARCO、宮下公園與日落｜東京跨年 5 日 4 夜" },
     story: { nav: "旅程繪本", title: "旅途繪本：十架的愛，在其中｜東京跨年 5 日 4 夜" },
     tickets: { nav: "門票與退稅", title: "門票與退稅｜東京跨年 5 日 4 夜" },
-    maps: { nav: "交通地圖", title: "交通地圖：五日路線・距離車程・轉乘出口｜東京跨年 5 日 4 夜" },
+    maps: { nav: "交通地圖", title: "交通地圖：Leaflet 互動地圖・五日路線・距離車程・轉乘出口｜東京跨年 5 日 4 夜" },
     stay: { nav: "交通住宿", title: "交通與住宿｜東京跨年 5 日 4 夜" },
     hotels: { nav: "住宿推介", title: "住宿推介：一家四口住上野定澀谷？｜東京跨年 5 日 4 夜" },
     budget: { nav: "預算", title: "預算｜東京跨年 5 日 4 夜" },
@@ -148,6 +148,7 @@
       window.setTimeout(function () { announcer.textContent = "已開啟：" + meta.nav; }, 80);
     }
     if (prev !== route && drawer && drawer.open) closeDrawer();
+    try { window.dispatchEvent(new CustomEvent("tokyo:route", { detail: { route: route } })); } catch (e) {}
   }
 
   function routeFromLocation() {
@@ -637,7 +638,11 @@ var URGENT_KEYS = ["book-sumida", "book-skytree", "book-hotel", "book-flights", 
     });
   });
   $$("[data-map-jump]").forEach(function (link) {
-    link.addEventListener("click", function () { selectMapDay(link.getAttribute("data-map-jump")); });
+    link.addEventListener("click", function () {
+      var day = link.getAttribute("data-map-jump");
+      selectMapDay(day);
+      try { window.dispatchEvent(new CustomEvent("tokyo:trip-day", { detail: { day: day } })); } catch (e) {}
+    });
   });
 
   /* ------------------------------------------------------------------ */
@@ -651,5 +656,5 @@ var URGENT_KEYS = ["book-sumida", "book-skytree", "book-hotel", "book-flights", 
   }
 
   // small public hook for debugging / automated checks
-  window.__tokyoApp = { currentRoute: function () { return currentRoute; } };
+  window.__tokyoApp = { currentRoute: function () { return currentRoute; }, selectMapDay: selectMapDay };
 })();
