@@ -1906,3 +1906,51 @@ body:has(.drawer[open]), body:has(.lightbox[open]) { overflow: hidden; }
   .map-scroll__inner { min-width: 0 !important; }
   .map-day-panel, .walk-group, .map-leg { break-inside: avoid; }
 }
+
+/* ==========================================================================
+   v9 — Budget stays (v1.7, keyed to SW cache v9): #budget section on hotels
+   ========================================================================== */
+.budget-section { position: relative; }
+.budget-banner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: stretch; margin: 0 0 11px; padding: 11px; border: 1px solid var(--line); border-radius: 6px 22px 18px 18px; background: linear-gradient(120deg, #f8f1e5, #f3eee5 55%, #eef5f0); box-shadow: 0 18px 36px -34px rgba(11, 39, 50, .55); }
+.budget-banner__col { min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 10px 14px 9px; border: 1px solid #e8dcc7; border-radius: 5px 16px 13px 13px; background: #fffdf8; }
+.budget-banner__col small { font-size: 9.6px; line-height: 1.6; font-weight: 700; letter-spacing: .035em; color: var(--sun-deep); }
+.budget-banner__col strong { font-family: var(--font-display); font-weight: 900; font-size: clamp(22px, 2.35vw, 29px); line-height: 1.24; color: var(--ink); letter-spacing: .005em; }
+.budget-banner__col span { font-size: 11.3px; line-height: 1.65; color: var(--muted); }
+.budget-banner__col--goal { border-color: #cfe2d8; background: #f2f9f5; }
+.budget-banner__col--goal small { color: var(--teal); }
+.budget-banner__col--goal strong { color: #0f4d4b; }
+.budget-banner__vs { display: flex; align-items: center; justify-content: center; padding: 0 3px; font-family: var(--font-display); font-weight: 900; font-size: 13px; letter-spacing: .06em; color: var(--sun-deep); }
+.budget-intro { margin: 0 0 11px; padding: 10px 14px 9px; border-left: 3px solid var(--teal); border-radius: 0 13px 13px 0; background: #f7fbf9; }
+.budget-intro p { margin: 0; font-size: 12.2px; line-height: 1.82; color: var(--ink-2); }
+.budget-intro strong { color: var(--ink); }
+.budget-grid { gap: 12px; }
+.budget-card { border-top-color: var(--tone); }
+.budget-flag { flex: none; display: inline-block; padding: 2px 8px; border-radius: 999px; background: #eef2f0; color: #5f7478; font-size: 9.3px; font-weight: 700; letter-spacing: .04em; line-height: 1.7; white-space: nowrap; }
+.budget-price-row { display: grid; grid-template-columns: 1.14fr 1fr; gap: 6px; margin: 0 0 10px; }
+.budget-price-row > div { min-width: 0; padding: 7px 9px 6px; border: 1px solid #dce9e2; border-radius: 9px; background: #f5f9f7; }
+.budget-price-row small { display: block; margin-bottom: 1px; font-size: 9.2px; line-height: 1.55; font-weight: 700; letter-spacing: .02em; color: #55706f; }
+.budget-price-row strong { display: block; font-size: 12.3px; line-height: 1.55; font-weight: 800; color: #123b3f; overflow-wrap: anywhere; }
+.budget-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; margin: 13px 0 10px; }
+.budget-notes .callout { margin: 0; font-size: 12px; line-height: 1.82; }
+.budget-notes .callout strong { color: var(--ink); }
+@media (max-width: 900px) {
+  .budget-banner { grid-template-columns: 1fr; gap: 6px; }
+  .budget-banner__vs { padding: 1px 0; font-size: 11px; }
+  .budget-notes { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .budget-banner { padding: 8px; gap: 5px; border-radius: 5px 17px 14px 14px; }
+  .budget-banner__col { padding: 9px 11px 8px; }
+  .budget-banner__col strong { font-size: 23px; }
+  .budget-banner__col span { font-size: 10.9px; }
+  .budget-intro { padding: 9px 11px 8px; }
+  .budget-intro p { font-size: 11.9px; }
+  .budget-price-row { grid-template-columns: 1fr; gap: 5px; }
+  .budget-price-row > div { padding: 6px 9px 5px; }
+  .budget-card .pick-badge { font-size: 9.2px; }
+  .budget-notes .callout { font-size: 11.6px; }
+}
+@media print {
+  .budget-banner { break-inside: avoid; }
+  .budget-card { break-inside: avoid; margin-bottom: 4mm; }
+}
