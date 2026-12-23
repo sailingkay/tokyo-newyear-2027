@@ -12,7 +12,7 @@
 
   var docEl = document.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var DEFAULT_TITLE = "東京跨年 5 日 4 夜｜一家四口家庭行程｜2026.12.29–2027.01.02";
+  var DEFAULT_TITLE = "東京跨年 4 日 3 夜｜一家四口家庭行程｜2026.12.29–2027.01.01";
 
   /* ------------------------------------------------------------------ */
   /* Shared helpers                                                      */
@@ -62,25 +62,25 @@
 
   var ROUTE_META = {
     overview: { nav: "總覽", title: DEFAULT_TITLE },
-    "plan-b": { nav: "Plan B", title: "Plan B：只保留秋葉原＋澀谷｜住宿與食店推介｜東京跨年 5 日 4 夜" },
-    akiba: { nav: "秋葉原", title: "秋葉原深度攻略｜東京跨年 5 日 4 夜" },
-    shibuya: { nav: "澀谷", title: "澀谷半日：八公像、PARCO、宮下公園與日落｜東京跨年 5 日 4 夜" },
-    story: { nav: "旅程繪本", title: "旅途繪本：十架的愛，在其中｜東京跨年 5 日 4 夜" },
-    tickets: { nav: "門票與退稅", title: "門票與退稅｜東京跨年 5 日 4 夜" },
-    maps: { nav: "交通地圖", title: "交通地圖：Leaflet 互動地圖・五日路線・距離車程・轉乘出口｜東京跨年 5 日 4 夜" },
-    stay: { nav: "交通住宿", title: "交通與住宿｜東京跨年 5 日 4 夜" },
-    hotels: { nav: "住宿推介", title: "住宿推介：一家四口住上野定澀谷？｜東京跨年 5 日 4 夜" },
-    budget: { nav: "預算", title: "預算｜東京跨年 5 日 4 夜" },
-    checklist: { nav: "出發清單", title: "預訂時間線與出發清單｜東京跨年 5 日 4 夜" },
-    emergency: { nav: "緊急應變", title: "緊急聯絡、應變與 Plan B｜東京跨年 5 日 4 夜" },
-    sources: { nav: "資料來源", title: "資料來源與版本｜東京跨年 5 日 4 夜" }
+    "plan-b": { nav: "Plan B", title: "Plan B：只保留秋葉原＋澀谷｜住宿與食店推介｜東京跨年 4 日 3 夜" },
+    akiba: { nav: "秋葉原", title: "秋葉原深度攻略｜東京跨年 4 日 3 夜" },
+    shibuya: { nav: "澀谷", title: "澀谷半日：八公像、PARCO、宮下公園與日落｜東京跨年 4 日 3 夜" },
+    story: { nav: "旅程繪本", title: "旅途繪本：十架的愛，在其中｜東京跨年 4 日 3 夜" },
+    tickets: { nav: "門票與退稅", title: "門票與退稅｜東京跨年 4 日 3 夜" },
+    maps: { nav: "交通地圖", title: "交通地圖：Leaflet 互動地圖・四日路線・距離車程・轉乘出口｜東京跨年 4 日 3 夜" },
+    stay: { nav: "交通住宿", title: "交通與住宿｜東京跨年 4 日 3 夜" },
+    hotels: { nav: "住宿推介", title: "住宿推介：一家四口住上野定澀谷？｜東京跨年 4 日 3 夜" },
+    budget: { nav: "預算", title: "預算｜東京跨年 4 日 3 夜" },
+    checklist: { nav: "出發清單", title: "預訂時間線與出發清單｜東京跨年 4 日 3 夜" },
+    emergency: { nav: "緊急應變", title: "緊急聯絡、應變與 Plan B｜東京跨年 4 日 3 夜" },
+    sources: { nav: "資料來源", title: "資料來源與版本｜東京跨年 4 日 3 夜" }
   };
   $$(".view--day").forEach(function (v) {
     var route = v.getAttribute("data-route");
     var n = route.split("/")[1];
     var titleEl = $(".day-head__title", v);
     var plain = titleEl ? titleEl.textContent.replace(/\s+/g, " ").trim() : "Day " + n;
-    ROUTE_META[route] = { nav: "Day " + n + " · " + plain, title: plain + "｜Day " + n + "｜東京跨年 5 日 4 夜" };
+    ROUTE_META[route] = { nav: "Day " + n + " · " + plain, title: plain + "｜Day " + n + "｜東京跨年 4 日 3 夜" };
   });
 
   var routeLinks = $$(".topnav a[data-route]");
@@ -205,7 +205,7 @@
   /* Live Tokyo clock + trip countdown                                   */
   /* ------------------------------------------------------------------ */
   var TRIP_START = "2026-12-29";
-  var TRIP_END = "2027-01-02";
+  var TRIP_END = "2027-01-01";
   var HK_DATE = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Hong_Kong", year: "numeric", month: "2-digit", day: "2-digit" });
   var TOKYO_TIME = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   var tokyoClock = $("#tokyoClock");
@@ -231,11 +231,11 @@
       note = "2026.12.29（二）出發"; inline = "今日出發 · 東京見！";
     } else if (toEnd >= 0) {
       var dayN = daysBetween(TRIP_START, today) + 1;
-      label = "旅程進行中"; value = "Day " + dayN; unit = "/ 5";
+      label = "旅程進行中"; value = "Day " + dayN; unit = "/ 4";
       note = today + " · 東京時間"; inline = "旅程進行中 · Day " + dayN;
     } else {
-      label = "旅程已圓滿"; value = "5"; unit = "日 4 夜";
-      note = "2027.01.02 回程 · 多謝東京"; inline = "旅程已圓滿完成";
+      label = "旅程已圓滿"; value = "4"; unit = "日 3 夜";
+      note = "2027.01.01 回程 · 多謝東京"; inline = "旅程已圓滿完成";
     }
     var elLabel = $("[data-countdown-label]"), elValue = $("[data-countdown-value]"), elUnit = $("[data-countdown-unit]"), elNote = $("[data-countdown-note]"), elInline = $("[data-countdown-inline]");
     if (elLabel) elLabel.textContent = label;
@@ -414,16 +414,16 @@ var URGENT_KEYS = ["book-sumida", "book-skytree", "book-hotel", "book-flights", 
     if (mins === null) {
       if (calcAirport) calcAirport.textContent = "--:--";
       if (calcLeave) calcLeave.textContent = "--:--";
-      if (calcNote) calcNote.textContent = "請輸入起飛時間（24 小時制，例如 18:30）。";
+      if (calcNote) calcNote.textContent = "請輸入起飛時間（24 小時制，例如 16:00）。";
       return;
     }
     var airport = mins - 180;
-    var leave = mins - 255;
+    var leave = mins - 235;
     if (calcAirport) calcAirport.textContent = fmtTime(airport);
     if (calcLeave) calcLeave.textContent = fmtTime(leave);
     var note = raw + " 起飛：建議 " + fmtTime(leave) + " 離開上野，" + fmtTime(airport) + " 前到 T3。";
     if (mins < 600) note += " 清晨／早機請預約的士或包車，並同航空公司確認最早報到時間。";
-    else note += " Day 5 手冊以 18:30 起飛、14:10 出發、15:05 到 T3 為例，比計算機再早少少；如航空公司要求更早，跟航空公司。";
+    else note += " Day 4 手冊以 CX549 16:00 起飛、12:05 出發、約 13:00 到 T3 為例；如航空公司要求更早，跟航空公司。";
     if (calcNote) calcNote.textContent = note;
   }
   if (flightInput) {

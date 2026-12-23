@@ -1,6 +1,6 @@
-/* 東京跨年 2026/27 — v1.9 interactive itinerary map (Leaflet 1.9.4 + OpenStreetMap).
-   - "全部路線" shows all five days' rail routes (slight parallel offsets so overlapping corridors stay readable) + hub markers.
-   - Day 1–5 filters show that day's rail + approximate walking paths + numbered place markers and fly-zoom to the day bounds.
+/* 東京跨年 2026/27 — v1.9 interactive itinerary map (Leaflet 1.9.4 + OpenStreetMap); four-day replan (12/29–1/1).
+   - "全部路線" shows all four days' rail routes (slight parallel offsets so overlapping corridors stay readable) + hub markers.
+   - Day 1–4 filters show that day's rail + approximate walking paths + numbered place markers and fly-zoom to the day bounds.
    - Tile layer needs network; route lines & markers remain available offline once Leaflet assets are cached.
 */
 (function () {
@@ -13,18 +13,15 @@
   var LINE_NAMES = {
     yamanote: "JR山手線",
     monorail: "東京モノレール",
-    ginza: "東京メトロ銀座線",
-    toei_asakusa: "都営浅草線",
-    hanzomon: "東京メトロ半蔵門線"
+    ginza: "東京メトロ銀座線"
   };
 
   var STATUS = {
-    all: "全部路線：五日鐵路約 104.5km；實線＝鐵路／單軌（五色＝Day 1–5，重疊走廊略作並行偏移），撳 Day 1–5 自動 zoom 到當日行程；亦可點擊樞紐標記。",
+    all: "全部路線：四日三夜鐵路全覽（四色＝Day 1–4，重疊走廊略作並行偏移），撳 Day 1–4 自動 zoom 到當日行程；亦可點擊樞紐標記。",
     "1": "Day 1・12/29｜羽田 T3 → 上野：機場單軌＋JR 山手線，約 21.0km。已 zoom 到當日範圍；虛線＝徒歩示意。",
-    "2": "Day 2・12/30｜上野 ↔ 淺草 ↔ 秋葉原：銀座線＋JR 山手線，約 11.3km（＋區內步行）。已 zoom 到當日範圍；虛線＝徒歩示意。",
+    "2": "Day 2・12/30｜上野 ↔ 淺草 ↔ 秋葉原：銀座線＋JR 山手線，約 10.9km（＋區內步行）。已 zoom 到當日範圍；虛線＝徒歩示意。",
     "3": "Day 3・12/31｜上野 → 原宿 → 澀谷 → 有樂町／東京 → 上野：JR 山手線約 37.4km＋丸之內步行 1.2km。已 zoom 到當日範圍；虛線＝徒歩示意。",
-    "4": "Day 4・1/1｜上野 ↔ 押上（晴空塔城）：去程銀座線＋都営淺草線、回程半蔵門線＋銀座線，約 13.8km。已 zoom 到當日範圍；虛線＝徒歩示意。",
-    "5": "Day 5・1/2｜上野 → 浜松町 → 羽田 T3：JR 山手線＋東京單軌，約 21.0km。已 zoom 到當日範圍；虛線＝徒歩示意。"
+    "4": "Day 4・1/1｜上野 → 浜松町 → 羽田 T3（回程）：JR 山手線＋東京單軌，約 21.0km；CX549 16:00 起飛 → HKG 20:15。已 zoom 到當日範圍；虛線＝徒歩示意。"
   };
 
   var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-trip-day]"));
@@ -190,7 +187,7 @@
       '<h3 lang="ja">' + esc(h.ja) + "</h3>" +
       '<p class="trip-pop__zh">' + esc(h.zh) + "</p>" +
       '<p class="trip-pop__note">' + esc(h.note) + "</p>" +
-      '<p class="trip-pop__hint">撳上面 Day 1–5 睇呢日逐站標記同路線。</p></div>';
+      '<p class="trip-pop__hint">撳上面 Day 1–4 睇呢日逐站標記同路線。</p></div>';
     marker.bindPopup(html, { maxWidth: 276, minWidth: 208, autoPanPadding: [28, 28], className: "trip-popup" });
     marker.bindTooltip(h.ja + "｜" + h.zh, { direction: "top", offset: [0, -18], className: "trip-tooltip", opacity: 1 });
     marker.addTo(layers.hubs);
@@ -224,7 +221,7 @@
         bounds.extend([h.lat, h.lng]);
       });
       // Give the all-routes overview a little breathing room so every single-day filter is a visible zoom-in
-      // (including Day 1 / Day 5, whose airport corridor otherwise has the same extent as the all-routes view).
+      // (including Day 1 / Day 4, whose airport corridor otherwise has the same extent as the all-routes view).
       bounds = bounds.pad(0.16);
     } else {
       var day = DATA.days[String(selected)];

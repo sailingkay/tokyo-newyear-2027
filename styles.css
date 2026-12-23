@@ -2180,3 +2180,13 @@ body:has(.drawer[open]), body:has(.lightbox[open]) { overflow: hidden; }
   .flight-confirmed__meta { font-size: 10.3px; }
   .flight-inline { padding: 10px 11px 8px; }
 }
+
+/* v2.0 flight banner: two legs (outbound CX548 + return CX549) */
+.flight-confirmed__leg { display: inline; }
+.flight-confirmed__divider { display: inline-block; margin: 0 5px; color: #b8986a; font-weight: 700; }
+.flight-confirmed__main strong { white-space: nowrap; }
+@media (max-width: 720px) {
+  .flight-confirmed__leg { display: block; }
+  .flight-confirmed__divider { display: none; }
+  .flight-confirmed__leg + .flight-confirmed__leg { margin-top: 2px; }
+}

@@ -15,6 +15,8 @@
 
 **v1.5 日本地名／問路標籤（2026-12-18 晚）：** 每日行程加日本地名，方便到埗搵路。每日頁頂加 **「日文地名：問路・畀司機睇」quick strip**（5 日共 26 個）；Day 1–5 全部 **47 個時間表項目**加獨立青綠色 **「日文」chip**（例如 `羽田空港第3ターミナル`、`上野駅 → 浅草駅（東京メトロ銀座線）`、`すみだ水族館（東京ソラマチ 5F・6F）`、`押上〈スカイツリー前〉駅`）；總覽 5 張日卡加日文主題。秋葉原 10 間店卡加官方日文店名；澀谷 4 站 timeline＋4 張站點卡加日文地名；住宿頁 9 張 pick＋交通住宿頁 4 張酒店卡加官方日文酒店名（`MIMARU東京 上野EAST`、`渋谷エクセルホテル東急`、`トーセイホテル ココネ上野` 等）；門票卡加 `すみだ水族館／東京スカイツリー`；Plan B 五日加日文地名、7 間食店加官方日文店名、4 間住宿加日文名。所有日文以 `lang="ja"` 標示，使用日文字體堆疊（Yu Gothic／Hiragino／Noto Sans JP）。版本 v1.5、SW cache `v7`。
 
+**v2.0 回程改 1/1 CX549、4 日 3 夜重排（2026-12-23）：** 回程確認 **國泰 CX549：2027-01-01（五）HND T3 16:00 → HKG T1 20:15（HKT）**；去程不變 CX548 29/12 HKG T1 08:55 → HND T3 13:45。行程由 5 日 4 夜改為 **4 日 3 夜（12/29–1/1）**，**秋葉原（12/30）＋澀谷（12/31）必去**，元旦只留上野晨光＋機場；**移除 Day 5、墨田水族館、東京晴空塔、teamLab 預設**。主要改動：`content_days.py` Day 4 重寫為「上野晨光 → 羽田回程」（08:30 check-out、09:10–10:40 上野公園、12:05 出發、約 13:00 到 HND T3、16:00–20:15 CX549；8 個 timeline、6 anchors、延誤 B 計劃）、Day 5 移除、URGENT 改 5 項（改酒店 3 晚／CX548+CX549／PARCO 12/31／秋葉原 12/30／旅保 VJW）、VIDEO_TAKEAWAYS[3][4] 改回程安排、BASE_STATS 移除押上。`content_extra.py` 以 v2.0 override 重設：TICKETS 3 張（墨田水族館已移出／SHIBUYA SKY 可選／上野公園免費）＋ mini 卡＝4 張、**零必買門票**；OPENING_ROWS 6 行（淺草寺、明治神宮、PARCO、SHIBUYA SKY 可選、丸之內燈飾、東京國立博物館唔入館）；HOTELS MIMARU 3 晚估算約 HK$17,839／HK$16,769（12/17 4 晚快照 ×3/4，非報價）＋改 3 晚需確認；BUDGET 重算 **44,400／69,900／95,800**（住宿 11,500／17,500／25,500、門票 300／400／1,500）；CHECK_GROUPS 24 項不變但 key 更新（book-hotel／book-flights／reconfirm-parco／reconfirm-akiba／book-dinner／return-kit）；PREP_STEPS 以 12/23 起；PLAN_B fallback、FALLBACK_CARDS[1] 更新；SOURCES 移除墨田水族館備註。`content_planb.py` 4 日（Day4 回程 CX549；KEEP/CUT/MEALS/STAYS 更新）。`content_guides.py` STAY_PICKS MIMARU 3 晚估算、STAY_TIPS 7 條、BUDGET_STAYS 6 間 3 晚估算（×3/4）、MINSHUKU_TIPS 改 3 晚。`build.py`：hero 4 日 3 夜／2026.12.29–2027.01.01、trip-facts 12.29–01.01 + 星期五（元旦）回程 + 3 晚、`CX548 去程・CX549 回程`、`.flight-confirmed` 同時列兩程；overview 4 張 day cards、`上野・羽田空港・香港` 日文 theme、head/base/checklist/PlanB 標題更新、移除海報以外嘅舊預設文案。`app.js`：17 routes、titles 4 日 3 夜、TRIP_END 2027-01-01、countdown `/4`、calculator note CX549、**leave = takeoff − 3h55**（16:00→12:05，airport −3h→13:00）。`maps_interactive.py`／`content_maps.py`／`maps_render.py`（由 maps-replan 更新）：只有 Day 1–4；Day 4 為回程（Yamanote 上野→浜松町＋Monorail→羽田 T3、7 markers、1 walk），All 13 rails／7 hubs（上秋浅原渋東空，去押上）；移除 Toei Asakusa／Oshiage／Skytree／Sumida／Hanzomon／紫框；Day 2 rail_km 修正 10.9km；四日總距離 **90.3km**（21.0＋10.9＋37.4＋21.0）；車費 **約 ¥2,955／成人**；桌面 Q 圖右上新增「四日三夜・行程一覽」卡、右下綠框＋藍色 D4 回程框（CX549 16:00）；手機直向 SVG viewBox 420×1574、只 EAST/WEST/AIRPORT 三段＋綠框；`trip-map-data.js` 17KB；`trip-map.js` 4 日文案。`render_maps()` 更新 tabs 4、trip buttons 5、legend 4、reading 4 段、distance 14 rows/5 summary rows；`render_stay`/`render_budget`/`render_checklist`/`render_planb`/`render_hotels`/`render_tickets` 等靜態文案及**回程計算機預設 16:00** 全部同步。`jp_places.py` 日文地名／Plan B 日文地名改 4 日。版本 **v2.0**、SW cache **v17**。
+
 **v1.12 去程確認 CX548（2026-12-22）：** 去程揀定 **國泰 CX548：2026-12-29（二）HKG T1 08:55 → HND T3 13:45（JST）**，國泰直飛約 3 小時 50 分；回程仍未確認，網站保留「暫按 1/2 17:00 後飛（待確認）」字眼。`content_days.py` Day 1：hero／chips 加 `08:55 CX548`、`13:45 羽田 T3`；錨點改 4 個（08:55–13:45 CX548 香港→羽田、13:45–15:00 抵達/入境取行李、15:10–16:00 單軌＋JR、17:30–20:00 上野晚餐/阿美橫町）；時間軸首行改 `08:55–14:45 CX548 香港 → 羽田 T3、入境、取行李`（HKG T1 08:55 → HND T3 13:45；建議 05:55–06:15 到 HKG T1），之後 14:45 買 IC、15:10 單軌＋JR、16:00 check-in 不變；新增 CX548 延誤風險（FlightAware 過去30班準時起飛率約43%、平均遲37分；12/18–22 多遲19–54分、12/22 遲約1.5小時；提醒 17:30 晚餐唔好訂死）＋分級 B 計劃（延誤20–40分：晚餐改18:00–18:30、阿美橫町30–45分；延誤1–1.5小時取消散步；Day2 可延至08:15）。`content_extra.py` checklist／PREP_STEPS 更新去程及出發日；`content_planb.py` Day1 改 CX548 到埗流程（四人去程優惠票約 ¥2,360，非 ¥2,912）。`build.py` overview：trip-facts ROUTE 細字「去程 CX548 08:55 → 13:45」、新增 `.flight-confirmed` 橫幅（去程已選｜CX548｜29/12 HKG T1 08:55 → HND T3 13:45 JST｜建議 05:55–06:15 到 HKG T1｜回程待確認）、urgent 機票卡更新；`build_part2.py` Stay 頁機場段頂新增 `.flight-inline` callout、Plan B note／ticket 更新；`styles.css` 加 `.flight-confirmed`／`.flight-inline` responsive 樣式。版本 v1.12、SW cache `v16`；本地 134/134 passed、live 82/82 passed。
 
 **v1.11 Q 版五日交通總圖加入手機直向版（2026-12-19）：** 交通頁 `#network` 原本 1180×948 闊版 `svg.map-svg--master` 保留俾桌面；`maps_render.py` 新增 `master_map_mobile_svg()`（viewBox `0 0 420 1838`、class `map-svg--master-mobile`），以同一色系／圓角卡片／車站圓點／距離車程標籤重排成「手機直向版」：上野 BASE 卡 → EAST（銀座線 上野→浅草／末広町、都営浅草線 浅草→押上、JR 上野↔秋葉原）→ WEST（JR 上野→原宿→渋谷→有楽町、徒歩 有楽町→東京、JR 東京→上野）→ AIRPORT（JR 上野↔浜松町、東京モノレール 浜松町→羽田 T3）→ 綠框 JR山手線距離車程 6 行 → 紫框 D4 回程（押上→三越前→上野、合計 約10.1km・約20分）→ 備註。字級：站名 16.4px／標籤 12.9px／說明 11.5px（viewBox 420；390px 手機實際約 340px 寬、站名約 13.3px、標籤約 10.4px，無需左右滑動；source 內 data 使所有站名、線名、約 km／分鐘標籤與闊版一致）。HTML `render_maps()` 加 `.map-master-wrap--desktop` 與 `.map-master-wrap--mobile` 兩個 wrapper；CSS `@media (max-width:820px)` 隱藏 desktop、顯示 mobile（max-width 520px 居中，平板唔會拉到過大；print 顯示 desktop）；`map-keynote` 改「圖底綠框」並註明手機自動轉直向；`map-scroll__hint` desktop 文字更新。版本 v1.11、SW cache `v15`；本地 127/127、live 76/76 passed。
@@ -31,7 +33,7 @@
 
 **v1.6 詳細交通地圖（2026-12-19 凌晨）：** 新增 `#/maps` 交通地圖圖集：**Map 01 五日交通總圖**（手繪 SVG 模式化路線圖，非按比例：上野基地、JR山手線環狀弧、東京モノレール、東京メトロ銀座線、都営浅草線、丸之內步行線、D4 半蔵門線回程註解、全部站名日文）；**Map 02 每日詳細路線圖**（五日頁籤、5 張 SVG 路線板、14 程車逐程列方向／轉車時機／途經站／時間／車費；Day1 2 程、Day2 5 程、Day3 4 程、Day4 4 程、Day5 2 程）；**10 組徒歩ルート**（出口→目的地，節點用日文＋中文說明）；**轉乘站・出口速查** 8 行；**五日車費估算**表（主要鐵路約 ¥3,459／成人）＋去程限定單軌＋JR 山手線優惠票提示。每個 Day 頁頂加「睇 Day X 詳細交通地圖」連結，可直接跳去對應日路線板。版本 v1.6、SW cache `v8`。
 
-> 下載檔（`downloads/` 的 PDF／Markdown）為 2026-12-17 v1.0 原版排版，未包含 2026-12-18 影片共識修訂、澀谷半日、住宿推介、v1.3 墨田水族館替代、v1.4 Plan B、v1.5 日本地名、v1.6 交通地圖、v1.7 平民價住宿、v1.8 距離／大約車程、v1.8.1 摘要框版面、v1.9 Leaflet 互動地圖、v1.10 民宿／ゲストハウス、v1.11 手機直向 Q 版總圖及 v1.12 去程 CX548 確認；網站版為最新行程。
+> 下載檔（`downloads/` 的 PDF／Markdown）為 2026-12-17 v1.0 原版排版，未包含 2026-12-18 影片共識修訂、澀谷半日、住宿推介、v1.3 墨田水族館替代、v1.4 Plan B、v1.5 日本地名、v1.6 交通地圖、v1.7 平民價住宿、v1.8 距離／大約車程、v1.8.1 摘要框版面、v1.9 Leaflet 互動地圖、v1.10 民宿／ゲストハウス、v1.11 手機直向 Q 版總圖、v1.12 去程 CX548，以及 v2.0 回程 CX549／4 日 3 夜重排；網站版為最新行程。
 
 > 資料查證日：**2026-12-17**。機票、酒店、門票均未代訂；本文沒有收取任何酒店、餐廳或航空公司佣金。票價、營業時間、預約安排會變，出發前請再查官方最新公佈。
 
@@ -72,7 +74,7 @@
 - **LocalStorage 狀態**：checklist 剔號即時同步總覽頁「今日就要做」5 件事（同一 `data-check` key 在兩處出現）；只存使用者自己部裝置，唔上傳。
 - **互動計算機**：秋葉原三信封（JPY→HKD）、回程航班倒推、預算情境切換、店舖分類 filter、路線站跳去店舖卡。
 - **容器查詢 responsive tables**：`@container` 將表格在窄容器變 stacked cards，`td::before` 用 `data-label` 顯示欄名；唔會水平爆版。 
-- **PWA／離線**：`manifest.webmanifest`＋`sw.js`（只在 HTTPS production 註冊，cache `tokyo-ny-2027-v16`）。App shell network-first（更新即到）、離線 fallback 快取；precache 封面小圖、family-walk、5 張總覽日卡、澀谷十字路口、SHIBUYA SKY 及墨田水族館企鵝實景相；其餘 art、實景照片同 PDF／Markdown 首次睇過／下載後 runtime cache。可「加到主畫面」；PDF／Markdown 首次下載後亦可離線。 
+- **PWA／離線**：`manifest.webmanifest`＋`sw.js`（只在 HTTPS production 註冊，cache `tokyo-ny-2027-v17`）。App shell network-first（更新即到）、離線 fallback 快取；precache 封面小圖、family-walk、5 張總覽日卡、澀谷十字路口、SHIBUYA SKY 及墨田水族館企鵝實景相；其餘 art、實景照片同 PDF／Markdown 首次睇過／下載後 runtime cache。可「加到主畫面」；PDF／Markdown 首次下載後亦可離線。 
 - **列印樣式**：`@media print` 隱藏 top nav／互動工具／大部分 art，只印當前 view；完整 18 頁 PDF 亦可直接下載。
 - **A11y**：語義 landmarks、skip link、可見 focus ring、contrast、`prefers-reduced-motion`、touch targets、`tel:` 緊急連結、外部連結 `rel="noopener noreferrer"`。
 
@@ -111,7 +113,7 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 ## 更新流程
 
 1. 改內容／樣式。
-2. 如果改咗 `index.html`／`styles.css`／`app.js`／icons／precache 清單，**bump `sw.js` 的 `CACHE_VERSION`**（現時 `tokyo-ny-2027-v16`，下次 `v17`）；app shell 本身係 network-first，但 bump 可清走舊 cache。
+2. 如果改咗 `index.html`／`styles.css`／`app.js`／icons／precache 清單，**bump `sw.js` 的 `CACHE_VERSION`**（現時 `tokyo-ny-2027-v17`，下次 `v18`）；app shell 本身係 network-first，但 bump 可清走舊 cache。
 3. 更新 PDF／Markdown 時，同時換 `downloads/` 兩個檔。
 4. commit → push `main` → GitHub Pages（legacy build from `main` / root）自動重新 build；約一分鐘。
 5. 用 `#/day/2`、`#/akiba` 等 deep link 同 mobile 闊度（390px）再驗收。
@@ -152,6 +154,8 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 
 - v1.12：`#overview` `.flight-confirmed` 存在且顯示，文字含 CX548／29/12／T1 08:55／T3 13:45／建議 05:55–06:15 到 HKG T1／回程待確認；trip-facts 含「去程 CX548 08:55 → 13:45」；urgent 機票任務含 CX548。`#day/1` hero／chips 含 CX548；4 個 anchors；首行 timeline 08:55–14:45＋HKG→HND；延誤指引含 FlightAware 43%、12/22 1.5 小時、20–40分鐘／1–1.5小時 B 計劃；`#stay .flight-inline`、`#planb` note／ticket／Day1 row（¥2,360）、`#checklist book-flights` 全部更新；index.html 再無「航班時間是假設」「去程 14:00 前到」「13:30 羽田／抵」等舊假設。
 
+- v2.0（4 日 3 夜／CX549）：`index.html` 17 views／17 topnav links、4 個 day view（冇 view-day-5）；hero 4 日 3 夜、trip-facts 12.29–01.01＋3 晚；banner 同時有 CX548 及 CX549（冇待確認）；Day 4 標題「上野晨光 → 羽田回程」、8 timeline、6 anchors、CX549 16:00–20:15；Day 5 冇；Tickets 4 cards（零必買門票／已移出／SHIBUYA SKY 可選／上野免費）＋6 opening rows；Budget 44,400／69,900／95,800、住宿 3 晚、門票只餘彈性；Hotels MIMARU 3 晚估算 HK$17,839／16,769、6 budget cards 都係 3 晚、minshuku 3 晚 caveat；Plan B 4 days；Checklist 24 項新 keys；Maps 4 tabs/4 panels、trip buttons 5、legend 4、master SVG 無押上/晴空塔/水族館/半蔵門/都營/D5、new overview card x944 y108 w212 h216、green box 882/636、blue D4 box 882/796 w274 h122；phone SVG viewBox 0 0 420 1574；interactive all 13 rails/7 hubs、Day2 5/2/9、Day3 4/3/13、Day4 2/1/7 zoom 11.5、Day1 2/2/7；distance 14 leg rows + 5 summary、90.3km、fare 5 rows ¥2,955、transfer 6 rows；photo triggers 38、lightbox 23 photos；mobile 17 routes 無 overflow、Q 版 portrait 正常。
+
 ## 資料來源與注意
 
 - 官方來源全列在網站「資料來源」頁（teamLab、東京晴空塔、淺草寺、明治神宮、澀谷區、Tokyo Metro、JR 東日本、東京單軌、MIMARU、日本観光庁、JNTO、香港入境處等）。
@@ -169,6 +173,7 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 - **民宿／ゲストハウス（v1.10）：** 旅館加茂川 room/access/faq/company、浅草かりん官方客室頁、東京ひかりゲストハウス お部屋・料金／設備／ご予約、SEVEN GARDEN 東京浅草 Rakuten Oyado listing 60697、上野レトロ花 Booking.com listing，全部 2026-12-19 讀取；澤の屋旅館官網 2026-12-19 公告年末年始休館。價錢只有 Karin 官網房型參考價；其餘未取得 12/29–1/2 即時報價／空房，非報價。
 - **手機直向 Q 版總圖（v1.11）：** 由 `site_src/maps_render.py` `master_map_mobile_svg()` 生成，只重排既有行程距離／車程資料（無新增外部資料）；坐標及路線非按比例，與闊版共用同一 `LINES` 色票及同一組行程數字。
 - **CX548 去程資料（v1.12）：** FlightAware CX526／CX548 頁（2026-12-22 讀取：CX548 HKG T1 08:55 → HND T3 13:45；近期 12/18–22 實際升降；過去30班準時起飛率約43%、平均遲37分鐘）、京成 Skyliner 官網（NRT→京成上野 約41–44分、成人 ¥2,580）、本行程既有羽田交通資料（去程優惠票 ¥590×4＝¥2,360）。回程未確認，網站一律標「待確認」。
+- **CX549 回程資料（v2.0）：** FlightAware CX549 頁（2026-12-23 讀取：HND T3 16:00 → HKG T1 20:15、表定 777-300ER、12/15–23 實際升降與延誤；12/23 遲約 1.5 小時）；回程交通沿用原本上野→浜松町→羽田 T3 單軌＋JR（成人 IC ¥728×4＝¥2,912）；酒店 3 晚價錢由 12/17 4 晚快照 ×3/4 估算，非報價。墨田水族館／晴空塔／teamLab 舊資料只保留作歷史來源／可選參考。
 - 2026-11-01 起日本退稅改「リファンド方式」：店內先付含稅價、離境海關確認後才退；免稅品要隨身手提、寄艙前辦；同一單漏帶一件可致全單不退。
 - **照片與插畫聲明**：主行程頁面的景點／交通／日圓照片來自 Wikimedia Commons，依原授權標示攝影者、授權與原始連結（見 `#/sources`「實景照片來源與授權」）；只經縮放、壓縮及版面裁切。封面繪本原圖由用戶提供；29 幅水彩風插畫由本地 AI 生成，只保留於「旅程繪本」及總覽預告，屬氣氛示意，並非實際店舖、酒店房間、展覽、角色、航班或現場照片；所有角色、建築與餐點以官方及現場為準。
 - 視覺與內容由 DeepSeek Harness 為一家四口整理；非官方旅遊指南。
