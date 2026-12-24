@@ -2190,3 +2190,24 @@ body:has(.drawer[open]), body:has(.lightbox[open]) { overflow: hidden; }
   .flight-confirmed__divider { display: none; }
   .flight-confirmed__leg + .flight-confirmed__leg { margin-top: 2px; }
 }
+
+
+/* v2.2 — pre-departure trip status strip (overview + budget) */
+.trip-status{width:min(1160px,calc(100% - 40px));margin:22px auto 0;padding:20px 24px;background:#fffdf8;border:1px solid #e5dccb;border-radius:18px;box-shadow:0 8px 26px rgba(12,39,50,.06)}
+.trip-status__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:22px;align-items:end;margin-bottom:14px}
+.trip-status__head .eyebrow{grid-column:1/-1;color:#9a6a1a;margin:0 0 4px;font-size:.72rem;letter-spacing:.12em}
+.trip-status__head h2{font-family:"Noto Serif TC","Noto Serif HK",serif;font-size:1.28rem;line-height:1.35;color:#0c2732;margin:0}
+.trip-status__head p{font-size:.84rem;line-height:1.65;color:#53636a;margin:0}
+.trip-status__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.trip-status__item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#f7f2e8;border:1px solid #eee4d2}
+.trip-status__state{flex:0 0 auto;display:inline-block;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}
+.trip-status__item strong{display:block;font-size:.9rem;line-height:1.5;color:#0c2732}
+.trip-status__item small{display:block;font-size:.78rem;line-height:1.65;color:#5d6a6e;margin-top:2px}
+.trip-status__item--paid{background:#eef8f1;border-color:#cfe8d6}
+.trip-status__item--paid .trip-status__state{background:#0b8a78;color:#fff}
+.trip-status__item--pending{background:#fff7e8;border-color:#eed9ae}
+.trip-status__item--pending .trip-status__state{background:#d9483b;color:#fff}
+.trip-status__item--selected{background:#eef4fb;border-color:#cfdff4}
+.trip-status__item--selected .trip-status__state{background:#2f5fbf;color:#fff}
+@media(max-width:860px){.trip-status__head{grid-template-columns:1fr;row-gap:6px}.trip-status__list{grid-template-columns:1fr}}
+@media(max-width:520px){.trip-status{width:calc(100% - 24px);padding:16px 14px;margin-top:16px;border-radius:14px}.trip-status__item{flex-direction:column;gap:6px}.trip-status__head h2{font-size:1.12rem}}
