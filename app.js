@@ -64,7 +64,7 @@
     overview: { nav: "總覽", title: DEFAULT_TITLE },
     "plan-b": { nav: "Plan B", title: "Plan B：只保留秋葉原＋澀谷｜住宿與食店推介｜東京跨年 4 日 3 夜" },
     akiba: { nav: "秋葉原", title: "秋葉原深度攻略｜東京跨年 4 日 3 夜" },
-    shibuya: { nav: "澀谷", title: "澀谷半日：八公像、PARCO、宮下公園與日落｜東京跨年 4 日 3 夜" },
+    shibuya: { nav: "澀谷", title: "澀谷必去：SHIBUYA SKY 11:40 已確認・PARCO・宮下公園｜東京跨年 4 日 3 夜" },
     story: { nav: "旅程繪本", title: "旅途繪本：十架的愛，在其中｜東京跨年 4 日 3 夜" },
     tickets: { nav: "門票與退稅", title: "門票與退稅｜東京跨年 4 日 3 夜" },
     maps: { nav: "交通地圖", title: "交通地圖：Leaflet 互動地圖・四日路線・距離車程・轉乘出口｜東京跨年 4 日 3 夜" },

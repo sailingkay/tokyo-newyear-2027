@@ -1,6 +1,6 @@
 /* 東京跨年 2026/27 — offline cache for the SPA.
    Bump CACHE_VERSION whenever app shell assets change. */
-const CACHE_VERSION = "tokyo-ny-2027-v17";
+const CACHE_VERSION = "tokyo-ny-2027-v18";
 const CORE_ASSETS = [
   "./",
   "./index.html",
