@@ -15,6 +15,8 @@
 
 **v1.5 日本地名／問路標籤（2026-12-18 晚）：** 每日行程加日本地名，方便到埗搵路。每日頁頂加 **「日文地名：問路・畀司機睇」quick strip**（5 日共 26 個）；Day 1–5 全部 **47 個時間表項目**加獨立青綠色 **「日文」chip**（例如 `羽田空港第3ターミナル`、`上野駅 → 浅草駅（東京メトロ銀座線）`、`すみだ水族館（東京ソラマチ 5F・6F）`、`押上〈スカイツリー前〉駅`）；總覽 5 張日卡加日文主題。秋葉原 10 間店卡加官方日文店名；澀谷 4 站 timeline＋4 張站點卡加日文地名；住宿頁 9 張 pick＋交通住宿頁 4 張酒店卡加官方日文酒店名（`MIMARU東京 上野EAST`、`渋谷エクセルホテル東急`、`トーセイホテル ココネ上野` 等）；門票卡加 `すみだ水族館／東京スカイツリー`；Plan B 五日加日文地名、7 間食店加官方日文店名、4 間住宿加日文名。所有日文以 `lang="ja"` 標示，使用日文字體堆疊（Yu Gothic／Hiragino／Noto Sans JP）。版本 v1.5、SW cache `v7`。
 
+**v3.1 羽田機場主圖改國泰航空客機（2026-12-28）：** 用戶要求把「羽田機場的黃昏」（舊圖為 JAL 客機，caption 誤寫 ANA）換成國泰航空飛機相片。新圖：Wikimedia Commons `File:CATHAY PACIFIC BOEING 777-300 IN TOKYO HANEDA AIRPORT.jpg`，作者 **Sidowpknbkhihj**、授權 **CC BY-SA 3.0**（https://creativecommons.org/licenses/by-sa/3.0），拍攝於東京羽田機場（東京國際空港），國泰航空波音 777 滑行道，機身 CATHAY PACIFIC 字樣及綠色翹首振翅尾翼清晰。原圖 1920×1080 → 中心裁切 16:9 → 1400×788 WebP（quality 86）存 `site/assets/photos/haneda-cathay-777.webp`；舊 `haneda-airport-lounge.webp` 及舊 id `haneda-airport-lounge` 已移除。`photo_manifest.py` 更新 id／title「國泰航空波音 777・羽田機場」／caption「國泰航空波音 777 客機喺羽田機場滑行道；今次去程 CX548、回程 CX549 都搭國泰直飛…」／alt／credit／license／source；`build.py` 的 Day 1 卡片主圖、Day 1／Day 4 photo strip 同 Tickets mini card 改用 `haneda-cathay-777`；來源頁自動由 photo manifest 產生新 credit（Sidowpknbkhihj・CC BY-SA 3.0），總照片數仍 26。版本 **v3.1**、SW **v21**（v20→v21 清除舊 cache）；本地測試 51/51（更新 SW 版本斷言＋新增國泰圖檢查）、live 36/36。
+
 **v3.0 住宿改訂 Airbnb 淺草橋、全行程重排（2026-12-25 初版；2026-12-28 出發前更新）**：用戶提供 Airbnb 收據截圖：**Taito City・住宿 3 晚・2026-12-29（二）→ 2027-01-01（五）・私人房間 3 張床 4 人・收據日期 2026-12-24**；地址為台東區淺草橋 3 丁目（Axi 淺草橋大廈，郵便番號 111-0053；**公開網站只顯示地區／3 丁目，不顯示大廈名、房號、訂單編號、入住密碼、旅客姓名**）。Airbnb 實付金額未提供（以用戶收據為準），因此 **Budget 三級改為「住宿以外」開支**：精簡 HK$33,123（人均 HK$8,281）／舒適 HK$52,923（人均 HK$13,231）／寬裕 HK$70,823（人均 HK$17,706）；BUDGET_ITEMS 移除住宿項，三級 note 明言不含已訂 Airbnb、實付金額未提供；HOTEL assumption card 改 Airbnb 已訂；TRIP_STATUS 改成 5 項：已選航班／**Airbnb 淺草橋已訂・收據**（實付金額未提供；入住／退房／行李待 host 回覆）／Sky 已確認已付 HK$522.64／餐飲待訂位／4 日旅保 eSIM VJW 待辦。**無 front desk**：入住時間、取匙、早放行李、退房時間、退房日寄存至 11:15 全部待 host 確認；如不可寄存，預備淺草橋站 coin lockers（大喼約 ¥700–900／個，未確認）。
 
 **交通／行程**：基地由 MIMARU 上野改為 Airbnb 淺草橋（JR 總武線／都營淺草線淺草橋站步行約 4–6 分；OSM 3 丁目大約座標 [35.70086,139.78661]，只作地圖約數）。**京急空港線／都營直通列車受 12/23 京成線內脫線事故影響大幅減班**（京急官網運行情報 2026-12-25 讀取），機場交通一律以**東京單軌＋JR** 為主：Day 1 CX548 13:45 到 T3→單軌→浜松町→JR 山手→秋葉原→JR 總武→淺草橋（約 55–65 分，成人約 ¥745＝單軌＋JR 優惠票 ¥590＋總武 IC 約 ¥155）；Day 4 11:55 由淺草橋出發，JR 總武→秋葉原→山手→浜松町→單軌→HND T3（約 50–60 分，成人約 ¥883；約 13:00 到 T3）。**Day 1**：08:55–14:45 CX548／14:45–15:15 IC／15:15–16:20 單軌＋JR 去淺草橋／16:20–17:00 Airbnb check-in（host 指示；冇 front desk）／17:00–18:15 淺草橋站前晚餐／18:15–19:15 柳橋・神田川夜散步＋便利店／19:15–20:00 整理／20:00–21:30 早睡（唔去阿美橫町）。**Day 2**：06:50–07:35 早餐＋都營淺草線 2 站到淺草／07:35–08:45 淺草寺／08:45–10:20 小食＋文化觀光中心 8F（09:00 上）＋回淺草橋轉 JR 總武 1 站到秋葉原／10:20–11:30 Animate／11:45–12:55 Maidreamin／13:00–14:25 扭蛋・Mandarake／**14:35–15:20 返淺草橋 Airbnb 回血**／15:20–17:10 Kotobukiya・Super Potato・GiGO 3／17:15–17:45 Radio Kaikan／17:50–19:05 Sushiro／19:10–19:50 GiGO 2→JR 返淺草橋。**Day 3**：07:15–08:35 早餐＋JR 淺草橋→秋葉原→原宿／08:45–10:00 明治神宮／10:00–10:45 竹下通短逛（10:45 收隊）／10:45–11:20 原宿→澀谷＋八公像外圍＋SCRAMBLE SQUARE 14F 安檢（11:05–11:15 到）／11:40–13:10 SHIBUYA SKY／13:10–14:15 午餐（13:15 入座）／14:15–16:15 PARCO 6F／16:20–16:55 宮下／17:00–18:05 早晚餐（17:00 入座）／18:05–19:45 澀谷→有樂町／東京站＋丸之內燈飾／**19:50–20:25 JR 東京→秋葉原→淺草橋 Airbnb**。**Day 4（改為「淺草橋晨光 → 羽田回程」）**：07:15–08:00 早餐（12/31 晚買定）＋打包／08:00–08:30 Airbnb check-out、行李寄 host（如允許至 11:15）或淺草橋站 coin lockers／08:30–09:40 柳橋・神田川晨光散步（唔排上野初詣）／09:40–10:45 早午餐・整理／10:45–11:30 慢行＋11:15 取行李／11:30–11:55 步行去 JR 淺草橋站／11:55–13:00 JR 總武→秋葉原→山手→浜松町轉單軌→T3／13:00–16:00 T3 退稅・寄艙・江戸小路／16:00–20:15 CX549。原本上野公園／東照宮改為只列可選（須 host 確認可寄存行李至 11:15；預設唔排）。
@@ -51,7 +53,7 @@ v2.2 改動：**Day 3 重排（新時間見 #/day/3、#/shibuya、#/plan-b、#/m
 
 **v1.6 詳細交通地圖（2026-12-19 凌晨）：** 新增 `#/maps` 交通地圖圖集：**Map 01 五日交通總圖**（手繪 SVG 模式化路線圖，非按比例：上野基地、JR山手線環狀弧、東京モノレール、東京メトロ銀座線、都営浅草線、丸之內步行線、D4 半蔵門線回程註解、全部站名日文）；**Map 02 每日詳細路線圖**（五日頁籤、5 張 SVG 路線板、14 程車逐程列方向／轉車時機／途經站／時間／車費；Day1 2 程、Day2 5 程、Day3 4 程、Day4 4 程、Day5 2 程）；**10 組徒歩ルート**（出口→目的地，節點用日文＋中文說明）；**轉乘站・出口速查** 8 行；**五日車費估算**表（主要鐵路約 ¥3,459／成人）＋去程限定單軌＋JR 山手線優惠票提示。每個 Day 頁頂加「睇 Day X 詳細交通地圖」連結，可直接跳去對應日路線板。版本 v1.6、SW cache `v8`。
 
-> 下載檔（`downloads/` 的 PDF／Markdown）為 2026-12-17 v1.0 原版排版，未包含 2026-12-18 影片共識修訂、澀谷半日、住宿推介、v1.3 墨田水族館替代、v1.4 Plan B、v1.5 日本地名、v1.6 交通地圖、v1.7 平民價住宿、v1.8 距離／大約車程、v1.8.1 摘要框版面、v1.9 Leaflet 互動地圖、v1.10 民宿／ゲストハウス、v1.11 手機直向 Q 版總圖、v1.12 去程 CX548，以及 v2.0 回程 CX549／4 日 3 夜重排，以及 v2.1 SHIBUYA SKY 11:40 確認／Day 3 重排，以及 v2.2 出發前 review 改善，以及 v3.0 住宿改訂 Airbnb 淺草橋／Day 1–4 重排／機場交通改單軌＋JR；網站版為最新行程。
+> 下載檔（`downloads/` 的 PDF／Markdown）為 2026-12-17 v1.0 原版排版，未包含 2026-12-18 影片共識修訂、澀谷半日、住宿推介、v1.3 墨田水族館替代、v1.4 Plan B、v1.5 日本地名、v1.6 交通地圖、v1.7 平民價住宿、v1.8 距離／大約車程、v1.8.1 摘要框版面、v1.9 Leaflet 互動地圖、v1.10 民宿／ゲストハウス、v1.11 手機直向 Q 版總圖、v1.12 去程 CX548，以及 v2.0 回程 CX549／4 日 3 夜重排，以及 v2.1 SHIBUYA SKY 11:40 確認／Day 3 重排，以及 v2.2 出發前 review 改善，以及 v3.0 住宿改訂 Airbnb 淺草橋／Day 1–4 重排／機場交通改單軌＋JR，以及 v3.1 羽田主圖改國泰航空客機；網站版為最新行程。
 
 > 資料查證日：**2026-12-17**。機票、酒店、門票均未代訂；本文沒有收取任何酒店、餐廳或航空公司佣金。票價、營業時間、預約安排會變，出發前請再查官方最新公佈。
 
@@ -92,7 +94,7 @@ v2.2 改動：**Day 3 重排（新時間見 #/day/3、#/shibuya、#/plan-b、#/m
 - **LocalStorage 狀態**：checklist 剔號即時同步總覽頁「今日就要做」5 件事（同一 `data-check` key 在兩處出現）；只存使用者自己部裝置，唔上傳。
 - **互動計算機**：秋葉原三信封（JPY→HKD）、回程航班倒推、預算情境切換、店舖分類 filter、路線站跳去店舖卡。
 - **容器查詢 responsive tables**：`@container` 將表格在窄容器變 stacked cards，`td::before` 用 `data-label` 顯示欄名；唔會水平爆版。 
-- **PWA／離線**：`manifest.webmanifest`＋`sw.js`（只在 HTTPS production 註冊，cache `tokyo-ny-2027-v20`）。App shell network-first（更新即到）、離線 fallback 快取；precache 封面小圖、family-walk、5 張總覽日卡、澀谷十字路口、SHIBUYA SKY 及墨田水族館企鵝實景相；其餘 art、實景照片同 PDF／Markdown 首次睇過／下載後 runtime cache。可「加到主畫面」；PDF／Markdown 首次下載後亦可離線。 
+- **PWA／離線**：`manifest.webmanifest`＋`sw.js`（只在 HTTPS production 註冊，cache `tokyo-ny-2027-v21`）。App shell network-first（更新即到）、離線 fallback 快取；precache 封面小圖、family-walk、5 張總覽日卡、澀谷十字路口、SHIBUYA SKY 及墨田水族館企鵝實景相；其餘 art、實景照片同 PDF／Markdown 首次睇過／下載後 runtime cache。可「加到主畫面」；PDF／Markdown 首次下載後亦可離線。 
 - **列印樣式**：`@media print` 隱藏 top nav／互動工具／大部分 art，只印當前 view；完整 18 頁 PDF 亦可直接下載。
 - **A11y**：語義 landmarks、skip link、可見 focus ring、contrast、`prefers-reduced-motion`、touch targets、`tel:` 緊急連結、外部連結 `rel="noopener noreferrer"`。
 
@@ -131,7 +133,7 @@ Service worker 只會在 `https://` 註冊；localhost 預覽唔會被舊 cache 
 ## 更新流程
 
 1. 改內容／樣式。
-2. 如果改咗 `index.html`／`styles.css`／`app.js`／icons／precache 清單，**bump `sw.js` 的 `CACHE_VERSION`**（現時 `tokyo-ny-2027-v20`，下次 `v21`）；app shell 本身係 network-first，但 bump 可清走舊 cache。
+2. 如果改咗 `index.html`／`styles.css`／`app.js`／icons／precache 清單，**bump `sw.js` 的 `CACHE_VERSION`**（現時 `tokyo-ny-2027-v21`，下次 `v22`）；app shell 本身係 network-first，但 bump 可清走舊 cache。
 3. 更新 PDF／Markdown 時，同時換 `downloads/` 兩個檔。
 4. commit → push `main` → GitHub Pages（legacy build from `main` / root）自動重新 build；約一分鐘。
 5. 用 `#/day/2`、`#/akiba` 等 deep link 同 mobile 闊度（390px）再驗收。
