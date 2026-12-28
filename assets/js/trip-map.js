@@ -1,6 +1,8 @@
-/* 東京跨年 2026/27 — v1.9 interactive itinerary map (Leaflet 1.9.4 + OpenStreetMap); four-day replan (12/29–1/1).
+/* 東京跨年 2026/27 — v3.0 interactive itinerary map (Leaflet 1.9.4 + OpenStreetMap); four-day stay (12/29–1/1).
+   Base: Airbnb Asakusabashi (台東区浅草橋3丁目, approx. 300m / 4–6 min walk from Asakusabashi Station).
    - "全部路線" shows all four days' rail routes (slight parallel offsets so overlapping corridors stay readable) + hub markers.
    - Day 1–4 filters show that day's rail + approximate walking paths + numbered place markers and fly-zoom to the day bounds.
+   - Rail lines: JR Yamanote (green), JR Sobu local (amber), Tokyo Monorail (red), Toei Asakusa Line (rose). No Keikyu / through train.
    - Tile layer needs network; route lines & markers remain available offline once Leaflet assets are cached.
 */
 (function () {
@@ -12,16 +14,17 @@
 
   var LINE_NAMES = {
     yamanote: "JR山手線",
+    sobu: "JR総武線（各駅停車）",
     monorail: "東京モノレール",
-    ginza: "東京メトロ銀座線"
+    toei_asakusa: "都営浅草線"
   };
 
   var STATUS = {
-    all: "全部路線：四日三夜鐵路全覽（四色＝Day 1–4，重疊走廊略作並行偏移），撳 Day 1–4 自動 zoom 到當日行程；亦可點擊樞紐標記。",
-    "1": "Day 1・12/29｜羽田 T3 → 上野：機場單軌＋JR 山手線，約 21.0km。已 zoom 到當日範圍；虛線＝徒歩示意。",
-    "2": "Day 2・12/30｜上野 ↔ 淺草 ↔ 秋葉原：銀座線＋JR 山手線，約 10.9km（＋區內步行）。已 zoom 到當日範圍；虛線＝徒歩示意。",
-    "3": "Day 3・12/31｜上野 → 原宿 → 澀谷 → 有樂町／東京 → 上野：JR 山手線約 37.4km＋丸之內步行 1.2km。已 zoom 到當日範圍；虛線＝徒歩示意。",
-    "4": "Day 4・1/1｜上野 → 浜松町 → 羽田 T3（回程）：JR 山手線＋東京單軌，約 21.0km；CX549 16:00 起飛 → HKG 20:15。已 zoom 到當日範圍；虛線＝徒歩示意。"
+    all: "全部路線：四日三夜鐵路全覽（四色＝Day 1–4，重疊走廊略作並行偏移），撳 Day 1–4 自動 zoom 到當日行程；亦可點擊樞紐標記。基地＝Airbnb 淺草橋（JR總武線／都營淺草線）。",
+    "1": "Day 1・12/29｜羽田 T3 → 浜松町 → 秋葉原 → 淺草橋：東京單軌＋JR 山手線＋JR 總武線，鐵路約 20.2km；步行約 300m 到 Airbnb。已 zoom 到當日範圍；虛線＝徒歩示意。",
+    "2": "Day 2・12/30｜淺草晨光 ↔ 秋葉原：都營淺草線＋JR 總武線，鐵路約 7.2km（＋區內步行、回血 45 分）。已 zoom 到當日範圍；虛線＝徒歩示意。",
+    "3": "Day 3・12/31｜淺草橋 → 秋葉原 → 原宿 → 澀谷 → 有樂町／東京 → 秋葉原 → 淺草橋：JR 總武線＋JR 山手線，鐵路約 36.0km＋丸之內步行 1.2km。已 zoom 到當日範圍；虛線＝徒歩示意。",
+    "4": "Day 4・1/1｜淺草橋 → 秋葉原 → 浜松町 → 羽田 T3（回程）：JR 總武線＋JR 山手線＋東京單軌，鐵路約 20.2km；約 13:00 到 T3，CX549 16:00 起飛 → HKG 20:15。已 zoom 到當日範圍；虛線＝徒歩示意。"
   };
 
   var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-trip-day]"));
@@ -182,12 +185,15 @@
       iconSize: [32, 32], iconAnchor: [16, 16], popupAnchor: [0, -19], tooltipAnchor: [0, -20]
     });
     var marker = L.marker([h.lat, h.lng], { icon: icon, title: h.ja + "（" + h.zh + "）", keyboard: true, riseOnHover: true, zIndexOffset: 220 });
+    var hint = h.id === "asakusabashi"
+      ? "基地：Airbnb 淺草橋（台東區淺草橋3丁目，位置約數）；步行約 4–6 分（約 300m）到淺草橋站。撳上面 Day 1–4 睇每日路線。"
+      : "撳上面 Day 1–4 睇呢日逐站標記同路線；四日三夜基地＝Airbnb 淺草橋（JR總武線／都營淺草線）。";
     var html = '<div class="trip-pop trip-pop--hub">' +
       '<p class="trip-pop__eyebrow">樞紐 · Day ' + esc(h.days) + "</p>" +
       '<h3 lang="ja">' + esc(h.ja) + "</h3>" +
       '<p class="trip-pop__zh">' + esc(h.zh) + "</p>" +
       '<p class="trip-pop__note">' + esc(h.note) + "</p>" +
-      '<p class="trip-pop__hint">撳上面 Day 1–4 睇呢日逐站標記同路線。</p></div>';
+      '<p class="trip-pop__hint">' + esc(hint) + "</p></div>";
     marker.bindPopup(html, { maxWidth: 276, minWidth: 208, autoPanPadding: [28, 28], className: "trip-popup" });
     marker.bindTooltip(h.ja + "｜" + h.zh, { direction: "top", offset: [0, -18], className: "trip-tooltip", opacity: 1 });
     marker.addTo(layers.hubs);

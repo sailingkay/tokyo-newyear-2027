@@ -418,12 +418,12 @@ var URGENT_KEYS = ["book-sumida", "book-skytree", "book-hotel", "book-flights", 
       return;
     }
     var airport = mins - 180;
-    var leave = mins - 235;
+    var leave = mins - 245;
     if (calcAirport) calcAirport.textContent = fmtTime(airport);
     if (calcLeave) calcLeave.textContent = fmtTime(leave);
-    var note = raw + " 起飛：建議 " + fmtTime(leave) + " 離開上野，" + fmtTime(airport) + " 前到 T3。";
+    var note = raw + " 起飛：建議 " + fmtTime(leave) + " 離開淺草橋，" + fmtTime(airport) + " 前到 T3。";
     if (mins < 600) note += " 清晨／早機請預約的士或包車，並同航空公司確認最早報到時間。";
-    else note += " Day 4 手冊以 CX549 16:00 起飛、12:05 出發、約 13:00 到 T3 為例；如航空公司要求更早，跟航空公司。";
+    else note += " Day 4 手冊以 CX549 16:00 起飛、11:55 出發、約 13:00 到 T3 為例；如航空公司要求更早，跟航空公司。";
     if (calcNote) calcNote.textContent = note;
   }
   if (flightInput) {
