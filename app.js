@@ -66,6 +66,7 @@
     akiba: { nav: "秋葉原", title: "秋葉原深度攻略｜東京跨年 4 日 3 夜" },
     shibuya: { nav: "澀谷", title: "澀谷必去：SHIBUYA SKY 11:40 已確認・PARCO・宮下公園｜東京跨年 4 日 3 夜" },
     story: { nav: "旅程繪本", title: "旅途繪本：十架的愛，在其中｜東京跨年 4 日 3 夜" },
+    weather: { nav: "天氣衣著", title: "最新天氣預測與衣著安排｜東京跨年 4 日 3 夜" },
     tickets: { nav: "門票與退稅", title: "門票與退稅｜東京跨年 4 日 3 夜" },
     maps: { nav: "交通地圖", title: "交通地圖：Leaflet 互動地圖・四日路線・距離車程・轉乘出口｜東京跨年 4 日 3 夜" },
     stay: { nav: "交通住宿", title: "交通與住宿｜東京跨年 4 日 3 夜" },
